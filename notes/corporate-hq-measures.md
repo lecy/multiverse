@@ -119,3 +119,52 @@ Correlations with size-adjusted public-company HQs (`hq_pub`) and CBP managing o
 - **Between metros.** Corporate HQ concentration is a partial proxy for economic weight and wealth: GDP, income, patents and, above all, foundations. It is not a proxy for generosity, inequality or market concentration. It keeps a large distinct component, roughly 60–70% of its size-adjusted variance after the lean covariates.
 - **Within metros.** It carries no usable signal. In fixed-effects models it would add noise, not identification.
 - **How to use it.** Use it as a cross-sectional (between-metro) covariate, preferably `hq_pub_large` or CBP 100+ establishments, which are less exposed to shells and registered agents. Its overlap with foundation assets (.45) is worth noting if both enter the model.
+
+## Does HQ add anything to the lean model? (added 2026-11-28, `R/notes/107_corporate_hq_addone.R`)
+
+**Test.**
+- Each HQ measure (SAMI form) is added one at a time to the 13-covariate lean model, the same way `R/paper/95` tested market concentration.
+- Common sample: 385 metros, 2011–2022 (4,620 metro-years). It starts in 2011 because `hq_pub_large` does.
+- Three specifications: cross-section 2022 (robust SEs); pooled with year FE and a log P slope by year (metro-clustered SEs); within, with metro and year FE.
+- Outcomes are the filer, grassroots and spending SAMIs.
+- Prospective test: the 2012–2022 change in each SAMI, regressed on the 2012 HQ measure, the 2012 SAMI and the 2012 lean covariates.
+- Outputs: `$MV_BUILD/data/diagnostics/corphq_addone_{models,summary,change}.csv`.
+
+Baseline lean R²:
+
+| Outcome | cs | pooled | within |
+|---|---|---|---|
+| Filers | .79 | .78 | .07 |
+| Grassroots | .62 | .62 | .11 |
+| Spending | .48 | .52 | .03 |
+
+**Partial r of the added measure** (cs / pooled / within); ** = p < .01, * = p < .05:
+
+| Measure | Filers | Grassroots | Spending |
+|---|---|---|---|
+| Public-company HQs (EDGAR) | .01 / .00 / .00 | −.01 / −.03 / .07 | −.04 / −.02 / −.03 |
+| Large public HQs (EDGAR) | −.01 / −.07 / .05 | −.08 / −.14** / .03 | −.01 / −.03 / .06 |
+| CBP 551114 establishments | .18** / .24** / .07 | −.01 / −.04 / −.01 | .16** / .20** / −.02 |
+| CBP 551114, 100+ employees | .18** / .12* / .04 | −.07 / −.15** / .01 | .20** / .22** / −.02 |
+| CBP 551114 employment | .13* / .10 / .02 | −.12* / −.18** / .00 | .20** / .22** / .00 |
+
+**Fit and stability.**
+- ΔR² is at most .011 for filers and grassroots, and .013–.027 for spending.
+- Within-metro ΔR² is ≤ .001.
+- No lean term's partial r moves more than .06; foundation assets gives up the most.
+- The VIF of the HQ measure is 1.3–1.6, and the model's maximum VIF stays at 4.5.
+
+**Prospective change, 2012–2022.**
+- No HQ measure predicts the change in any outcome.
+- |partial r| ≤ .10; the smallest p is .06.
+
+**Reading.**
+- **The EDGAR measures add nothing.** Public-company HQ counts have partial r ≈ 0 given the lean set. Large public HQs show one negative pooled grassroots term (−.14), which is not there in the 2022 cross-section.
+- **The CBP managing-office measures are modestly related.** Given the lean set they go with more filers and more spending across metros (partial r .12–.24) and with fewer grassroots (non-filing) organizations (−.12 to −.18 for employment and 100+ offices).
+  - The spending link is partly mechanical. Metros that concentrate corporate managing offices also house the national and regional offices of large nonprofits, which report their whole budgets at the HQ.
+  - The filer-positive, grassroots-negative pattern looks like formalization: more organizations file, rather than more organizations exist. It does not look like more overall supply.
+- **It adds nothing within metros or over time.** The within and change tests are null.
+
+**Recommendation.**
+- Do not add HQ to the lean default. The gain is ΔR² ≤ .01 for filers and grassroots, with no within-metro or prospective signal.
+- If corporate presence is wanted as a construct, CBP 551114 100+ establishments is the one to use: it is the cleanest and least exposed to shells. Use it as a multiverse/robustness supply term in the cross-section and pooled specifications, and treat its spending association as partly mechanical.
