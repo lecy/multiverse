@@ -107,6 +107,7 @@ derive <- function( d ) {
   if ( has( "hq_pub", "population" ) ) set( d, j = "hq_pub_per100k", value = 1e5 * sdiv( d$hq_pub, d$population ) )
   if ( has( "hq_pub_large", "population" ) ) set( d, j = "hq_pub_large_per100k", value = 1e5 * sdiv( d$hq_pub_large, d$population ) )
   if ( has( "cbp_hq_est", "population" ) ) set( d, j = "cbp_hq_est_per100k", value = 1e5 * sdiv( d$cbp_hq_est, d$population ) )
+  if ( has( "hq_float", "population" ) ) set( d, j = "hq_float_pc", value = 1e6 * sdiv( d$hq_float, d$population ) )
   if ( has( "qcew_priv_wages", "qcew_priv_emp" ) )
     set( d, j = "qcew_avg_pay", value = sdiv( d$qcew_priv_wages, d$qcew_priv_emp ) )
   vt_v <- col( c( "votes_total", "totalvotes" ) )

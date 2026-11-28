@@ -59,6 +59,8 @@
 ## ~/.Renviron, e.g. "Org Name contact@domain"; it is never written anywhere. It is
 ## needed only while the caches in raw/sec-edgar/ are incomplete.
 ##
+## Firm value (2011+): public float from the XBRL frames API, see A6 below.
+##
 ## Outputs: data/cov/cov_corphq.csv (county x year), data/cov/cbsa/cbsa_corphq.csv,
 ##          data/cov/cov_corphq_codebook.csv, data/cov/sec_hq_firm_year.csv.gz
 
@@ -351,6 +353,107 @@ edgar <- tryCatch( build_edgar(), error = function( e ) {
 if ( is.null( edgar ) ) edgar <- data.table( geoid = character(), year = integer(), hq_pub = integer(), hq_pub_large = integer() )
 EDGAR_OK <- nrow( edgar ) > 0
 
+## ---- A6. firm value: public float (2011+) -----------------------------------------
+## dei:EntityPublicFloat, the 10-K cover-page value of common equity held by
+## non-affiliates, measured on the last business day of the registrant's second
+## fiscal quarter (nominal USD). Source: SEC XBRL frames API (dei:EntityPublicFloat and
+## dei:EntityCommonStockSharesOutstanding), one file per calendar
+## quarter (instant frames CYyyyyQqI; the frame a fact lands in depends on the fiscal
+## year end), cached in raw/sec-edgar/frames/. Each fact is joined to the firm-year
+## file by accession (the year's latest annual report), else by CIK and the filing year
+## in the accession number, so hq_float counts the same firms as hq_pub, in the year the
+## report was filed.
+## Cleaning (filers often scale the value wrongly, most often by 1000: a $6bn float tagged
+## as $6T). Applied in order:
+##   1. price and size check: float / dei:EntityCommonStockSharesOutstanding on the same report (the
+##      implied price per non-affiliate share, at most the share price) above $10,000, or
+##      a float above $4T, or a float above $1bn and 200 times total assets (us-gaap:Assets,
+##      the latest balance sheet in the float year or the next): divided by 1000 when that
+##      gives a price of $0.01-$10,000 (or, with
+##      no share count, a float under $4T), else dropped (Berkshire Hathaway, CIK 1067983,
+##      is exempt from the price check: class A shares);
+##   2. firm check, firms with 3+ firm-years: a value more than 30 times the firm's median
+##      is divided by 1000 when that lands within 30 times the median, else dropped; a value
+##      under 1/30 of the median that times 1000 lands within 3 times it is multiplied;
+##   3. firms with 1-2 firm-years (mostly new listings): a float above $150bn is divided by 1000.
+## Coverage: XBRL cover tagging reached large accelerated filers by 10-Ks filed in 2011 and
+## all filers in 2012, so 2011 lacks most small firms (a small share of float).
+FLOAT_START <- 2011
+FLOAT_YEARS <- FLOAT_START:max( EDGAR_YEARS )
+FR_DIR <- file.path( SEC_DIR, "frames" )
+dir.create( FR_DIR, showWarnings = FALSE )
+build_float <- function() {
+  fr_q <- CJ( y = ( FLOAT_START - 2 ):max( EDGAR_YEARS ), q = 1:4 )
+  rd_frame <- function( tag, unit, y, q, tax = "dei" ) {
+    f <- file.path( FR_DIR, sprintf( "%s_CY%dQ%dI.json.gz", tag, y, q ) )
+    if ( !file.exists( f ) ) {
+      ua <- Sys.getenv( "SEC_USER_AGENT", "" )
+      if ( !nzchar( ua ) ) stop( "frames cache incomplete and SEC_USER_AGENT is not set" )
+      Sys.sleep( 0.2 )
+      url <- sprintf( "https://data.sec.gov/api/xbrl/frames/%s/%s/%s/CY%dQ%dI.json", tax, tag, unit, y, q )
+      r <- curl::curl_fetch_memory( url, handle = curl::new_handle( useragent = ua ) )
+      if ( r$status_code == 404 ) { writeLines( '{"data":[]}', gzfile( f ) ); return( NULL ) }
+      if ( r$status_code != 200 ) stop( "HTTP ", r$status_code, " for ", url )
+      con <- gzfile( f, "wb" ); writeBin( r$content, con ); close( con )
+    }
+    j <- jsonlite::fromJSON( f )$data
+    if ( !length( j ) || !NROW( j ) ) return( NULL )
+    as.data.table( j )[ , .( accession = accn, cik = as.integer( cik ), end = as.IDate( end ), val = as.numeric( val ) ) ]
+  }
+  fl <- unique( rbindlist( Map( rd_frame, "EntityPublicFloat", "USD", fr_q$y, fr_q$q ) )[ val > 0 ] )
+  sh <- rbindlist( Map( rd_frame, "EntityCommonStockSharesOutstanding", "shares", c( fr_q$y, max( EDGAR_YEARS ) + 1 ), c( fr_q$q, 1 ) ) )
+  sh <- sh[ val > 0 ][ order( accession, -end ) ][ , .( shares = val[ 1 ] ), by = accession ]
+  fl <- merge( fl, sh, by = "accession", all.x = TRUE )
+  fl[ , price := fifelse( cik == 1067983L, NA_real_, val / shares ) ]
+  ## total assets (us-gaap:Assets), latest balance sheet of the same CIK in the float year or the next
+  as_ <- rbindlist( Map( rd_frame, "Assets", "USD", fr_q$y, fr_q$q, "us-gaap" ) )[ val > 0 ]
+  as_ <- as_[ , .( assets = val[ which.max( end ) ] ), by = .( cik, ya = year( end ) ) ]
+  fl[ , ya := year( end ) ]
+  fl <- merge( fl, as_, by = c( "cik", "ya" ), all.x = TRUE )
+  fl <- merge( fl, as_[ , .( cik, ya = ya - 1L, assets_n = assets ) ], by = c( "cik", "ya" ), all.x = TRUE )
+  fl[ , ratio := val / fcoalesce( assets, assets_n ) ]
+  ## 1. price check
+  bad <- fl[ , ( !is.na( price ) & price > 1e4 ) | val > 4e12 | ( !is.na( ratio ) & ratio > 200 & val > 1e9 ) ]
+  ok1000 <- fl[ , fifelse( is.na( price ), val / 1e3 <= 4e12, price / 1e3 >= 0.01 & price / 1e3 <= 1e4 ) ]
+  fl[ , fix := fifelse( bad & ok1000, "div1000_price", fifelse( bad, "drop_price", "" ) ) ]
+  fl[ fix == "div1000_price", val := val / 1e3 ]
+  fl[ fix == "drop_price", val := NA_real_ ]
+  ## 2. firm check
+  fl[ , `:=`( med = median( val, na.rm = TRUE ), nf = sum( !is.na( val ) ) ), by = cik ]
+  hi <- fl[ , nf >= 3 & !is.na( val ) & val > 30 * med ]
+  lo <- fl[ , nf >= 3 & !is.na( val ) & val < med / 30 & val * 1e3 >= med / 3 & val * 1e3 <= 3 * med ]
+  hi_ok <- fl[ , val / 1e3 >= med / 30 & val / 1e3 <= 30 * med ]
+  fl[ hi & hi_ok, `:=`( val = val / 1e3, fix = "div1000_firm" ) ]
+  fl[ hi & !hi_ok, `:=`( val = NA_real_, fix = "drop_firm" ) ]
+  fl[ lo, `:=`( val = val * 1e3, fix = "x1000_firm" ) ]
+  ## 3. firms with fewer than 3 firm-years: a float above $150bn is divided by 1000
+  fl[ nf < 3 & !is.na( val ) & val > 1.5e11, `:=`( val = val / 1e3, fix = "div1000_new" ) ]
+  cat( "\nPublic float cleaning (facts):\n" ); print( fl[ , .N, keyby = fix ] )
+  fl <- fl[ !is.na( val ) ]
+  fl[ , yr_acc := 2000L + as.integer( substr( accession, 12, 13 ) ) ]
+  firm <- fread( FIRM_FILE, select = c( "cik", "year", "accession", "geoid" ), colClasses = list( character = c( "geoid", "accession" ) ) )
+  a <- merge( firm, fl[ , .( accession, val_a = val ) ], by = "accession", all.x = TRUE )
+  ## by CIK and accession year: the latest float measured for that filing year
+  b <- fl[ order( cik, yr_acc, -end ) ][ , .( val_b = val[ 1 ] ), by = .( cik, year = yr_acc ) ]
+  a <- merge( a, b, by = c( "cik", "year" ), all.x = TRUE )
+  a[ , float := fcoalesce( val_a, val_b ) ]
+  a <- unique( a[ year %in% FLOAT_YEARS ], by = c( "cik", "year" ) )
+  nmz <- unique( fread( FIRM_FILE, select = c( "cik", "year", "name" ) ), by = c( "cik", "year" ) )
+  cat( "
+Largest public floats, 2022 reports ($bn):
+" )
+  print( merge( a[ year == 2022 & !is.na( float ) ], nmz, by = c( "cik", "year" ) )[ order( -float ) ][ 1:40, .( name, float_bn = round( float / 1e9, 1 ) ) ] )
+  cat( "\nPublic float coverage (share of hq_pub firm-years with a float; total $bn):\n" )
+  print( a[ , .( firms = .N, with_float = round( mean( !is.na( float ) ), 3 ),
+                 by_accession = round( mean( !is.na( val_a ) ), 3 ), total_bn = round( sum( float, na.rm = TRUE ) / 1e9 ) ), keyby = year ] )
+  a[ , .( hq_float = sum( float, na.rm = TRUE ) / 1e6, hq_float_n = sum( !is.na( float ) ) ), by = .( geoid, year ) ]
+}
+flt <- if ( EDGAR_OK ) tryCatch( build_float(), error = function( e ) {
+  message( "\n*** public float NOT built: ", conditionMessage( e ), "\n" ); NULL } ) else NULL
+FLOAT_OK <- !is.null( flt )
+if ( !FLOAT_OK ) flt <- data.table( geoid = character(), year = integer(), hq_float = numeric(), hq_float_n = integer() )
+edgar <- merge( edgar, flt, by = c( "geoid", "year" ), all = TRUE )
+
 ## ============================================================================
 ## B. County Business Patterns, NAICS 551114
 ## ============================================================================
@@ -462,6 +565,8 @@ out <- merge( out, cbp, by = c( "geoid", "year" ), all.x = TRUE )
 if ( EDGAR_OK ) out[ year %in% EDGAR_YEARS & is.na( hq_pub ), hq_pub := 0L ]
 if ( EDGAR_OK ) out[ year %in% EDGAR_YEARS & year >= LARGE_START & is.na( hq_pub_large ), hq_pub_large := 0L ]
 out[ year < LARGE_START, hq_pub_large := NA_integer_ ]
+if ( FLOAT_OK ) out[ year %in% FLOAT_YEARS & is.na( hq_float ), `:=`( hq_float = 0, hq_float_n = 0L ) ]
+out[ !year %in% FLOAT_YEARS, `:=`( hq_float = NA_real_, hq_float_n = NA_integer_ ) ]
 for ( v in CBPV ) set( out, i = which( out$year %in% CBP_YEARS & is.na( out[[ v ]] ) ), j = v, value = 0 )
 out[ , cbp_hq_nosmall := fifelse( year %in% CBP_YEARS, as.integer( year >= 2017 ), NA_integer_ ) ]
 setorder( out, geoid, year )
@@ -471,21 +576,23 @@ fwrite( out, file.path( OUT$cov, "cov_corphq.csv" ) )
 pop <- fread( file.path( OUT$pop, "county_pop_2000_2025.csv" ), colClasses = list( character = "geoid" ) )
 cb <- merge( out, sp[ nzchar( cbsa ), .( geoid, cbsa ) ], by = "geoid" )
 cb <- merge( cb, pop[ , .( geoid, year, population ) ], by = c( "geoid", "year" ), all.x = TRUE )
-SUMV <- c( "hq_pub", "hq_pub_large", CBPV, "population" )
+SUMV <- c( "hq_pub", "hq_pub_large", "hq_float", "hq_float_n", CBPV, "population" )
 cbsa <- cb[ , lapply( .SD, function( x ) if ( all( is.na( x ) ) ) NA_real_ else sum( as.numeric( x ), na.rm = TRUE ) ),
             by = .( cbsa, year ), .SDcols = SUMV ]
 cbsa[ , `:=`( hq_pub_per100k = 1e5 * hq_pub / population, hq_pub_large_per100k = 1e5 * hq_pub_large / population,
-              cbp_hq_est_per100k = 1e5 * cbp_hq_est / population ) ]
+              cbp_hq_est_per100k = 1e5 * cbp_hq_est / population, hq_float_pc = 1e6 * hq_float / population ) ]
 cbsa <- merge( cbsa, unique( sp[ nzchar( cbsa ), .( cbsa, cbsa_title, cbsa_type ) ] ), by = "cbsa" )
 setcolorder( cbsa, c( "cbsa", "cbsa_title", "cbsa_type", "year" ) )
 fwrite( cbsa[ order( cbsa, year ) ], file.path( OUT$cov, "cbsa", "cbsa_corphq.csv" ) )
 
 fwrite( data.table(
-  variable = c( "hq_pub", "hq_pub_large", "cbp_hq_est", "cbp_hq_est100", "cbp_hq_emp",
+  variable = c( "hq_pub", "hq_pub_large", "hq_float", "hq_float_n", "cbp_hq_est", "cbp_hq_est100", "cbp_hq_emp",
                 "cbp_hq_emp_imp", "cbp_hq_est100_imp", "cbp_hq_nosmall" ),
   definition = c(
     "Public-company headquarters: SEC registrants whose latest annual report (10-K family, 20-F, 40-F) filed that year gives a business address in the county; excl. asset-backed issuers, commodity pools, blank checks, non-operating shells, foreign governments",
     "Large public-company headquarters: hq_pub filers with large-accelerated-filer status (public float >= $700M) on that report (FSDS afs = 1-LAF); 2011+",
+    "Public float of hq_pub firms, USD millions, nominal: summed dei:EntityPublicFloat (market value of common equity held by non-affiliates at the end of the second fiscal quarter, from the 10-K cover) of the year's reports; 2011+ (small filers from 2012)",
+    "hq_pub firms with a reported public float (count)",
     "Establishments in NAICS 551114, corporate, subsidiary and regional managing offices (CBP)",
     "NAICS 551114 establishments with 100+ employees (2017+: withheld size classes allocated, see cbp_hq_est100_imp)",
     "NAICS 551114 mid-March employment, suppressed cells imputed from size classes (see cbp_hq_emp_imp)",
@@ -493,15 +600,17 @@ fwrite( data.table(
     "Allocated part of cbp_hq_est100 (withheld size classes, 2017+)",
     "1 = CBP year 2017+, when cells with fewer than 3 establishments are not published (counted as 0)" ),
   source = c( "SEC EDGAR full index, filing headers, Financial Statement Data Sets", "SEC Financial Statement Data Sets",
+              "SEC XBRL frames API (dei:EntityPublicFloat)", "SEC XBRL frames API (dei:EntityPublicFloat)",
               rep( "Census County Business Patterns", 6 ) ),
   years = c( paste( range( EDGAR_YEARS ), collapse = "-" ), paste( LARGE_START, max( EDGAR_YEARS ), sep = "-" ),
+             rep( paste( FLOAT_START, max( EDGAR_YEARS ), sep = "-" ), 2 ),
              rep( paste( range( CBP_YEARS ), collapse = "-" ), 6 ) ),
-  type = c( "B", "B", "B", "B", "B", "B", "B", "flag" ) ),
+  type = c( "B", "B", "B", "B", "B", "B", "B", "B", "B", "flag" ) ),
   file.path( OUT$cov, "cov_corphq_codebook.csv" ) )
 
 ## ---- validation printout --------------------------------------------------------
 cat( "\nNational totals by year:\n" )
-print( out[ , .( hq_pub = sum( hq_pub ), hq_pub_large = sum( hq_pub_large ), cbp_est = round( sum( cbp_hq_est ) ),
+print( out[ , .( hq_pub = sum( hq_pub ), hq_pub_large = sum( hq_pub_large ), float_bn = round( sum( hq_float ) / 1e3 ), cbp_est = round( sum( cbp_hq_est ) ),
                  cbp_est100 = round( sum( cbp_hq_est100 ) ), cbp_emp = round( sum( cbp_hq_emp ) ) ), keyby = year ] )
 cat( "\nTop 15 CBSAs, 2023 (by public HQs; by CBP 551114 establishments if EDGAR is missing):\n" )
 print( cbsa[ year == 2023 ][ order( -fcoalesce( as.numeric( hq_pub ), cbp_hq_est ) ) ][

@@ -278,3 +278,104 @@ There is no elite-subsector tilt in 2011–2022. Registered counts are unrelated
   - HQ is not a strong item for the wealth measurement model (loading about .4).
   - It is not a needed lean covariate (ΔR² ≤ .01 for counts).
   - It is a reasonable mediator or moderator to study for spending and the filing rate.
+
+## What the HQ measures represent (measurement notes, added 2026-11-28)
+
+The four measures share a name, "headquarters", but capture different things.
+
+| Measure | Unit | What it weights | What it misses |
+|---|---|---|---|
+| `hq_pub` | SEC registrant whose 10-K business address is in the county | Every listed firm equally: a $50M microcap counts the same as Apple | Private firms; division and regional offices; firms filing from a registered agent's address |
+| `hq_pub_large` | `hq_pub` firms with large-accelerated-filer status (float ≥ $700M) | Size above a threshold | Variation above the threshold |
+| `hq_float` (new) | Summed public float of `hq_pub` firms, nominal USD | Market value held by outside investors, i.e. the economic scale of the listed firms run from the metro | Private firms; insider-held equity; it is the location of control, not of the owners, who are dispersed |
+| `cbp_hq_*` | NAICS 551114 establishments (all, 100+ employees) and employment | Managing offices of public and private firms, including subsidiary and regional offices: a count of corporate management workplaces | Firm size and value; single-unit firms, whose management is not a separate establishment |
+
+How the literature reads HQ presence:
+
+- **Where headquarters locate.**
+  - Headquarters cluster in large metros. They gain from nearby business-service suppliers and from other headquarters, which is a reason to measure them size-adjusted ([Davis & Henderson 2008](https://econpapers.repec.org/RePEc:eee:regeco:v:38:y:2008:i:5:p:445-460)).
+  - The largest metros held about two-thirds of large-company headquarters through the 1990s ([Klier & Testa 2002](https://ideas.repec.org/a/fip/fedhep/y2002iqiip12-26nv.26no.2.html)).
+- **HQs as local givers.**
+  - In the Twin Cities, firm size, performance and CEO ties to local philanthropic leaders predicted corporate giving in both 1979–81 and 1987–89 ([Galaskiewicz 1997](https://experts.arizona.edu/en/publications/an-urban-grants-economy-revisited-corporate-charitable-contributi/)).
+  - Firms' social action takes on the norms of their headquarters community ("community isomorphism"; [Marquis, Glynn & Davis 2007](https://ecommons.cornell.edu/entities/publication/0c5cd034-2af5-4124-bc56-0c1d9c790d55)).
+  - Local events produce short bursts of giving by Fortune 1000 HQ firms. The bursts are stronger where the business community is cohesive ([Tilcsik & Marquis 2013](https://ecommons.cornell.edu/bitstream/1813/36457/1/TilcsikMarquis2013.pdf)).
+  - Corporate density favoured elite-oriented nonprofits, 1987–2002 ([Marquis, Davis & Glynn 2013](https://ideas.repec.org/a/inm/ororsc/v24y2013i1p39-57.html)).
+- **HQs as concentrations of high earners.** In a city panel, one more public-company HQ adds about $3–10M a year in contributions to local nonprofits, with no crowd-out of government grants ([Card, Hallock & Moretti 2010](https://davidcard.berkeley.edu/papers/corp%20effect%20charities.pdf)). Their evidence points to the larger number of high earners (over $100k) more than to direct corporate gifts.
+
+These readings imply different measures:
+- a "grants economy" reading (corporate resources, firm-level decisions) calls for firm value or size: `hq_float`, `hq_pub_large`;
+- a labour-market reading (managers and professionals, their earnings and their volunteering) calls for managing-office employment: CBP 551114.
+
+The tests below compare them.
+
+## Firm value and corporate foundations (added 2026-11-28, `R/notes/110_corporate_hq_value_foundations.R`)
+
+### New measure: public float (step 28, section A6)
+
+- **Source and timing.** `hq_float` sums `dei:EntityPublicFloat` (SEC XBRL frames API) over each year's `hq_pub` firms, in the year the report was filed. The float is measured mid-year, before filing. Per capita it is `hq_float_pc` (step 30).
+- **Cleaning.** About 1.5% of facts are mis-scaled, mostly by 1000. They are repaired or dropped with three checks: implied price per share, float against total assets, and the firm's own median.
+- **Validation.**
+  - The 2022-report total is $44T, against roughly $45–50T of US market capitalization in mid-2021.
+  - The largest values are Apple $2.8T, Microsoft $2.5T, Amazon, Alphabet, Meta, Tesla, Berkshire.
+- **Coverage.** 86% of `hq_pub` firm-years from 2012; 2011 lacks small filers.
+- **Concentration.** Float is extremely concentrated. In 2022, San Jose alone holds about $8.0T ($4.1M per resident), New York $5.4T and Seattle $4.8T.
+- **Relation to the counts.**
+  - Between metros (2022, SAMI), float correlates .76 with large public HQs, .74 with all public HQs and .34 with CBP 100+.
+  - Within metros the correlations are .40, .47 and .02, and 16% of float variance is within-metro.
+
+### E. Does firm value predict spending, or its growth, better than counts?
+
+**No.** Common sample: 385 metros, 2011–2022.
+
+The table gives the partial r of each HQ measure added to the lean model (cs / pooled / within); ** = p < .01, * = p < .05.
+
+| Measure | Filers | Grassroots | Spending |
+|---|---|---|---|
+| Public float | −.02 / −.06 / .07 | −.08 / −.12* / .01 | −.01 / −.02 / .05 |
+| Large public HQs | −.01 / −.07 / .05 | −.08 / −.13** / .03 | −.01 / −.03 / .06 |
+| All public HQs | .01 / .00 / .00 | −.01 / −.03 / .07 | −.04 / −.02 / −.03 |
+| CBP 551114, 100+ | .18** / .12* / .04 | −.07 / −.15** / .01 | .20** / .22** / −.02 |
+
+- **Effect size.** ΔR² for float is ≤ .006 in every cell.
+- **Float and CBP together.** CBP stays at .21–.23 for spending and float stays near zero. The spending signal belongs to managing-office presence, not to the market value of listed firms.
+
+**Growth, 2012–2022.** Each outcome's change is regressed on the 2012 HQ measure, the 2012 outcome level and the 2012 lean covariates. Long difference = the 2012–22 change in HQ.
+
+| Outcome | Float | Large public | All public | CBP 100+ |
+|---|---|---|---|---|
+| Log growth, real spending | −.02 | −.02 | .01 | .06 |
+| Spending SAMI change | −.03 | −.02 | .00 | .06 |
+| Spending SAMI change, long difference | .07 | .09 | .02 | .06 |
+| Log growth, filers | −.08 | −.08 | −.03 | −.04 |
+| Filers SAMI change, long difference | .10* | .07 | .07 | .13* |
+
+- No HQ measure predicts spending growth: none reaches |r| = .10, and none is significant.
+- Firm value does no better than the number of HQs, and neither does better than CBP 100+.
+- Growth in float and in managing offices goes with a slight relative gain in filers (long difference, r ≈ .10–.13).
+
+### F. Separating corporate foundations from other private foundations
+
+The IRS data have no sponsor field. Candid's company-sponsored flag is proprietary. NTEE T21 ("corporate foundations", the code the [NCCS handbook](https://urbaninstitute.github.io/nccs-handbook/standard-10.html) uses for them) proves unreliable here: the largest T21 foundations include the Wyss, Freedom Together, Fairholme and MacMillan family foundations.
+
+The main definition therefore uses name evidence:
+- **SEC:** the foundation name, minus foundation words, equals an SEC registrant name, minus legal suffixes, in the same state. One-word surnames are excluded, plus three manual exclusions: William Penn, Allegheny, Quantum.
+- **SUF:** a corporate suffix just before "foundation" ("Merck Company Foundation", "Eastern Bank Charitable Foundation").
+
+The result is 1,155 foundations: Coca-Cola, Humana, Pfizer, Caterpillar, Bank of America, MetLife, AbbVie, Bristol-Myers Squibb, Visa, Goldman Sachs and others. A broad variant adds T21.
+
+**Results.**
+- **Size.** Corporate foundations hold about 1.2% of private-foundation assets and 2.5–4% of grants (broad: 2.4% and 6%), about $3.4bn of grants in 2022. The median metro has none.
+- **Link to HQ density.**
+  - HQ density predicts corporate foundation money more than other foundation money, and most clearly for large public HQs: partial r with corporate grants .31 / .37 (cs / pooled), with other grants .21 / .25.
+  - Float gives .25 / .25 against .20 / .25. CBP 100+ shows no gradient.
+- **Link to the outcomes.**
+  - Corporate foundations do not carry the HQ association. Adding corporate grants leaves CBP 100+ unchanged (spending .19 / .21; filers .18 / .11).
+  - Splitting the lean foundation-assets term shows the foundation effect is non-corporate. Other foundation assets: filers .19 / .21, spending .07 / .11*. Corporate foundation assets: .02–.07, n.s.
+
+**Reading.** Corporate foundations are real and they locate with large public HQs, but they are too small to be the channel. Direct corporate giving does not pass through a foundation and is not in these data. Of what is observable, HQ density works through the managing-office labour market (CBP 551114 employment, private wages, professionalization: section C of 109), consistent with Card, Hallock & Moretti's high-earner channel. It does not work through the market value of listed firms or through company foundations.
+
+### Bottom line for the model
+
+- `hq_float` is built and documented, but it adds nothing to the lean model, in levels or in growth.
+- If a corporate measure is kept for robustness, CBP 551114 (100+ employees) is the one with signal.
+- The foundation term in the lean model is non-corporate foundation wealth. Corporate foundations could be dropped from it, or reported separately, without changing results.

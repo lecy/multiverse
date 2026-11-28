@@ -135,6 +135,7 @@ qcew_privx813_wages|economy|20|Private wages excluding NAICS 813 ($)
 hq_pub_per100k|corporate|30|Public-company headquarters per 100,000 residents = 1e5 * hq_pub / population
 hq_pub_large_per100k|corporate|30|Large-filer headquarters per 100,000 residents (2011+)
 cbp_hq_est_per100k|corporate|30|NAICS 551114 managing-office establishments per 100,000 residents
+hq_float_pc|corporate|30|Public float of headquartered public firms per resident, nominal $ = 1e6 * hq_float / population (2011+)
 ', sep = "|" )
 
 ## ---- codebooks written by the covariate steps ------------------------------------
