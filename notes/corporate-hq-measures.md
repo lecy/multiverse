@@ -168,3 +168,113 @@ Baseline lean R²:
 **Recommendation.**
 - Do not add HQ to the lean default. The gain is ΔR² ≤ .01 for filers and grassroots, with no within-metro or prospective signal.
 - If corporate presence is wanted as a construct, CBP 551114 100+ establishments is the one to use: it is the cleanest and least exposed to shells. Use it as a multiverse/robustness supply term in the cross-section and pooled specifications, and treat its spending association as partly mechanical.
+
+## What explains HQ density, and through what channel does it work? (added 2026-11-28, `R/notes/109_corporate_hq_mechanisms.R`)
+
+**Functional form.**
+- All measures are counts. Their SAMIs (log count with the `flog` floor, residualized on log population by year) are size-adjusted densities.
+- `hq_pub`: public registrants. `hq_pub_large`: large accelerated filers, a size threshold (public float ≥ $700M), not a value. CBP: 551114 establishments, those with 100+ employees, and employment.
+- Firm value (market cap or public float) is not in the build. Public float is an XBRL fact (`dei:EntityPublicFloat`), available from FSDS `num.txt` or the SEC frames API.
+
+Same sample as 107 throughout: metros, 2011–2022, with 2022 as the cross-section. Outputs are `$MV_BUILD/data/diagnostics/corphq_mech_*.csv`.
+
+### A. Determinants: which covariates explain HQ density?
+
+The table gives partial r of each lean covariate, with HQ density (SAMI) as the outcome (cs 2022 / pooled).
+
+| Covariate | CBP 100+ | Large public | All public |
+|---|---|---|---|
+| Foundation assets | .19 / .20 | .21 / .22 | .16 / .18 |
+| Poverty | −.14 / −.23 | −.10 / −.22 | −.13 / −.25 |
+| % 65+ | −.22 / −.14 | −.11 / −.11 | −.09 / −.12 |
+| Growth kernel, 10-yr | −.19 / −.15 | −.03 / −.08 | .02 / .08 |
+| % nonwhite | −.17 / −.18 | −.03 / −.04 | −.10 / −.16 |
+| Gini | .07 / .13 | .06 / .19 | .11 / .21 |
+| S&L gov. earnings | −.11 / −.11 | −.10 / −.11 | .01 / .07 |
+| % BA | −.01 / −.04 | .11 / .04 | .06 / −.02 |
+
+- **R² on the lean set:** .35 / .27 (CBP 100+), .21 / .21 (large public), .23 / .24 (all public).
+- **R² with the wealth items added:** .40 / .33, .28 / .28 and .32 / .30. Among those items, GDP (SAMI, partial r .22–.24 for CBP) and foundation grants carry the gain.
+- **Profile of an HQ metro:** wealthy in foundations, low poverty, fewer retirees, slower recent growth (older established centers), and less public employment.
+- Two-thirds or more of the variation is unexplained.
+
+### B. Measurement model: does HQ belong to the wealth construct?
+
+This is a one-factor model of the R/paper/94 wealth items (2022, items residualized on log P).
+
+- **Existing item loadings:**
+  - foundation grants .97
+  - foundation assets .95
+  - number of foundations .73
+  - private wage bill .63
+  - per-capita income .61
+  - itemized contributions .42
+  - GDP per worker .36
+- **HQ loadings:** .42 (CBP 100+), .44 (large public), .42 (all public).
+- **Effect on the construct:** adding HQ lowers the PC1 share from .59 to .55 and leaves α at .88.
+- **Strongest single link:** HQ correlates most with the private wage bill (.58 for CBP 100+), then foundation grants (.40).
+
+HQ is a weak indicator of the wealth factor. Its uniqueness is about .8, so most of its variance is not shared wealth. As a measurement-model item it adds little, because the factor is defined by foundations. It would fit better in a narrower "corporate economy" construct with private wages and GDP than in philanthropy-defined wealth.
+
+### C. Channels
+
+C1 asks whether HQ predicts each channel variable, given the lean set. Cells give the partial r of CBP 100+ (cs / pooled / within); ** = p < .01, * = p < .05.
+
+| Channel | Variable | CBP 100+ |
+|---|---|---|
+| Elite social capital | Golf clubs (SAMI, 2014) | −.02 / .09 |
+| | Business, civic, professional associations | \|r\| ≤ .04 |
+| Philanthropy | Foundation grants | .11* / .20** / .01 |
+| | Contributions received by 501(c)(3)s | .09 / .11* / −.01 |
+| | Itemized individual contributions | .08 / .08 / −.01 |
+| Professionalization | Filing rate (filers / registered) | .21** / .23** / .01 |
+| | Nonprofit employment, BLS (SAMI) | .21** / .24** / .06 |
+| | Revenue per filer | .16** / .19** / −.04 |
+| | Nonprofit pay per worker | .10 / .14** / .03 |
+| | Average private pay | .22** / .26** / .06 |
+
+The association counts are observed only in 2014, so they are treated as fixed and have no within cell. The EDGAR measures show the same pattern, but weaker. Large public HQs relate to foundation grants (.24 pooled), not to the filing rate (.07).
+
+C2 adds each channel variable to lean + CBP 100+ and records the HQ partial r before and after (pooled):
+
+| Channel added | Filers | Grassroots | Spending |
+|---|---|---|---|
+| None | .12 | −.15 | .22 |
+| Golf clubs / associations | .10–.14 | −.14 to −.15 | .22–.23 |
+| Foundation grants | .12 | −.13 | .22 |
+| Contributions received | .07 | −.15 | .17 |
+| Filing rate | −.04 | −.04 | .14 |
+| Nonprofit employment (BLS) | .10 (from .18) | −.11 | .11 (from .22) |
+| Revenue per filer | .11 | −.13 | .12 |
+
+Where the sample changes, the "before" value is on the BLS sample and shown in parentheses. The cross-section gives the same picture: the filing rate takes filers from .18 to .05 and grassroots from −.07 to .05.
+
+Reading:
+- **Elite social capital (clubs and associations): no support.** HQ is unrelated to golf clubs and civic, business or professional associations, and none of them absorbs HQ. These are counts of venues, not elite ties or board interlocks, which the data do not have.
+- **Philanthropy: partial.** HQ metros receive more foundation grants. Contributions received absorb about a quarter of the spending link and about 40% of the filer link. Individual itemized giving plays no role. Corporate giving itself is not observed, since corporate foundations are not separated in the foundation data.
+- **Professionalization / formalization: strongest.** HQ metros have a higher share of registered charities that file (≥ $50k), more revenue per filer, and more nonprofit employment. The filing rate absorbs the HQ association with filers and grassroots almost entirely, and nonprofit employment halves the spending link.
+  - Part of this is arithmetic: filers = registered × filing rate, and grassroots = registered − filers.
+  - What the decomposition shows is that HQ is unrelated to the number of registered charities and related only to how many of them reach filing scale.
+
+### D. Subsectors: a "Golfing Alone" check
+
+Marquis, Davis & Glynn (2013, *Organization Science* 24(1)) studied 100 large communities, 1987–2002. They found that corporate density grew elite-oriented nonprofits (arts, culture, education) but not social welfare organizations. In their account the effect runs through elite mobilization, pooled corporate resources and local giving norms (the Minneapolis Five Percent Club), and is stronger where community structures organize the elite.
+
+Here the outcomes are BMF registered public charities by subsector. Partial r of HQ (cs / pooled / within / 2012–22 change):
+
+| Subsector | CBP 100+ | Large public |
+|---|---|---|
+| Arts (A) | .07 / −.09 / −.03 / .03 | −.08 / −.14** / −.05 / .05 |
+| Education excl. higher ed (B) | .02 / −.05 / −.05 / −.03 | .00 / −.06 / .09 / −.08 |
+| Human services (I–P) | .05 / .01 / .07 / −.09 | .01 / −.04 / .02 / −.11* |
+| All other | −.06 / −.09 / .03 / −.02 | −.08 / −.13* / .02 / −.04 |
+
+There is no elite-subsector tilt in 2011–2022. Registered counts are unrelated to HQ density in every subsector, and large public HQs are, if anything, negative for arts. This is consistent with their own argument that corporate delocalization was eroding the local elite link. It does not test their conditional (elite-network) claim, and their outcome was growth over 1987–2002.
+
+### Conclusion
+
+- **HQ density predicts how large nonprofits are, not how many there are.** HQ metros have the same number of registered charities, but more of them reach filing scale, with more revenue and more paid staff. That fits professionalization, labour-market spillovers and some institutional philanthropy (foundation grants). It does not fit elite social capital or elite-oriented subsector growth.
+- **Use in the model.**
+  - HQ is not a strong item for the wealth measurement model (loading about .4).
+  - It is not a needed lean covariate (ΔR² ≤ .01 for counts).
+  - It is a reasonable mediator or moderator to study for spending and the filing rate.
