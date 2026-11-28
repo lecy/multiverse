@@ -62,7 +62,7 @@ for ( r in rules ) {
   m[ i, `:=`( method = r$method, url = vapply( b, r$url, "" ) ) ]
 }
 ## why the rest have only a frozen copy
-why <- function( s, re, note ) m[ source == s & method == "frozen" & grepl( re, file ), note := note ]
+why <- function( s, re, note ) m[ source == s & method == "frozen" & is.na( note ) & grepl( re, file ), note := ..note ]   # first match wins
 why( "census-saipe", ".", "Census API response written by step 13 (needs a Census API key); rerun the step to query again" )
 why( "census-acs", ".", "Census API responses written by steps 17 and 27 (tidycensus)" )
 why( "census-cog", "/x/", "extracted from the Census of Governments zip files" )
@@ -71,6 +71,7 @@ why( "bea-regional", "__ALL_AREAS_", "extracted from the BEA table zip" )
 why( "bea-pcepi", ".", "derived by step 06 from BEA's NipaDataM.txt, a file that is revised monthly" )
 why( "irs-soi-county", ".", "extracted from the IRS county-income zip files" )
 why( "bls-qcew", ".", "QCEW API responses written by step 20" )
+why( "sec-edgar", "/frames/", "SEC XBRL frames API responses fetched by step 28 (data.sec.gov; the API serves current values, so they can change)" )
 why( "sec-edgar", "\\.gz$", "SEC files re-compressed by step 28 (sec_get + gzip); bytes differ from the server's" )
 why( "sec-edgar", ".", "SEC filing headers fetched by step 28" )
 why( "nccs-core", ".", "our harmonized CORE extracts (an intermediate of the build)" )
