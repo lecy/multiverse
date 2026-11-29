@@ -135,4 +135,49 @@ p <- ggplot(nl, aes(y = cov)) +
   theme_deck(12.5)
 save(p, "results_naive_rec.png", 8.6, 5.8)
 
+# ---- Cross-section -> within metros (D3; R/notes/103_ident_by_population.R) ------------------
+# Default-model specifications of run v11 (ident_by_population.csv): median partial r in the
+# cross-section and within metros (metro and year FE, 2010-2022), and the share of within-metro
+# specifications significant (p < .05) with the median's sign. The endowment is fixed and drops out.
+wi <- data.frame(
+  cov = c("% BA", "Pre-1970 endowment", "Poverty rate", "Foundation assets", "Growth kernel",
+          "Religious fract.", "S&L govt earnings", "Age SD", "Gini (metro)", "Turnout",
+          "% nonwhite", "Medicaid", "% 65+"),
+  fc = c(.31, .20, -.17, .11, -.09, .09, .09, .08, .09, .07, -.06, .04, .02),
+  fw = c(.08, NA, -.02, .07, -.15, -.02, -.01, -.08, .02, .07, -.10, -.01, .04),
+  fs = c(53, NA, 17, 36, 84, 0, 6, 38, 0, 35, 60, 5, 22),
+  gc = c(.15, .18, -.07, .04, -.15, .28, .07, .02, .07, .20, .12, -.02, .03),
+  gw = c(.14, NA, .09, .01, -.20, .10, -.13, .13, .01, .10, -.09, .00, -.14),
+  gs = c(78, NA, 56, 9, 95, 69, 77, 89, 30, 74, 51, 24, 68),
+  sc = c(.23, .09, -.03, .06, -.09, .04, .05, .10, .08, .02, -.04, .05, -.07),
+  sw = c(.06, NA, -.05, .03, -.02, -.03, .01, -.01, .04, .05, .00, .08, .04),
+  ss = c(29, NA, 6, 14, 0, 1, 0, 0, 15, 10, 0, 51, 7)
+)
+wl <- rbind(
+  data.frame(cov = wi$cov, pop = "Filers", cs = wi$fc, w = wi$fw, sig = wi$fs),
+  data.frame(cov = wi$cov, pop = "Grassroots", cs = wi$gc, w = wi$gw, sig = wi$gs),
+  data.frame(cov = wi$cov, pop = "Spending", cs = wi$sc, w = wi$sw, sig = wi$ss))
+wl$cov <- factor(wl$cov, levels = rev(wi$cov))
+wl$pop <- factor(wl$pop, levels = names(pop_cols))
+wl$solid <- !is.na(wl$sig) & wl$sig > 50
+wl$lab <- ifelse(is.na(wl$w), "fixed", r_lab(sprintf("%.2f", wl$w)))
+wa <- wl[!is.na(wl$w) & abs(wl$w - wl$cs) >= .02, ]
+p <- ggplot(wl, aes(y = cov)) +
+  geom_vline(xintercept = 0, colour = "#B8C2CE") +
+  geom_segment(data = wa, aes(x = cs, xend = w, yend = cov, colour = pop), linewidth = .9, alpha = .55,
+               arrow = arrow(length = unit(.09, "in"), type = "closed")) +
+  geom_point(aes(x = cs), colour = gray, size = 2.4) +
+  geom_point(data = wl[!is.na(wl$w), ], aes(x = w, colour = pop, fill = ifelse(solid, as.character(pop), "white")),
+             shape = 21, size = 3.4, stroke = 1.2) +
+  geom_text(aes(x = .50, label = lab, fontface = ifelse(solid, "bold", "plain")),
+            size = 3.6, colour = muted, family = font, hjust = 1) +
+  facet_wrap(~pop) +
+  scale_colour_manual(values = pop_cols, guide = "none") +
+  scale_fill_manual(values = c(pop_cols, white = "white"), guide = "none") +
+  scale_x_continuous(limits = c(-.25, .51), breaks = c(-.2, 0, .2), labels = c("-.2", "0", ".2")) +
+  scale_y_discrete(limits = levels(wl$cov)) +
+  labs(x = "Median partial r: cross-section (gray dot) → within metros (circle; filled: mostly significant)", y = NULL) +
+  theme_deck(12.5)
+save(p, "results_within.png", 8.6, 5.8)
+
 cat("figures written to", out, "\n")
