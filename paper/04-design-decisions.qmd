@@ -800,18 +800,34 @@ With six covariates the spending rankings agreed far less (.59–.64 for OLS vs.
 
 **Evidence 3: dropping religion-related and mutual-benefit filers changes little on average.** Across 2,000 matched 2022 cross-section specifications of the 13-covariate multiverse (1,200 for filers, 800 for spending), covariate partial r correlates .997 with and without them for filers and .991 for spending (mean change .010 and .012; sign flips in 2% and 5% of pairs). The term that moves most is religious fractionalization for filers (.12 → .09 in the baseline model; significance changes in 16% of matched pairs), as expected when the dropped organizations are the religious ones. The effect is concentrated in metros that host national ministries (Cleveland TN, Tulsa, Colorado Springs).
 
+**Evidence 4: within metros, the headline terms come from particular subsectors** (2026-11-28). We refitted the run-v11 default-model specifications once for each of the 11 subsectors, with unknown NTEE dropped: 42,912 fits across the cs, pooled, within and within_long arms. The cross-section confirms Evidence 2. Within metros, subsector estimates differ from the 11-group total by .06 on average, about as much as the total itself moves between the cross-section and within (.06–.09).
+
+- The growth kernel (−.15) is negative in all 11 subsectors and strongest in health and human services.
+- % BA (+.08) and turnout (+.07) come from human services (+.13 and +.10).
+- % nonwhite (−.10) comes from religion-related and education organizations.
+- For spending, Medicaid is a health result (+.10), and state-and-local government earnings are +.11 in human services against +.01 for the total.
+
+The full principled grid for human services and health (176,976 specs, every op and drop-one) confirms this within metros:
+
+- human-services spending follows direct government (S&L earnings .11, direct general expenditure .09; about two-thirds of specs significant);
+- health spending follows Medicaid (.10, 78% significant);
+- health filers respond only to the growth kernel (−.11, 91% significant).
+
+Between metros, both strata track the full sector closely (filer partial r correlate .88–.97 across specs). Within metros they diverge (.39–.85).
+
 **Recommendation.**
 
 - Use the full sector for questions about overall density, and report which subsectors carry the result.
 - When the theory is about one kind of organization (government failure in human services, cultural demand for the arts), model that subsector directly, with Poisson.
 - Do not drop subsectors as noise. Dropping religion-related and mutual-benefit filers does not clean the estimates; it only moves a few ministry-heavy metros.
-- Treat diversity and turnout findings as subsector-specific until shown otherwise.
+- Treat diversity and turnout findings as subsector-specific until shown otherwise. This holds within metros too, and it extends to the government terms.
+- Treat subsector as an estimand stratum, reported on the default-model specifications. Do not cross it into the main universe. Human services and health are the named strata for within-metro claims.
 
 **What to report.** The subsector scaling table, the sign-agreement counts per covariate, and the subsector estimates for any covariate the paper's argument rests on.
 
 Subsector counts and spending were rebuilt on 2026-11-17 so that invalid BMF codes no longer fill missing NTEE codes; national subsector counts moved by .03% or less and no partial r in the table moved by more than .004.
 
-*Sources: `R/paper/96_lean_card_evidence.R` (`v11/single/d11_subsector_models.csv`, `d11_sign_agreement.csv`); subsector file: `R/notes/50_followups_jeremy.R` part 3 (`D:/MULTIVERSE/data/followup/p3_*`); `R/notes/58_outline_analyses.R` part C (scaling); `R/notes/56_drop_religion_mutual.R` with `MV_MODEL=lean` (`D:/MULTIVERSE/data/followup/p10_v11_*`); `notes/scaling-aggregation-results.md`.*
+*Sources: `R/paper/96_lean_card_evidence.R` (`v11/single/d11_subsector_models.csv`, `d11_sign_agreement.csv`); subsector file: `R/notes/50_followups_jeremy.R` part 3 (`D:/MULTIVERSE/data/followup/p3_*`); `R/notes/58_outline_analyses.R` part C (scaling); `R/notes/56_drop_religion_mutual.R` with `MV_MODEL=lean` (`D:/MULTIVERSE/data/followup/p10_v11_*`); `notes/scaling-aggregation-results.md`; Evidence 4: `R/notes/108_subsector_fork.R` (`followup/p11_*`), `notes/subsector-fork-results.md`.*
 
 # D12. Sector age as a control {#sec-d12}
 

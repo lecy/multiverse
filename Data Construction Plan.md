@@ -380,7 +380,7 @@ The design separates **strata** (type N: they change the estimand, so they are a
 | Fork | Options |
 |---|---|
 | O1. Legal form | All 501(c) · 501(c)(3) only |
-| O2. Subsector | All · human services (NTEE I–P) · *optional:* each of the 10 NTEE major groups (as in Kim 2015) |
+| O2. Subsector | All · human services (NTEE I–P) · *optional:* each of the 10 NTEE major groups (as in Kim 2015). **Decided 2026-11-28:** this is an estimand stratum, not a crossed fork. It uses the 11 NCCS groups with unknown NTEE excluded, and it is run on the default-model specifications of every identification arm (`R/notes/108_subsector_fork.R`; `notes/subsector-fork-results.md`; D11 Evidence 4). |
 | O3. Size floor | $50k real · $25k nominal (2010+) · none · $100k real (excludes the smallest active orgs) |
 | O4. Org location rule | Filing-year ZIP · current geocode |
 

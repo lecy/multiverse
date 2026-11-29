@@ -379,3 +379,140 @@ The result is 1,155 foundations: Coca-Cola, Humana, Pfizer, Caterpillar, Bank of
 - `hq_float` is built and documented, but it adds nothing to the lean model, in levels or in growth.
 - If a corporate measure is kept for robustness, CBP 551114 (100+ employees) is the one with signal.
 - The foundation term in the lean model is non-corporate foundation wealth. Corporate foundations could be dropped from it, or reported separately, without changing results.
+
+## G. Subsector filers and spending: is there an elite tilt? (added 2026-11-28, `R/notes/111_corporate_hq_subsector.R`)
+
+Part D used BMF registered counts in four groups. This part uses 990 filer counts and spending for all 11 NCCS subsectors, built in `R/notes/108` part 1. The human-services series matches the live panel's `n_filer_c3_hs` to within .03% in every year.
+
+**Models.**
+- Poisson PML with log P, so the zeros are kept.
+- Each HQ measure is entered alone (log P + HQ) and then with the 13 lean covariates.
+- Three arms: cross-section 2022, pooled 2011–2022, and within (metro + year FE).
+- Growth: 2012–22 log growth on the 2012 HQ measure, and on the 2012–22 change in HQ.
+- Sample: 385 metros. Outputs: `$MV_BUILD/data/diagnostics/corphq_sub_{levels,summary,growth}.csv`.
+
+**Partial r of HQ, filers: alone → with the lean set** (cs / pooled); ** = p < .01, * = p < .05.
+
+| Subsector | CBP 100+ | Large public HQs | Public float |
+|---|---|---|---|
+| All 11 | .28** → .14** / .24** → .08 | .33** → .01 / .28** → −.05 | .29** → −.04 / .28** → −.07 |
+| Arts | .16** → .04 / .13* → −.04 | .25** → −.09 / .21** → −.14** | .20** → −.07 / .17** → −.14** |
+| Education (excl. universities) | .26** → .21** / .21** → .13* | .35** → .09 / .28** → −.01 | .29** → .06 / .26** → .02 |
+| Universities | .21** → .00 / .23** → .08 | .18** → −.05 / .16** → −.01 | .20** → .01 / .19** → .03 |
+| Human services | .34** → .17** / .30** → .14** | .30** → .06 / .25** → .01 | .28** → .00 / .28** → −.01 |
+| Hospitals | .24** → .13* / .22** → .12* | .06 → −.04 / .11* → −.04 | .11* → −.02 / .13** → −.05 |
+| International | .05 → −.11* / .04 → −.16** | .33** → −.10 / .24** → −.14** | .25** → −.15** / .22** → −.13** |
+
+Spending gives the same picture. With the lean set, arts spending is negative for all three measures (−.07 to −.14) and international spending is −.13 to −.22.
+
+**Findings.**
+- **Not elite-specific.** On their own, all three measures go with more filers in nearly every subsector (.15–.35). Human services is as strong as the arts or stronger.
+- **The lean set removes the association.**
+  - The EDGAR measures (large public HQs, float) fall to about 0 in 10 of 11 subsectors.
+  - CBP 100+ keeps a modest link for education, human services and hospitals (.12–.21). That is the formalization channel of part C, not an elite channel.
+- **Arts reverses.** The elite subsector Marquis, Davis & Glynn emphasize turns negative given the lean set: −.14** pooled for large public HQs and for float. Corporate metros have the arts sector their wealth, education and foundations predict, or a little less.
+- **Within metros it is close to null.**
+  - Of the 72 within cells with the lean set, 7 reach p < .05, against 3.6 expected by chance.
+  - One is a filer cell: environment, large public HQs .13. The other six are spending cells (.10–.13), mostly float: all 11 subsectors, hospitals, international and public benefit.
+  - None is in the arts or education.
+- **Growth.**
+  - The 2012 HQ level predicts no elite-subsector growth. Arts is −.05 to .08; education filers are −.17**.
+  - Growth in CBP managing offices goes with slightly faster filer growth: arts .11*, health .15**, human services .11*, all .13*. These are small effects.
+- **No problems from adding it.**
+  - No lean term's partial r moves by more than .08. The exception is international spending, at .11–.12.
+  - Δ pseudo-R² is ≤ .002 for filers and ≤ .019 for spending.
+  - Within-metro models are unchanged (moves ≤ .01).
+
+**Reading.** The raw "Golfing Alone" association is there: HQ metros have more nonprofits, including arts organizations. But it is the association of HQ density with metro wealth, education and foundations, and it disappears, or for the arts turns negative, once those are in the model. No subsector shows a corporate effect that the lean set misses. CBP 100+ still goes with filing-scale organizations in education, human services and hospitals.
+
+**Decision (2026-11-28).**
+- Report HQ as a sensitivity analysis, as an add-on block in the multiverse, and not in the default model.
+- Use the alone → with-lean table as the Golfing Alone sidebar.
+- In the add-on block, CBP 100+ is the default measure, with large public HQs and float as swaps.
+- Adding it creates no collinearity or inflation problems. It is kept out of the default only because it would change every v11 number for a term that is null within metros.
+
+## H. What absorbs the HQ association? (added 2026-11-28, `R/notes/110` part H)
+
+**Question.** Is the Golfing Alone effect absorbed by total foundation wealth because that total contains corporate foundations?
+
+**Test.** HQ is entered alone (log P + HQ), then with one lean block at a time, then with the lean set minus one block. The foundation block is run three ways: total, non-corporate only, and corporate only. Outcomes are the filer and spending SAMIs; the years are those with foundation data (2011–15, 2019–22). Output: `corphq_absorb.csv`. The metro series of corporate and other foundation money is now saved as `corphq_corpfdn_metro.csv`.
+
+**Partial r of HQ, filers** (cs / pooled):
+
+| Model | CBP 100+ | Large public HQs | Public float |
+|---|---|---|---|
+| Alone | .38 / .37 | .34 / .33 | .33 / .32 |
+| + foundation assets (total) | .23 / .21 | .13 / .09 | .14 / .13 |
+| + non-corporate foundation assets | .23 / .21 | .15 / .11 | .15 / .14 |
+| + corporate foundation assets | .33 / .30 | .24 / .21 | .25 / .24 |
+| + heterogeneity | .27 / .24 | .24 / .21 | .23 / .21 |
+| + need (poverty, % 65+) | .35 / .28 | .26 / .21 | .28 / .24 |
+| + education (% BA) | .34 / .35 | .17 / .20 | .19 / .23 |
+| + civic (turnout) | .32 / .30 | .27 / .24 | .24 / .23 |
+| + pre-1970 endowment | .30 / .28 | .26 / .24 | .26 / .25 |
+| Full lean set | .18 / .11 | −.01 / −.07 | −.02 / −.06 |
+| Lean, foundations split | .18 / .11 | −.01 / −.08 | −.02 / −.07 |
+
+Spending gives the same ordering.
+
+**Findings.**
+- **Foundation wealth absorbs the most, but it is non-corporate wealth.**
+  - Total and non-corporate foundation assets absorb HQ equally (r = .992 between them). Corporate foundation assets alone absorb much less.
+  - So total foundation density does not take up the HQ association because it contains corporate money. Corporate foundations are 1–4% of that money.
+  - HQ metros are foundation-wealthy metros in general.
+- **No single block carries it.**
+  - For the EDGAR measures, dropping any one block from the lean set leaves HQ near 0: need, heterogeneity, foundations and education each absorb it on their own.
+  - For CBP 100+, dropping a block raises HQ only to .16–.24, from .18.
+- **Social capital (turnout) absorbs little.** Education absorbs the EDGAR measures (.34 → .17) but not CBP managing offices. Part C's professionalization channel shares variance with wealth and foundations rather than with education.
+
+**Causal direction is not identified.**
+- These models show that HQ density, foundation wealth, education, low poverty and professionalized nonprofits explain the same variation. They do not show which way any link runs.
+- Possible directions:
+  - headquarters may create foundations and professional staff;
+  - foundation wealth, educated workforces and established institutions may attract headquarters;
+  - a shared history of wealth may produce all of them.
+- "Absorbed" means redundant in prediction, not unimportant as a cause.
+- This is an open question in `site/10-next.qmd`.
+
+**Measuring corporate philanthropy directly.**
+- **Company foundations: built** (part F; name match to SEC registrants, 1,155 foundations). They are located by the foundation's address.
+- **Not yet built:** company-foundation grants by recipient location, from the 990-PF grant schedule in the e-file XML (recipient name and address). This would show where corporate foundation money is spent, not where the foundation is registered.
+- **Direct corporate giving** (outside foundations) is in no public data by place.
+  - IRS SOI corporation statistics report the charitable deduction nationally, by industry.
+  - CECP and Candid hold firm-level survey and company-sponsored data, which are not public.
+  - A partial source: listed-company proxy statements disclose contributions to charities tied to directors.
+
+**Decision (confirmed 2026-11-28).** HQ is an add-on sensitivity block in the multiverse, not a core covariate. CBP 551114 100+ is the default measure in the block, with large public HQs and public float as swaps. The Golfing Alone sidebar reports the alone → lean table (part G) and this absorption table.
+
+## I. The multiverse add-on block (2026-11-28, `R/lib/42_corporate_hq.R`, `R/multiverse/113_hq_subsector_strata.R`)
+
+**Block.** `corporate` is an add-on block with no default; each alternative adds one measure to the full lean model:
+- `corporate:cbp100` (`cbp_hq_est100`)
+- `corporate:large` (`hq_pub_large`)
+- `corporate:float` (`hq_float`)
+
+All three are type B (they follow the spec's predictor form). The block is opt-in (source the file after `40_multiverse.R`), and its specs come after the v11 grid, so v11 spec ids are unchanged. It has 54,252 specs over the 11 v11 outcomes (all forks, drop none), and all of them fitted.
+
+**HQ term: median partial r [share p < .05]** (cs / pooled / within):
+
+| Measure | Counts | Spending |
+|---|---|---|
+| CBP 100+ | .02 [.41] / .02 [.45] / .03 [.10] | .07 [.51] / .08 [.63] / .01 [.08] |
+| Large public HQs | −.05 [.28] / −.07 [.44] / .02 [.06] | −.01 [.15] / −.02 [.24] / .06 [.12] |
+| Public float | −.09 [.58] / −.12 [.69] / .06 [.15] | −.04 [.17] / −.05 [.32] / .05 [.16] |
+
+**Effect on the lean terms (against the matched v11 default spec):**
+- mean |change in partial r| ≤ .01;
+- the term that moves most is foundation assets, at ≤ .03 on average;
+- sign flips 2–4%, and significance changes 3–6%;
+- within metros, changes are ≤ .01.
+
+**Reading.**
+- Across the multiverse, HQ is a small term.
+- CBP managing offices keep a modest positive spending association between metros.
+- The EDGAR measures lean negative for counts given the lean set. This is clearest for float: −.12 pooled, significant in 69% of specs. That is more negative than in the single SAMI model of part E (−.06); which forks drive it is not yet checked.
+- Within metros, HQ is close to 0.
+- It disturbs nothing else.
+- In the human-services and health strata it is close to 0 everywhere (|median| ≤ .04).
+
+That supports reporting it as a sensitivity block and leaving it out of the core model.

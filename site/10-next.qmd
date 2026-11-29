@@ -58,6 +58,17 @@ and what new data, methods and analyses would move the work toward that goal.
 6. **Size versus number.** Is a community better served by more organizations or by
    larger ones? Counts and spending answer differently, and the right target depends on
    the community's goal.
+7. **Which way do the arrows run?** Several covariates explain the same variation in
+   density. Corporate headquarters, foundation wealth, education, low poverty and
+   professionalized nonprofits travel together, and adding one absorbs another. The
+   models show that they overlap. They do not show the direction of any link:
+   - headquarters may create foundations and professional staff;
+   - foundations, educated workforces and established institutions may attract
+     headquarters;
+   - a common history of wealth may produce all of them.
+
+   A covariate that "disappears" given the others is redundant in prediction. That does
+   not make it unimportant as a cause.
 
 # New data
 
@@ -77,10 +88,20 @@ and what new data, methods and analyses would move the work toward that goal.
 - **Nonprofit employment after 2022.** The BLS research series ends in 2022, with no
   update announced before 2029. QCEW ownership codes or state unemployment-insurance
   records could extend it.
-- **Corporate and elite presence.** Public-company headquarters grow large
-  nonprofits, especially elite-oriented ones [@marquis2013golfing]. The multiverse has
-  no measure of corporate presence yet. Headquarters counts, from SEC filings, would
-  test whether local business leadership is a lever for community funders.
+- **Corporate philanthropy, measured directly.** Corporate density has been found to
+  grow elite-oriented nonprofits [@marquis2013golfing]. Headquarters counts (SEC
+  filings, Census CBP managing offices) and company foundations (matched by name) are
+  now built. On their own they go with denser sectors, the arts included. Given the
+  core covariates the association disappears, and for the arts it turns slightly
+  negative. Non-corporate foundation wealth, need, heterogeneity and education take it
+  up. Two pieces are still missing:
+  - grants from company foundations by recipient location (990-PF grant schedules),
+    rather than by the foundation's address;
+  - direct corporate giving, much of corporate philanthropy, which is in no public
+    data by place.
+
+  With both, the question would become whether corporate money reaches local
+  organizations, not only whether headquarters sit in rich places.
 
 # New methods
 

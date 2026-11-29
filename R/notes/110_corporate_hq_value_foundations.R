@@ -21,6 +21,9 @@
 ##                   extracts 2011-15 and 2019, e-file 2020-24 (as in 06_npo_assemble.R; 2016-18
 ##                   are missing in the SOI and skipped here). Location: e-file geocode, else the BMF
 ##                   location of the nearest year.
+##   H. absorption   which lean block absorbs the HQ association (HQ alone, + one block, lean minus one
+##                   block), with the foundation block as total, non-corporate and corporate assets
+##                   (added 2026-11-28; corphq_absorb.csv, metro foundation split corphq_corpfdn_metro.csv)
 ## Lean model, SAMI form, metros 2011-2022 (cs = 2022), as in 107/109.
 ##
 ## Run from multiverse/: Rscript R/notes/110_corporate_hq_value_foundations.R > $MV_BUILD/logs/110.log 2>&1
@@ -308,4 +311,37 @@ f3[ , c := cell( pr, p ) ]
 cat( "\n== F3. partial r of HQ and the foundation terms, by model ==\n" )
 print( dcast( f3[ term %in% c( "h_cbp100", "h_float", "s_pf_assets", "s_pfc_assets", "s_pfo_assets", "s_pfc_grants", "s_pfo_grants" ) ],
               model + term ~ outcome + ident, value.var = "c" ) )
+
+## ============================================================================
+## H. which covariates absorb the HQ association? (added 2026-11-28)
+## HQ alone (log P + HQ), HQ + one lean block, HQ + the lean set without one block, and HQ + the lean set.
+## The foundation block is run three ways: total foundation assets (the lean term), non-corporate
+## foundation assets only, and corporate foundation assets only, to test whether total foundation
+## wealth absorbs HQ because it contains corporate money. Years with foundation data (DF).
+## ============================================================================
+fwrite( p[ , .( cbsa = cbsa_c, year, pfc_assets, pfo_assets, pfc_grants, pfo_grants, n_pfc ) ],
+        file.path( DOUT, "corphq_corpfdn_metro.csv" ) )
+BLK <- list( need = c( "poverty_rate", "pct_65plus" ), heterogeneity = c( "gini_m", "pct_nonwhite", "rel_frac", "age_sd" ),
+             foundations = "s_pf_assets", foundations_noncorp = "s_pfo_assets", foundations_corp = "s_pfc_assets",
+             education = "pct_ba", civic = "turnout", growth = "lag_g10", gov_direct = "s_gov_earn",
+             gov_indirect = "s_medicaid", history = "s_hist" )
+CORE_BLK <- setdiff( names( BLK ), c( "foundations_noncorp", "foundations_corp" ) )
+hres <- list()
+for ( h in c( "h_cbp100", "h_large", "h_float" ) ) for ( y in c( "y_filer", "y_spend" ) ) {
+  add <- function( xs, m ) hres[[ length( hres ) + 1 ]] <<- fit3( DF, y, c( xs, h ), c( "cs", "pooled" ) )[ term == h ][ , `:=`( hq = h, outcome = y, model = m ) ]
+  add( character( 0 ), "alone" )
+  for ( b in names( BLK ) ) add( BLK[[ b ]], paste0( "+ ", b ) )
+  for ( b in CORE_BLK ) add( setdiff( LEAN, BLK[[ b ]] ), paste0( "lean - ", b ) )
+  add( LEAN, "lean" )
+  add( c( setdiff( LEAN, "s_pf_assets" ), "s_pfo_assets" ), "lean, non-corporate foundations" )
+  add( c( setdiff( LEAN, "s_pf_assets" ), "s_pfo_assets", "s_pfc_assets" ), "lean, foundations split" )
+}
+hres <- rbindlist( hres )
+fwrite( hres, file.path( DOUT, "corphq_absorb.csv" ) )
+hres[ , c := cell( pr, p ) ]
+cat( "\n== H. partial r of HQ by model (cs / pooled) ==\n" )
+ord <- unique( hres$model )
+print( dcast( hres[ , model := factor( model, ord ) ], model ~ hq + outcome + ident, value.var = "c" ), nrows = 100 )
+cat( "\n-- correlation of total and non-corporate foundation assets (SAMI), 2022:",
+     round( D[ year == CS_YEAR, cor( s_pf_assets, s_pfo_assets, use = "complete" ) ], 3 ), "--\n" )
 log_msg( "done" )
