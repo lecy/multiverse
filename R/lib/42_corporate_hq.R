@@ -16,10 +16,13 @@
 ## Source AFTER 40_multiverse.R with MV_MODEL = "lean". It changes BLOCKS and COVS only in
 ## that R process. mv_grid() appends add-on specs after the base grid, so v11 spec_ids
 ## are unchanged.
+## Since npdensity 0.3.0 the block is defined in the package (mv_optional_blocks()); this file
+## takes it from mv_spec_config( "lean", addons = "corporate" ) and sets the globals 40 reads.
 
 stopifnot( exists( "BLOCKS" ), MV_MODEL == "lean" )
-HQ_ALTS <- list( cbp100 = "cbp_hq_est100", large = "hq_pub_large", float = "hq_float" )
-BLOCKS$corporate <- list( default = character( 0 ), alt = HQ_ALTS )
-COVS <- rbind( COVS[ !var %in% unlist( HQ_ALTS ) ],
-               data.table( var = unlist( HQ_ALTS, use.names = FALSE ), block = "corporate", type = "B" ), fill = TRUE )
+local( {
+  cfg <- mv_spec_config( "lean", addons = "corporate" )
+  assign( "BLOCKS", cfg$blocks, globalenv() ); assign( "COVS", cfg$covs, globalenv() )
+} )
+HQ_ALTS <- BLOCKS$corporate$alt
 HQ_OPS <- paste0( "corporate:", names( HQ_ALTS ) )

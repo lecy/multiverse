@@ -14,7 +14,9 @@
 ##   Rscript R/multiverse/113_hq_subsector_strata.R run [workers]     resumable batches -> data/spec/run_principled_hq_strata/
 ##   Rscript R/multiverse/113_hq_subsector_strata.R summary           tables -> same folder, summary_*.csv
 ## MV_V11_DIR: the v11 run (default D:/MV_CLEAN/build/data/spec/run_principled_v11)
-## MV_SUBSECTOR_FILE: 108 part 1 output (default D:/MV_CLEAN/build/data/followup/p11_subsector_cbsa_year.csv)
+## Subsector outcomes: the subsector frame in data/subsector_cbsa_year/ (data release v1.2-data, build
+##   step 06b), or a long file in MV_SUBSECTOR_FILE (e.g. the 108 part 1 output the 2026-11-28 runs read,
+##   identical for 2000-2022). Strata grid and columns: npdensity mv_strata_grid() / mv_add_subsectors().
 ## MV_STRATA_SET: "core" (default; HQ add-on + human services + health, run_principled_hq_strata/) or
 ##   "extra" (strata only: arts, religion-related, education excl. universities, universities, hospitals,
 ##   environment, public & societal benefit -> run_principled_strata_extra/, spec_id 6e7 + row; the
@@ -37,43 +39,43 @@ RUN_DIR <- if ( SET == "core" ) CORE_DIR else file.path( OUT$spec, "run_principl
 BAT <- file.path( RUN_DIR, "batches" )
 dir.create( BAT, recursive = TRUE, showWarnings = FALSE )
 V11 <- Sys.getenv( "MV_V11_DIR", "D:/MV_CLEAN/build/data/spec/run_principled_v11" )
-F_SUB <- Sys.getenv( "MV_SUBSECTOR_FILE", "D:/MV_CLEAN/build/data/followup/p11_subsector_cbsa_year.csv" )
+F_SUB <- Sys.getenv( "MV_SUBSECTOR_FILE", "" )                 # "" = the released subsector frame in data/
 KEYS <- c( "construct", "hu", "ident", "dv_form", "pred_form", "rhs_logP", "unit", "est", "cs_year", "outlier" )
 GRP_LAB <- c( hs = "human services", hel = "health (excl. hospitals)", art = "arts", rel = "religion-related",
               edu = "education (excl. universities)", uni = "universities", hos = "hospitals", env = "environment",
               psb = "public & societal benefit" )
-SFX <- if ( SET == "core" ) c( "hs", "hel" ) else c( "art", "rel", "edu", "uni", "hos", "env", "psb" )
-SUB_GRPS <- setdiff( toupper( SFX ), "HS" )                     # NCCS group codes read from the 108 file
+GROUPS <- if ( SET == "core" ) c( "HMS", "HEL" ) else c( "ART", "REL", "EDU", "UNI", "HOS", "ENV", "PSB" )
+SFX <- mv_subsectors()[ match( GROUPS, grp ), suffix ]
 STRATA <- setNames( c( paste0( "n_filer_c3_", SFX ), paste0( "exp_c3_", SFX ) ), rep( c( "n_filer_c3", "exp_c3" ), each = length( SFX ) ) )
 
 ## ---- specification set ----------------------------------------------------------------
+## strata: npdensity::mv_strata_grid() (0.3.0), filer then spending, groups in GROUPS order
 grid <- build_grid( "principled" )[ is.na( dup_of ) ]
 base_n <- grid[ !op %in% HQ_OPS, .N ]
 stopifnot( base_n == 432432L )                                  # v11 grid unchanged
 hq <- if ( SET == "core" ) grid[ op %in% HQ_OPS ][ , set := "hq_addon" ] else grid[ 0 ]
-st <- rbindlist( lapply( seq_along( STRATA ), function( i ) {
-  g <- grid[ outcome == names( STRATA )[ i ] ]
-  g[ , `:=`( base_outcome = outcome, outcome = STRATA[[ i ]], set = "stratum" ) ] } ) )
-st[ , spec_id := ( if ( SET == "core" ) 5e7 else 6e7 ) + seq_len( .N ) ]
+st <- mv_strata_grid( grid, GROUPS, id_offset = if ( SET == "core" ) 5e7 else 6e7 )[ , set := "stratum" ][ , stratum := NULL ]
 specs <- rbind( hq, st, fill = TRUE )
 specs[ , batch := ( seq_len( .N ) - 1L ) %/% BATCH + 1L ]
 log_msg( "HQ add-on specs: ", format( nrow( hq ), big.mark = "," ), "; strata specs: ", format( nrow( st ), big.mark = "," ),
          "; batches: ", max( specs$batch ) )
 
-## ---- panel with the health stratum ----------------------------------------------------------
+## ---- panel with the subsector outcome columns ------------------------------------------------
+## The subsector frame of data release v1.2-data (build step 06b; data/subsector_cbsa_year/), or
+## MV_SUBSECTOR_FILE. It reproduces the 108 part 1 file used for the runs of 2026-11-28 exactly for
+## 2000-2022 and adds 2023-24, which no specification reads. mv_add_subsectors() keeps the panel's
+## own n_filer_c3_hs / exp_c3_hs for human services, as the runs did.
 strata_panel <- function() {
   P <- load_panel()
-  sub <- fread( F_SUB, colClasses = list( character = "cbsa" ) )[ grp %in% c( SUB_GRPS, "HMS" ) ]
-  w <- dcast( sub, cbsa + year ~ grp, value.var = c( "n", "exp" ), fill = 0 )
-  P <- merge( P, w, by = c( "cbsa", "year" ), all.x = TRUE )
-  yy <- P$year %in% 2000:2022
-  for ( g in SUB_GRPS ) for ( v in c( "n", "exp" ) ) {         # zero, not missing, inside the subsector panel years
-    x <- P[[ paste0( v, "_", g ) ]]
-    set( P, j = paste0( if ( v == "n" ) "n_filer_c3_" else "exp_c3_", tolower( g ) ), value = fifelse( yy, fifelse( is.na( x ), 0, x ), NA_real_ ) ) }
-  P[ , chk_hms := fifelse( is.na( n_HMS ), 0, n_HMS ) ]
-  ck <- P[ yy, .( r = sum( chk_hms ) / sum( n_filer_c3_hs, na.rm = TRUE ) ), keyby = year ]
-  stopifnot( all( abs( ck$r - 1 ) < .01 ) )                     # subsector file agrees with the panel
-  P[ , c( grep( "^(n|exp)_[A-Z]{3}$", names( P ), value = TRUE ), "chk_hms" ) := NULL ]
+  sub <- if ( nzchar( F_SUB ) ) {
+    s <- fread( F_SUB, colClasses = list( character = "cbsa" ) )
+    if ( "n" %in% names( s ) ) setnames( s, c( "n", "exp" ), c( "n_filer_c3", "exp_c3" ) )
+    s
+  } else mv_read_frame( "subsector_cbsa_year", dir = "data" )
+  P <- mv_add_subsectors( P, sub, GROUPS )
+  hs <- merge( sub[ grp == "HMS", .( hms = sum( n_filer_c3 ) ), keyby = year ],
+               P[ , .( panel = sum( n_filer_c3_hs, na.rm = TRUE ) ), keyby = year ], by = "year" )[ year %in% 2000:2022 ]
+  stopifnot( all( abs( hs$hms / hs$panel - 1 ) < .01 ) )        # subsector frame agrees with the panel
   P
 }
 

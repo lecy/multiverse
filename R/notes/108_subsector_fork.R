@@ -17,6 +17,10 @@
 ##   Part 4  summary: median partial r by subsector x arm x term, sign agreement with the 11-group
 ##           total, share significant, and the subsector variance split (between vs within metros).
 ##
+##
+## 2026-11-29: part 1 is now build step 06b (R/build/C_npo_panel/06b_npo_subsector.R), which writes
+## the subsector frame released in v1.2-data (data/subsector_cbsa_year/); it reproduces p11 exactly
+## for 2000-2022. Part 1 here is kept as the record of the first run.
 ## Outputs: BUILD/data/followup/p11_*  (BUILD = D:/MV_CLEAN/build on this machine)
 ## Run from multiverse/:
 ##   $env:MV_BUILD = "D:/MV_CLEAN/build"; $env:MV_MODEL = "lean"
