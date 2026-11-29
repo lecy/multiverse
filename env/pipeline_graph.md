@@ -17,6 +17,7 @@ flowchart LR
     s09a["09a efile_grants"]
     s09["09 npo_grants"]
     s06["06 npo_assemble"]
+    s06b["06b npo_subsector"]
     s07["07 npo_bls"]
     s11["11 cov_pep_char"]
     s12["12 cov_bea"]
@@ -35,6 +36,7 @@ flowchart LR
     s25["25 cov_endowment"]
     s26["26 cov_lag_kernel"]
     s27["27 cov_acs_metro"]
+    s28["28 cov_corporate_hq"]
     s30["30 assemble_analysis"]
   end
   subgraph checks
@@ -62,6 +64,12 @@ flowchart LR
   s02b --> s06
   s08 --> s06
   s01 --> s06
+  s03 --> s06b
+  s04 --> s06b
+  s05 --> s06b
+  s02 --> s06b
+  s06 --> s06b
+  s01 --> s06b
   s01 --> s07
   s01 --> s11
   s01 --> s12
@@ -91,6 +99,8 @@ flowchart LR
   s01 --> s26
   s06 --> s26
   s01 --> s27
+  s01 --> s28
+  s02 --> s28
   s06 --> s30
   s01 --> s30
   s11 --> s30
@@ -110,6 +120,7 @@ flowchart LR
   s25 --> s30
   s26 --> s30
   s27 --> s30
+  s28 --> s30
   s06 --> s10
   s03 --> s10
   s04 --> s10

@@ -2,10 +2,12 @@
 ## Writes the final research frames into the repository as one parquet file per year, so
 ## each piece stays far below GitHub's 50 MB warning and the frames ship with a tagged release.
 ##   Rscript env/release_slices.R [build_dir] [out_dir=data]
-## build_dir defaults to MV_BUILD; it must hold data/analysis/{cbsa_year,county_year}.parquet.
+## build_dir defaults to MV_BUILD; it must hold data/analysis/{cbsa_year,county_year,
+## subsector_cbsa_year}.parquet (the last from step 06b, since v1.2-data).
 ## Writes:
 ##   data/cbsa_year/cbsa_year_<year>.parquet     23,125 rows in 25 files (every column, year included)
 ##   data/county_year/county_year_<year>.parquet 78,600 rows in 25 files
+##   data/subsector_cbsa_year/subsector_cbsa_year_<year>.parquet  long: cbsa x year x NCCS group
 ##   data/variable_dictionary.csv                 copy of docs/variable_dictionary.csv
 ##   data/MANIFEST.csv   file, frame, year, rows, cols, bytes, sha256
 ##   data/FRAMES.csv     frame, rows, cols, years, sort keys, sha256 of the column names and types
@@ -15,7 +17,8 @@ suppressPackageStartupMessages( { library( data.table ); library( arrow ) } )
 a <- commandArgs( TRUE )
 BUILD <- if ( length( a ) >= 1 ) a[1] else Sys.getenv( "MV_BUILD" )
 OUT   <- if ( length( a ) >= 2 ) a[2] else "data"
-KEYS  <- list( cbsa_year = c( "cbsa", "year" ), county_year = c( "geoid", "year" ) )
+KEYS  <- list( cbsa_year = c( "cbsa", "year" ), county_year = c( "geoid", "year" ),
+               subsector_cbsa_year = c( "cbsa", "year", "grp" ) )
 sha   <- function( f ) digest::digest( f, "sha256", file = TRUE )
 schema_sig <- function( d ) digest::digest( paste( names( d ), vapply( d, function( x ) class( x )[1], "" ), collapse = ";" ), "sha256", serialize = FALSE )
 

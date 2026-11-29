@@ -334,3 +334,4 @@ hist_pre1970,history,25,cbsa,FALSE,Share of the 2000 public-charity stock ruled 
 lag_g5,history,26,cbsa,FALSE,"Population growth kernel, 5-year lag"
 lag_g10,history,26,cbsa,FALSE,"Population growth kernel, 10-year lag"
 gini_m,need,27,cbsa,FALSE,Metro household-income Gini from summed ACS brackets (2010-24)
+grp,keys,06b,subsector,FALSE,"NCCS subsector of the subsector frame (subsector_cbsa_year, one row per CBSA x year x group): ART, EDU (excl. universities), ENV, HEL (excl. hospitals), HMS, IFA, PSB, REL, MMB, HOS, UNI, or UNU (unknown NTEE). In that frame n_filer_c3 and exp_c3 are the group's active c3 filers and spending (2022 $); the groups add up to the cbsa_year series"

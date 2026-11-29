@@ -1,11 +1,14 @@
 # Research frames
 
-These are the two final research frames of the nonprofit-density project: one row per place and year, 2000–2024, with nonprofit outcomes and every covariate the multiverse uses. They are stored as one parquet file per year, so each file stays small enough for git. Each tagged release of this repository freezes one version of them.
+These are the final research frames of the nonprofit-density project. The two main frames have one row per place and year, 2000–2024, with nonprofit outcomes and every covariate the multiverse uses. The subsector frame splits the CBSA filer and spending outcomes by NCCS subsector. Each frame is stored as one parquet file per year, so each file stays small enough for git. Each tagged release of this repository freezes one version of them.
 
 | Frame | Unit | Rows × columns | Files | Size |
 |---|---|---|---|---|
-| `cbsa_year/` | 2023 CBSA (metro and micro, 925) × year | 23,125 × 433 | `cbsa_year_2000.parquet` … `_2024` | 50 MB |
-| `county_year/` | county-equivalent, 2023 delineation (CT planning regions) × year | 78,600 × 365 | `county_year_2000.parquet` … `_2024` | 110 MB |
+| `cbsa_year/` | 2023 CBSA (metro and micro, 925) × year | 23,125 × 436 | `cbsa_year_2000.parquet` … `_2024` | 50 MB |
+| `county_year/` | county-equivalent, 2023 delineation (CT planning regions) × year | 78,600 × 368 | `county_year_2000.parquet` … `_2024` | 110 MB |
+| `subsector_cbsa_year/` | CBSA × year × NCCS subsector (long; only groups with filers) | 200,051 × 5 | `subsector_cbsa_year_2000.parquet` … `_2024` | 2 MB |
+
+The subsector frame has `cbsa`, `year`, `grp`, `n_filer_c3` (active 501(c)(3) filers) and `exp_c3` (their expenses, 2022 dollars). `grp` is one of the 11 NCCS groups (ART, EDU excluding universities, ENV, HEL excluding hospitals, HMS, IFA, PSB, REL, MMB, HOS, UNI) or UNU for an unknown NTEE code (at most 1.4% of filers). A missing CBSA-year-group means zero. The groups add up to `cbsa_year`'s `n_filer_c3` and `exp_c3`, and HMS is its `n_filer_c3_hs` and `exp_c3_hs`, in every cell. Build step 06b makes it with step 06's rules.
 
 - **`variable_dictionary.csv`:** one row per variable, giving its group, the build step that makes it, which frame carries it, whether it is gap-filled, and a description. The gap-fill variants `_obs`, `_lin` and `_locf` share their base variable's row.
 - **`MANIFEST.csv`:** each file's frame, year, rows, columns, bytes and sha256.
@@ -44,7 +47,13 @@ It takes about 35 minutes on 22 workers. With `MV_RUN_V10=TRUE` it also runs v10
 
 Code version: the release tag on this commit.
 
-**Versions:** `v1.0-data` had 422 (CBSA) and 354 (county) columns. This version adds the 11 corporate-headquarters columns of step 28 to both frames: `hq_pub`, `hq_pub_large`, `cbp_hq_est`, `cbp_hq_est100`, `cbp_hq_emp`, `cbp_hq_emp_imp`, `cbp_hq_est100_imp` and `cbp_hq_nosmall`, plus the per-100,000 rates `hq_pub_per100k`, `hq_pub_large_per100k` and `cbp_hq_est_per100k`. Every other column is identical to `v1.0-data`. The frames come from a rebuild with the package code (npdensity, PACKAGE-PLAN.md Step 1b) from the frozen inputs, including the `sec-edgar` and `census-cbp` freeze. CBP covers 2000–2023, so the CBP columns are missing for 2024.
+**Versions:**
+
+- **`v1.2-data`** (2026-11-29) adds two things to `v1.1-data`. Every `v1.1-data` column is identical.
+  - Three public-float columns of step 28 (part A6), in both frames: `hq_float`, `hq_float_n` and `hq_float_pc`. `hq_float` is the summed SEC `EntityPublicFloat` of the headquartered public firms, 2011 on. Built from the `sec-edgar` frames freeze.
+  - The subsector frame `subsector_cbsa_year/`, from build step 06b on the same clean-room NPO tables as `v1.1-data`. It feeds the subsector strata of the paper (D11).
+  - `env/stage_v1.2.R` assembled the frames and `env/release_slices.R` cut them.
+- **`v1.1-data`:** `v1.0-data` had 422 (CBSA) and 354 (county) columns. `v1.1-data` adds the 11 corporate-headquarters columns of step 28 to both frames: `hq_pub`, `hq_pub_large`, `cbp_hq_est`, `cbp_hq_est100`, `cbp_hq_emp`, `cbp_hq_emp_imp`, `cbp_hq_est100_imp` and `cbp_hq_nosmall`, plus the per-100,000 rates `hq_pub_per100k`, `hq_pub_large_per100k` and `cbp_hq_est_per100k`. Every other column is identical to `v1.0-data`. The frames come from a rebuild with the package code (npdensity, PACKAGE-PLAN.md Step 1b) from the frozen inputs, including the `sec-edgar` and `census-cbp` freeze. CBP covers 2000–2023, so the CBP columns are missing for 2024.
 
 ## Sources, licences and citation
 

@@ -3,10 +3,10 @@
 ## other inputs: no data hub, no S3, no build.
 ##   Rscript R/multiverse/run_from_release.R [workers] [out_dir=replication] [run=principled_v11]
 ##
-##   1. Recompile: reads the year slices in data/cbsa_year/ and data/county_year/, checks each
+##   1. Recompile: reads the year slices of every frame in data/FRAMES.csv (cbsa_year, county_year and, since v1.2-data, subsector_cbsa_year), checks each
 ##      file against data/MANIFEST.csv (sha256), binds them, restores the sort order, and checks
 ##      rows, columns and column types against data/FRAMES.csv. Writes the full frames to
-##      <out_dir>/data/analysis/{cbsa_year,county_year}.parquet.
+##      <out_dir>/data/analysis/<frame>.parquet.
 ##   2. Runs the universe: R/multiverse/44_run_universe.R principled with MV_MODEL=lean (run v11,
 ##      432,432 specifications), batch size 2000, into <out_dir>/data/spec/run_<run>/
 ##      (specs.parquet, coefs.parquet). Resumable: finished batches are skipped on a rerun.
