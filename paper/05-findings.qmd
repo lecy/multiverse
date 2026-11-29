@@ -7,7 +7,7 @@ nocite: |
   @steegen2016increasing, @simonsohn2020specification, @young2017model, @delgiudice2021traveler, @silberzahn2018many, @breznau2022observing, @lecy2013nonprofit
 ---
 
-**Five findings.** All results are from run v11: 432,432 specifications of the 13-covariate model of `02-variables.qmd`, over 387 metros and 925 CBSAs, 2010–2022. The registered-stock specifications were also refit with grassroots (registered public charities that do not file above the floor) as the outcome. Every summary here reports filers, grassroots and spending separately. The two count populations disagree on several covariates (D1), so a "counts" summary that pools them averages opposite answers.
+**Six findings.** All results are from run v11: 432,432 specifications of the 13-covariate model of `02-variables.qmd`, over 387 metros and 925 CBSAs, 2010–2022. The registered-stock specifications were also refit with grassroots (registered public charities that do not file above the floor) as the outcome. Every summary here reports filers, grassroots and spending separately. The two count populations disagree on several covariates (D1), so a "counts" summary that pools them averages opposite answers.
 
 1. **Four decisions change conclusions; the forks most papers check do not.**
    - Changing only the outcome population (filers vs. grassroots), the identification, the measure of a construct or the predictor form changes 22–44% of covariate verdicts.
@@ -27,6 +27,10 @@ nocite: |
    - Grassroots density follows civic and religious structure and recent growth: religious fractionalization .28, turnout .20, growth kernel −.16.
    - % nonwhite is negative for filers (−.07) and positive for grassroots (+.11).
    - Spending shares the filers' education and endowment terms, more weakly.
+6. **Between metros the subsectors share one model; within metros each responds to something different** (@sec-subsectors).
+   - **Between metros:** human services, public benefit, education, health and arts track the full sector (filer partial r correlate .86–.95 in the same specifications). Religion-related organizations, hospitals and universities follow other models.
+   - **Within metros, filers:** the growth kernel is carried by health and human services, % BA and turnout by human services, and % nonwhite by religion-related and education organizations.
+   - **Within metros, spending:** human services follow direct government, health follows Medicaid, and environment follows private giving.
 
 # Decision importance {#sec-importance}
 
@@ -174,6 +178,73 @@ The **recommended** answer follows every card at once (42 specifications for eac
 - **The growth kernel fades in the cross-section** (−.05 for filers, −.10 for grassroots). With the endowment in the model, the two split one Sunbelt fact in levels (D8); within metros the growth kernel remains the main term.
 - **For spending, fewer things survive.** % BA, the endowment, Medicaid and age SD are significant in at least 98% of recommended specifications; poverty, % nonwhite and turnout are not.
 
+# Who responds: subsector strata {#sec-subsectors}
+
+The full-sector outcome is a weighted average of organizations that respond to different conditions (D11). To see which organizations carry each result, every filer and spending specification of the principled grid was refitted with the outcome restricted to one NCCS subsector. That covers every measurement swap, every drop-one and the corporate-HQ add-on. Nine strata were run:
+
+- human services (HMS) and public & societal benefit (PSB);
+- health excluding hospitals (HEL), hospitals (HOS), education excluding universities (EDU) and universities (UNI);
+- arts (ART), environment (ENV) and religion-related (REL).
+
+That is 796,392 specifications, all fitted. International and mutual benefit were not run; their counts are thin, and in the default-model fork they are noise around the total (D11, Evidence 4). Subsector is an estimand stratum, so it is reported here rather than crossed into @tbl-impact.
+
+| Stratum | Filers, cross-section | Filers, within | Spending, cross-section | Spending, within |
+|---|---|---|---|---|
+| Human services | .95 | .85 | .80 | .61 |
+| Public & societal benefit | .92 | .64 | .70 | .30 |
+| Education (excl. universities) | .88 | .58 | .56 | .38 |
+| Health (excl. hospitals) | .88 | .53 | .80 | .39 |
+| Arts | .86 | .74 | .59 | .21 |
+| Environment | .72 | .38 | .41 | .20 |
+| Hospitals | .59 | −.05 | .80 | .64 |
+| Universities | .57 | .23 | .69 | .33 |
+| Religion-related | .35 | .32 | .52 | .02 |
+
+: Agreement of each stratum with the full sector: correlation of partial r over covariates and matched specifications. {#tbl-strata-agree}
+
+**Between metros, most strata tell the full sector's story.**
+
+- % BA and the pre-1970 endowment are positive in all nine strata.
+- The five civic strata correlate .86–.95 with the full sector for filers.
+- **Arts and environment add an age and civic pattern.** % 65+ is +.13 for both (significant in 87% and 75% of specifications), against .02 for the full sector. Census mail response is −.15 and −.18. Environment also tracks turnout (+.12, 77%).
+- **Religion-related organizations are a different model** (.35). They follow religious concentration (−.19, 95%), giving (+.11 to +.14) and recent growth (+.09).
+- **Hospitals and universities follow growth, not education.** The growth kernel is −.14 and −.17. % BA is .03 for hospitals.
+
+| Covariate | Full | HMS | HEL | ART | REL | EDU | UNI | HOS | ENV | PSB |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Growth kernel | **−.15** (84) | **−.10** (69) | **−.11** (91) | −.05 (23) | −.03 (6) | −.05 (4) | −.07 (19) | −.04 (8) | −.05 (27) | −.04 (10) |
+| % BA | **.08** (52) | **.12** (65) | .03 (2) | .03 (2) | −.03 (0) | .00 (1) | −.02 (0) | −.06 (27) | **−.07** (50) | .07 (32) |
+| Turnout | .07 (36) | **.10** (63) | −.05 (1) | .00 (0) | −.04 (5) | .01 (4) | .06 (3) | .05 (1) | .07 (21) | .02 (19) |
+| % nonwhite | **−.10** (63) | −.04 (28) | −.04 (19) | −.04 (8) | **−.10** (62) | **−.09** (64) | .06 (19) | .02 (0) | −.06 (35) | .02 (0) |
+| Per-capita income (swap) | **.10** (65) | **.09** (65) | .08 (35) | .02 (8) | .03 (8) | .02 (11) | −.03 (1) | .01 (4) | .03 (20) | **.10** (56) |
+| Unemployment (swap) | **−.07** (65) | −.03 (8) | .02 (0) | **−.09** (68) | −.02 (1) | −.09 (45) | .01 (0) | −.04 (0) | −.04 (6) | .04 (23) |
+| Age SD | −.08 (39) | −.01 (13) | .00 (0) | −.08 (34) | −.06 (17) | −.04 (2) | −.03 (4) | **.12** (90) | .00 (3) | **−.08** (50) |
+
+: Filers within metros (2010–2022): median partial r (% of specifications significant at p < .05). Bold where at least 50% are significant and the sign matches the median. "Swap" terms enter only in specifications that use that measure. {#tbl-strata-filers}
+
+| Covariate | Full | HMS | HEL | ART | REL | EDU | UNI | HOS | ENV | PSB |
+|---|---|---|---|---|---|---|---|---|---|---|
+| S&L govt earnings | .01 (6) | **.11** (64) | .00 (4) | .01 (17) | −.03 (0) | −.04 (10) | −.01 (6) | .01 (5) | .03 (30) | .06 (36) |
+| Direct general expenditure (swap) | .05 (23) | **.09** (66) | .01 (4) | .00 (3) | .01 (8) | −.06 (23) | −.07 (13) | .04 (9) | .03 (15) | .07 (30) |
+| Medicaid | .04 (12) | .03 (13) | **.10** (78) | .00 (6) | −.04 (20) | .05 (30) | .02 (0) | −.01 (1) | .00 (3) | .01 (10) |
+| Contributions per return (swap) | .02 (15) | .07 (38) | .05 (30) | .05 (35) | .01 (10) | .03 (8) | .00 (0) | −.03 (3) | **.10** (57) | .06 (22) |
+| Per-capita income (swap) | .06 (38) | **.12** (72) | .05 (49) | .05 (35) | −.01 (0) | .05 (9) | .00 (0) | .03 (17) | **.10** (50) | **.11** (72) |
+| Age SD | **.09** (51) | .01 (1) | .00 (0) | −.06 (27) | −.01 (0) | −.06 (24) | .01 (0) | **.11** (78) | −.01 (0) | .00 (0) |
+
+: Spending within metros (2010–2022), as in @tbl-strata-filers. {#tbl-strata-spending}
+
+**Within metros, each headline term has one or two carriers** (@tbl-strata-filers).
+
+- **The growth kernel is negative in every stratum,** but it is significant mainly in health (91%) and human services (69%). It is a sector-wide sign carried by two subsectors.
+- **% BA and turnout** are human-services results. Environment reverses % BA (−.07, significant in 50%).
+- **% nonwhite** comes from religion-related (−.10) and education (−.09) organizations.
+- **Income** works through human services and public benefit (.09–.10). **Unemployment** works through arts and education (−.09).
+- **Hospitals** respond to one term only, age SD (+.12, 90%). Their agreement with the full sector is −.05.
+
+**Within metros, spending follows a different funding channel in each stratum** (@tbl-strata-spending). Human services follow direct government: S&L earnings .11 and direct general expenditure .09, each significant in about two-thirds of specifications. Health follows Medicaid (.10, 78%), and environment follows private giving (contributions per return .10, 57%). Public benefit follows income (.11, 72%). The full sector shows none of these channels clearly (≤ .05), because each is confined to its own subsector.
+
+**What this means for reporting.** Between metros, the full sector is a fair summary of the civic subsectors. Within metros, a full-sector coefficient should be reported with the stratum that carries it. A government-funding result should be reported with its delivery channel: direct government for human services, Medicaid for health.
+
 # Sensitivity analyses: reported, not forked {#sec-sensitivity}
 
 | Check | What was re-fit | Largest effect | Treatment |
@@ -188,6 +259,7 @@ The **recommended** answer follows every card at once (42 specifications for eac
 | 2018 tax law | 34,914 contribution specs, 13 covariates | Other covariates ≤ .023; contribution terms +.05 in count cross-sections (+.03–.04 with six covariates) | Note (Fact 7, Evidence 6b) |
 | Revenue floor (\$50k real vs. none) | 93 default-model 2022 specs, 13 covariates | Median \|Δr\| .018 (largest .087); no term's median moves more than .04 | One sentence (Fact 7, Evidence 1) |
 | Multi-state metros dropped | 93 default-model 2022 specs per outcome, 13 covariates | Median \|Δr\| .009–.015; state-FE endowment for filers .18 → .25; endowment for spending about halves under every estimator | Report the endowment both ways (D9, Evidence 5) |
+| Corporate HQ presence (CBP managing offices 100+, large public HQs, public float) | Add-on block: 54,252 specs, the 13-covariate default plus one HQ measure, every fork, 11 outcomes; and in all nine subsector strata | Other covariates move .01 on average (largest .03, foundation assets), sign flips in 2–4% of pairs. The HQ term itself is small (float −.12 for counts pooled), about 0 within metros, and matters in no subsector | Add-on, not a core covariate (`notes/corporate-hq-measures.md`) |
 
 : Sensitivity analyses. {#tbl-sensitivity}
 
@@ -200,7 +272,7 @@ None of these is a fork. Each is smaller than winsorizing, which is itself a for
 - **Not testable with these data:** hospital ownership and state contracting (AHA survey, CMS Provider of Services, Medicaid) behind the regional gap (Fact 5, Evidence 7). Nothing in the paper is causal.
 - **Not run, by design:** commuting zones, government grants received by nonprofits (Form 990 line 1e, absent from the IRS extracts for 2011–2019), crime, the Elazar typology, alternative population bases, price adjustment, population weights, all block subsets (leave-one-block-out was run) and the kitchen-sink universe (built, not run).
 
-*Sources: run v11 (`D:/MULTIVERSE/data/spec/run_principled_v11/`); `R/notes/104_fit_grassroots_v11.R` (grassroots refit, `run_principled_v11_grass/`); `R/multiverse/97_v11_decision_summary.R` with `MV_SPLIT=1` (`D:/MULTIVERSE/data/outline/v11/mv_split/`: `decision_importance.csv`, `stability.csv`, `v10_v11_benchmarks.csv`, `naive_vs_recommended.csv`); `R/multiverse/98_decision_matrix.R` with `MV_SPLIT=1` (`v11/matrix_split/`); sensitivity: `R/notes/83_sample_exclusions.R`, `R/notes/90_size_moderation_screen.R` and `R/notes/56_drop_religion_mutual.R` with `MV_MODEL=lean`, `R/paper/99_interaction_screen_v11.R`, `R/paper/95_compete_niche.R`, `R/notes/84_tcja_contrib.R` and `R/notes/86_sensitivity_tcja_size.R` part A with `MV_MODEL=lean`, `R/notes/101_lean_open_checks.R` (revenue floor, multi-state metros, 2000–2022 within window).*
+*Sources: run v11 (`D:/MULTIVERSE/data/spec/run_principled_v11/`); `R/notes/104_fit_grassroots_v11.R` (grassroots refit, `run_principled_v11_grass/`); `R/multiverse/97_v11_decision_summary.R` with `MV_SPLIT=1` (`D:/MULTIVERSE/data/outline/v11/mv_split/`: `decision_importance.csv`, `stability.csv`, `v10_v11_benchmarks.csv`, `naive_vs_recommended.csv`); `R/multiverse/98_decision_matrix.R` with `MV_SPLIT=1` (`v11/matrix_split/`); sensitivity: `R/notes/83_sample_exclusions.R`, `R/notes/90_size_moderation_screen.R` and `R/notes/56_drop_religion_mutual.R` with `MV_MODEL=lean`, `R/paper/99_interaction_screen_v11.R`, `R/paper/95_compete_niche.R`, `R/notes/84_tcja_contrib.R` and `R/notes/86_sensitivity_tcja_size.R` part A with `MV_MODEL=lean`, `R/notes/101_lean_open_checks.R` (revenue floor, multi-state metros, 2000–2022 within window); subsector strata and corporate-HQ add-on: `R/multiverse/113_hq_subsector_strata.R`, core and `MV_STRATA_SET=extra` (`data/spec/run_principled_hq_strata/`, `run_principled_strata_extra/summary_strata_all9.csv`), `notes/subsector-fork-results.md`.*
 
 # References {.unnumbered}
 

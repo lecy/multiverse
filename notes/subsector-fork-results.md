@@ -41,7 +41,7 @@ The growth kernel is the only filer term that is broad-based. The total's −.15
 
 1. **Subsector is an estimand stratum, not a fork to cross into the main universe.** Crossing it would multiply run v11 by 12, to 5.2M specs. The question it answers is "which organizations respond?", not "how fragile is the estimate?" It sits with S1–S3 (outcome construct, identification, H&U exclusion), not with the arbitrary forks. Report it as a layer on the default-model specifications, as run here.
 2. **Unknown NTEE is excluded** from subsector strata. At 1.2% of filers or less, it does not change any total.
-3. **The full sector stays the headline outcome.** Within-metro findings are stated with the subsectors that carry them. The growth kernel can be called sector-wide. % BA, turnout and the government terms should be called human-services results, and Medicaid a health result.
+3. **The full sector stays the headline outcome.** Within-metro findings are stated with the subsectors that carry them. The growth kernel can be called sector-wide (amended below: negative across the sector, but carried by health and human services). % BA, turnout and the government terms should be called human-services results, and Medicaid a health result.
 4. **Human services and health are the two named subsectors** for within-metro claims. They carry most of the within-metro signal and have no zero metro-years (human services is 35% of filers). Religion-related stays a diagnostic stratum because it reverses several terms.
 5. **D11's recommendation is extended to within-metro models.** Treat diversity, turnout and government-funding findings as subsector-specific until shown otherwise.
 
@@ -101,3 +101,79 @@ Between metros, the strata tell the full sector's story. Within metros they tell
 **Decision.**
 - Report these two strata in the findings as the "who responds" layer of the within-metro results.
 - Government funding should be described by delivery channel: direct government → human services, Medicaid → health.
+
+## All nine strata through the full grid (2026-11-28, `MV_STRATA_SET=extra`)
+
+**What was run.**
+- Seven more strata went through the same grid as human services and health: arts, religion-related, education excluding universities, universities, hospitals, environment, and public & societal benefit (NCCS groups, from the 108 subsector file).
+  - 619,416 specs, all fitted, in 69 minutes on 14 workers.
+  - Output: `$MV_BUILD/data/spec/run_principled_strata_extra/`; the nine-stratum tables are `summary_strata_all9.csv` and `summary_strata_agreement_all9.csv`.
+- International and mutual benefit were not run. Their counts are thin (mutual benefit has 58% zero metro-years), and the default-model fork above shows them as noise around the total.
+- The core summary was rerun after the script was generalized. All four core summary files are byte-identical.
+
+**Agreement with the full sector in the same specification** (correlation of partial r over terms and specs):
+
+| Stratum | Filers cs | Filers within | Spending cs | Spending within |
+|---|---|---|---|---|
+| Human services | .95 | .85 | .80 | .61 |
+| Public & societal benefit | .92 | .64 | .70 | .30 |
+| Education (excl. universities) | .88 | .58 | .56 | .38 |
+| Health (excl. hospitals) | .88 | .53 | .80 | .39 |
+| Arts | .86 | .74 | .59 | .21 |
+| Environment | .72 | .38 | .41 | .20 |
+| Hospitals | .59 | −.05 | .80 | .64 |
+| Universities | .57 | .23 | .69 | .33 |
+| Religion-related | .35 | .32 | .52 | .02 |
+
+**Within metros (2010–2022), filers: median partial r [share p < .05].**
+
+| Term | Full | HMS | HEL | ART | REL | EDU | UNI | HOS | ENV | PSB |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Growth kernel, 10-yr | −.15 [84] | −.10 [69] | −.11 [91] | −.05 [23] | −.03 [6] | −.05 [4] | −.07 [19] | −.04 [8] | −.05 [27] | −.04 [10] |
+| % BA | .08 [52] | .12 [65] | .03 [2] | .03 [2] | −.03 [0] | .00 [1] | −.02 [0] | −.06 [27] | −.07 [50] | .07 [32] |
+| Turnout | .07 [36] | .10 [63] | −.05 [1] | .00 [0] | −.04 [5] | .01 [4] | .06 [3] | .05 [1] | .07 [21] | .02 [19] |
+| % nonwhite | −.10 [63] | −.04 [28] | −.04 [19] | −.04 [8] | −.10 [62] | −.09 [64] | .06 [19] | .02 [0] | −.06 [35] | .02 [0] |
+| Per-capita income (swap) | .10 [65] | .09 [65] | .08 [35] | .02 [8] | .03 [8] | .02 [11] | −.03 [1] | .01 [4] | .03 [20] | .10 [56] |
+| Unemployment (swap) | −.07 [65] | −.03 [8] | .02 [0] | −.09 [68] | −.02 [1] | −.09 [45] | .01 [0] | −.04 [0] | −.04 [6] | .04 [23] |
+| Age SD | −.08 [39] | −.01 [13] | .00 [0] | −.08 [34] | −.06 [17] | −.04 [2] | −.03 [4] | .12 [90] | .00 [3] | −.08 [50] |
+
+**Within metros, spending.**
+
+| Term | Full | HMS | HEL | ART | REL | EDU | UNI | HOS | ENV | PSB |
+|---|---|---|---|---|---|---|---|---|---|---|
+| S&L government earnings | .01 [6] | .11 [64] | .00 [4] | .01 [17] | −.03 [0] | −.04 [10] | −.01 [6] | .01 [5] | .03 [30] | .06 [36] |
+| Direct general expenditure (swap) | .05 [23] | .09 [66] | .01 [4] | .00 [3] | .01 [8] | −.06 [23] | −.07 [13] | .04 [9] | .03 [15] | .07 [30] |
+| Medicaid transfers | .04 [12] | .03 [13] | .10 [78] | .00 [6] | −.04 [20] | .05 [30] | .02 [0] | −.01 [1] | .00 [3] | .01 [10] |
+| Contributions per return (swap) | .02 [15] | .07 [38] | .05 [30] | .05 [35] | .01 [10] | .03 [8] | .00 [0] | −.03 [3] | .10 [57] | .06 [22] |
+| Per-capita income (swap) | .06 [38] | .12 [72] | .05 [49] | .05 [35] | −.01 [0] | .05 [9] | .00 [0] | .03 [17] | .10 [50] | .11 [72] |
+| Age SD | .09 [51] | .01 [1] | .00 [0] | −.06 [27] | −.01 [0] | −.06 [24] | .01 [0] | .11 [78] | −.01 [0] | .00 [0] |
+
+**Findings.**
+
+1. **Between metros, most strata share one model.** % BA is positive in all nine strata, and so is the pre-1970 endowment. Human services, public benefit, education, health and arts correlate .86–.95 with the full sector for filers. The growth kernel is negative everywhere except religion-related (+.09) and environment (+.01).
+2. **Religion-related organizations follow a different model.** For filers between metros:
+   - religious concentration −.19 [95];
+   - the contribution measures +.11 to +.14 [74–90];
+   - growth +.09.
+   Agreement with the full sector is .35 for filers and .02 for spending within metros.
+3. **Arts and environment carry an age, amenity and civic pattern.** Between metros, % 65+ is +.13 for both [87 and 75] against .02 for the full sector, and census mail response is −.15 and −.18 [83 and 98]. Environment adds turnout (+.12 [77]).
+4. **Hospitals and universities follow growth, not education.** Between metros their filer counts track the growth kernel (−.14 and −.17) rather than % BA (.03 for hospitals). Within metros hospitals respond to one term only, age SD (+.12 [90] for filers, +.11 [78] for spending). Their agreement with the full sector is −.05.
+5. **The within-metro growth kernel is not sector-wide.** It is negative in every stratum, but significant mainly in health (91%) and human services (69%); elsewhere it is 4–27%. This corrects decision 3 above, which was based on the default-model fork, where the sign was the evidence.
+6. **The other within-metro filer terms each have one or two carriers:**
+   - % BA and turnout: human services (and % BA in public benefit). Environment is the exception, with % BA at −.07 [50].
+   - % nonwhite: religion-related (−.10 [62]) and education (−.09 [64]). This confirms the default-model fork.
+   - Per-capita income: human services and public benefit (.09–.10).
+   - Unemployment: arts (−.09 [68]) and education (−.09 [45]).
+7. **Within metros, spending follows a different channel in each stratum:**
+   - human services: direct government;
+   - health: Medicaid;
+   - environment: private giving (contributions per return .10 [57]);
+   - public benefit: income (.11 [72]) and, more weakly, government;
+   - hospitals: age SD.
+   The full sector shows none of these clearly.
+8. **Corporate HQ (add-on) matters in no stratum.** The largest values are environment filers −.08 [49] and education spending −.06 [39], both between metros. Within metros it is at most .03.
+
+**Decisions.**
+- Decision 3 above is amended. The growth kernel is negative across the sector but carried by health and human services; describe it that way.
+- Report the strata as a "who responds" layer. Name the carrier stratum with each within-metro term, and name the funding channel with each spending term.
+- Religion-related stays a diagnostic stratum. It is a different model, not a noisier copy of the total.

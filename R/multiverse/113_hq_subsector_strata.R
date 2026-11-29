@@ -15,6 +15,10 @@
 ##   Rscript R/multiverse/113_hq_subsector_strata.R summary           tables -> same folder, summary_*.csv
 ## MV_V11_DIR: the v11 run (default D:/MV_CLEAN/build/data/spec/run_principled_v11)
 ## MV_SUBSECTOR_FILE: 108 part 1 output (default D:/MV_CLEAN/build/data/followup/p11_subsector_cbsa_year.csv)
+## MV_STRATA_SET: "core" (default; HQ add-on + human services + health, run_principled_hq_strata/) or
+##   "extra" (strata only: arts, religion-related, education excl. universities, universities, hospitals,
+##   environment, public & societal benefit -> run_principled_strata_extra/, spec_id 6e7 + row; the
+##   full-sector HQ add-on specs it compares with are read from the core run).
 
 Sys.setenv( MV_MODEL = "lean" )
 source( "R/lib/00_setup.R" )
@@ -27,22 +31,30 @@ args <- commandArgs( TRUE )
 MODE <- if ( length( args ) ) args[1] else "run"
 WORKERS <- if ( MODE == "run" && length( args ) >= 2 ) as.integer( args[2] ) else max( 1L, min( 14L, detectCores() - 2L ) )
 BATCH <- 1000L
-RUN_DIR <- file.path( OUT$spec, "run_principled_hq_strata" ); BAT <- file.path( RUN_DIR, "batches" )
+SET <- Sys.getenv( "MV_STRATA_SET", "core" ); stopifnot( SET %in% c( "core", "extra" ) )
+CORE_DIR <- file.path( OUT$spec, "run_principled_hq_strata" )
+RUN_DIR <- if ( SET == "core" ) CORE_DIR else file.path( OUT$spec, "run_principled_strata_extra" )
+BAT <- file.path( RUN_DIR, "batches" )
 dir.create( BAT, recursive = TRUE, showWarnings = FALSE )
 V11 <- Sys.getenv( "MV_V11_DIR", "D:/MV_CLEAN/build/data/spec/run_principled_v11" )
 F_SUB <- Sys.getenv( "MV_SUBSECTOR_FILE", "D:/MV_CLEAN/build/data/followup/p11_subsector_cbsa_year.csv" )
 KEYS <- c( "construct", "hu", "ident", "dv_form", "pred_form", "rhs_logP", "unit", "est", "cs_year", "outlier" )
-STRATA <- c( n_filer_c3 = "n_filer_c3_hs", n_filer_c3 = "n_filer_c3_hel", exp_c3 = "exp_c3_hs", exp_c3 = "exp_c3_hel" )
+GRP_LAB <- c( hs = "human services", hel = "health (excl. hospitals)", art = "arts", rel = "religion-related",
+              edu = "education (excl. universities)", uni = "universities", hos = "hospitals", env = "environment",
+              psb = "public & societal benefit" )
+SFX <- if ( SET == "core" ) c( "hs", "hel" ) else c( "art", "rel", "edu", "uni", "hos", "env", "psb" )
+SUB_GRPS <- setdiff( toupper( SFX ), "HS" )                     # NCCS group codes read from the 108 file
+STRATA <- setNames( c( paste0( "n_filer_c3_", SFX ), paste0( "exp_c3_", SFX ) ), rep( c( "n_filer_c3", "exp_c3" ), each = length( SFX ) ) )
 
 ## ---- specification set ----------------------------------------------------------------
 grid <- build_grid( "principled" )[ is.na( dup_of ) ]
 base_n <- grid[ !op %in% HQ_OPS, .N ]
 stopifnot( base_n == 432432L )                                  # v11 grid unchanged
-hq <- grid[ op %in% HQ_OPS ][ , set := "hq_addon" ]
+hq <- if ( SET == "core" ) grid[ op %in% HQ_OPS ][ , set := "hq_addon" ] else grid[ 0 ]
 st <- rbindlist( lapply( seq_along( STRATA ), function( i ) {
   g <- grid[ outcome == names( STRATA )[ i ] ]
   g[ , `:=`( base_outcome = outcome, outcome = STRATA[[ i ]], set = "stratum" ) ] } ) )
-st[ , spec_id := 5e7 + seq_len( .N ) ]
+st[ , spec_id := ( if ( SET == "core" ) 5e7 else 6e7 ) + seq_len( .N ) ]
 specs <- rbind( hq, st, fill = TRUE )
 specs[ , batch := ( seq_len( .N ) - 1L ) %/% BATCH + 1L ]
 log_msg( "HQ add-on specs: ", format( nrow( hq ), big.mark = "," ), "; strata specs: ", format( nrow( st ), big.mark = "," ),
@@ -51,14 +63,17 @@ log_msg( "HQ add-on specs: ", format( nrow( hq ), big.mark = "," ), "; strata sp
 ## ---- panel with the health stratum ----------------------------------------------------------
 strata_panel <- function() {
   P <- load_panel()
-  sub <- fread( F_SUB, colClasses = list( character = "cbsa" ) )[ grp %in% c( "HEL", "HMS" ) ]
+  sub <- fread( F_SUB, colClasses = list( character = "cbsa" ) )[ grp %in% c( SUB_GRPS, "HMS" ) ]
   w <- dcast( sub, cbsa + year ~ grp, value.var = c( "n", "exp" ), fill = 0 )
   P <- merge( P, w, by = c( "cbsa", "year" ), all.x = TRUE )
-  P[ year %in% 2000:2022, `:=`( n_filer_c3_hel = fifelse( is.na( n_HEL ), 0, n_HEL ), exp_c3_hel = fifelse( is.na( exp_HEL ), 0, exp_HEL ),
-                                 chk_hms = fifelse( is.na( n_HMS ), 0, n_HMS ) ) ]
-  ck <- P[ year %in% 2000:2022, .( r = sum( chk_hms ) / sum( n_filer_c3_hs, na.rm = TRUE ) ), keyby = year ]
+  yy <- P$year %in% 2000:2022
+  for ( g in SUB_GRPS ) for ( v in c( "n", "exp" ) ) {         # zero, not missing, inside the subsector panel years
+    x <- P[[ paste0( v, "_", g ) ]]
+    set( P, j = paste0( if ( v == "n" ) "n_filer_c3_" else "exp_c3_", tolower( g ) ), value = fifelse( yy, fifelse( is.na( x ), 0, x ), NA_real_ ) ) }
+  P[ , chk_hms := fifelse( is.na( n_HMS ), 0, n_HMS ) ]
+  ck <- P[ yy, .( r = sum( chk_hms ) / sum( n_filer_c3_hs, na.rm = TRUE ) ), keyby = year ]
   stopifnot( all( abs( ck$r - 1 ) < .01 ) )                     # subsector file agrees with the panel
-  P[ , c( "n_HEL", "exp_HEL", "n_HMS", "exp_HMS", "chk_hms" ) := NULL ]
+  P[ , c( grep( "^(n|exp)_[A-Z]{3}$", names( P ), value = TRUE ), "chk_hms" ) := NULL ]
   P
 }
 
@@ -107,8 +122,15 @@ if ( MODE == "summary" ) {
   v11c <- add_pr( v11c, v11s )
   r2 <- function( d ) d[ , lapply( .SD, function( z ) if ( is.numeric( z ) ) round( z, 2 ) else z ) ]
 
-  ## ---- 1. HQ add-on vs the v11 default twin ----------------------------------------------------
-  h <- merge( res, specs[ set == "hq_addon", c( "spec_id", "outcome", "op", "drop", KEYS ), with = FALSE ], by = "spec_id" )
+  ## ---- 1. HQ add-on vs the v11 default twin (core set; the extra set reads the add-on fits from it) ----
+  if ( SET == "core" ) {
+    h <- merge( res, specs[ set == "hq_addon", c( "spec_id", "outcome", "op", "drop", KEYS ), with = FALSE ], by = "spec_id" )
+  } else {
+    cs <- as.data.table( read_parquet( file.path( CORE_DIR, "specs.parquet" ) ) )[ set == "hq_addon" & outcome %in% names( STRATA ) ]
+    cr <- rbindlist( lapply( list.files( file.path( CORE_DIR, "batches" ), pattern = "^coefs_", full.names = TRUE ), read_parquet ) )[ spec_id %in% cs$spec_id ]
+    h <- merge( add_pr( cr, cs ), cs[ , c( "spec_id", "outcome", "op", "drop", KEYS ), with = FALSE ], by = "spec_id" )
+  }
+  if ( SET == "core" ) {
   tw <- merge( v11c, v11s[ op == "default" & drop == "none", c( "spec_id", "outcome", KEYS ), with = FALSE ], by = "spec_id" )
   hq_term <- h[ term %in% unlist( HQ_ALTS ), .( med_pr = median( pr ), share_sig = mean( p < .05 ), specs = .N ),
                 by = .( op, construct, ident ) ]
@@ -124,10 +146,11 @@ if ( MODE == "summary" ) {
   cat( "\n== lean terms, HQ add-on vs v11 twin: mean |change in partial r| by op x ident (max over terms) ==\n" )
   print( r2( sh[ , .( mean_move = mean( mean_abs_move ), worst_term = term[ which.max( mean_abs_move ) ], worst = max( mean_abs_move ),
                       sign_flip = mean( sign_flip ), sig_change = mean( sig_change ) ), by = .( op, ident ) ][ order( op, ident ) ] ) )
+  }
 
   ## ---- 2. strata vs the full sector --------------------------------------------------------------
   s <- merge( res, specs[ set == "stratum", c( "spec_id", "outcome", "base_outcome", "op", "drop", KEYS ), with = FALSE ], by = "spec_id" )
-  s[ , stratum := fifelse( grepl( "_hs$", outcome ), "human services", "health (excl. hospitals)" ) ]
+  s[ , stratum := GRP_LAB[ sub( "^(n_filer_c3|exp_c3)_", "", outcome ) ] ]
   full <- merge( v11c, v11s[ outcome %in% names( STRATA ), c( "spec_id", "outcome", "op", "drop", KEYS ), with = FALSE ], by = "spec_id" )
   ## full-sector HQ add-on specs come from this run
   full <- rbind( full, h[ outcome %in% names( STRATA ), names( full ), with = FALSE ] )
@@ -142,7 +165,7 @@ if ( MODE == "summary" ) {
   for ( cn in c( "filers", "spending" ) ) for ( id in c( "within", "cs", "pooled" ) ) {
     cat( "\n== strata:", cn, id, "| median partial r [share p < .05] ==\n" )
     x <- S[ construct == cn & ident == id ][ , cell := sprintf( "%5.2f [%.2f]", med_pr, share_sig ) ]
-    print( dcast( x, term ~ factor( stratum, c( "full sector", "human services", "health (excl. hospitals)" ) ), value.var = "cell" ) ) }
+    print( dcast( x, term ~ factor( stratum, c( "full sector", GRP_LAB[ SFX ] ) ), value.var = "cell" ) ) }
   ## matched agreement: stratum vs full sector in the same spec
   mm <- merge( A[ stratum != "full sector" ], A[ stratum == "full sector", c( "base_outcome", "op", "drop", KEYS, "term", "pr", "p" ), with = FALSE ],
                by = c( "base_outcome", "op", "drop", KEYS, "term" ), suffixes = c( "", "_full" ) )
