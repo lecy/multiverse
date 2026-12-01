@@ -4,7 +4,7 @@ subtitle: "From the specification grid to the decision matrix"
 ---
 
 ::: {.callout-note}
-Draft, 2026-11-18. Run times are still to be added from the build machine's logs.
+Draft, updated 2026-12-01.
 :::
 
 Part 5 explains why the analysis is a multiverse, and Part 6 sets out the decisions it
@@ -21,6 +21,8 @@ choices that change the question apart from arbitrary ones
 flowchart LR
   P["cbsa_year.parquet<br/>(Part 2)"] --> G["40_multiverse.R<br/>grid + model engine"]
   G --> R["44_run_universe.R<br/>432,432 specifications<br/>in resumable batches"]
+  G --> X["113_hq_subsector_strata.R<br/>HQ add-on + 9 subsector strata<br/>850,644 specifications"]
+  X --> F
   R --> O["specs.parquet<br/>coefs.parquet"]
   O --> S["97_v11_decision_summary.R<br/>importance, stability"]
   O --> M["98_decision_matrix.R<br/>decision matrix figures"]
@@ -28,9 +30,13 @@ flowchart LR
   M --> F
 ```
 
-# The engine: `R/lib/40_multiverse.R`
+# The engine: npdensity and `R/lib/40_multiverse.R`
 
-One file defines the whole universe. It has three parts:
+The engine is the R package
+[npdensity](https://nonprofit-open-data-collective.github.io/npdensity/)
+(`mv_spec_config()`, `mv_grid()`, `mv_run_spec()`, `mv_run_universe()`). The compendium
+pins its version in `env/npdensity.ref`, and `R/lib/40_multiverse.R` gives the
+package's configuration the names the scripts use. The engine has three parts:
 
 1. **The covariate catalog.** Every covariate belongs to a block, a construct
    (need, heterogeneity, wealth, education, social capital, government, history,
@@ -63,8 +69,9 @@ One file defines the whole universe. It has three parts:
 
 | Script | Role |
 |---|---|
-| `R/lib/40_multiverse.R` | catalog, grid and model engine (sourced by the others) |
+| `R/lib/40_multiverse.R` | the package's catalog, grid and model engine, under the names the scripts use (sourced by the others) |
 | `R/lib/41_composites.R` | composite-index alternatives (unit-weighted z-score means) |
+| `R/lib/42_corporate_hq.R` | the optional corporate-headquarters add-on block, `mv_spec_config( "lean", addons = "corporate" )` |
 | `R/multiverse/42_timing_test.R` | sizes the grid and times 1,000 sampled specifications to estimate total run time |
 | `R/multiverse/43_verify_duplicates.R` | checks that dropped algebraic duplicates give the same coefficients as their kept twin |
 | `R/multiverse/44_run_universe.R` | runs a universe in resumable parallel batches |
@@ -74,6 +81,7 @@ One file defines the whole universe. It has three parts:
 | `55`, `82`, `85`, `92`, `93` | add-on covariate blocks: endowment, population-growth kernels, civic capacity and religion, inequality and congregations, government delivery mode |
 | `R/multiverse/97_v11_decision_summary.R` | decision importance (η²), option medians, stability and drop-one-block shifts |
 | `R/multiverse/98_decision_matrix.R` | the decision-matrix figures: one row per covariate, one column per decision |
+| `R/multiverse/113_hq_subsector_strata.R` | the corporate-HQ add-on and the nine subsector strata (below) |
 
 The add-on scripts append their specifications after the base grid, so the IDs of
 existing specifications never change, and a finished run can be extended without
@@ -120,6 +128,35 @@ are combined into:
 Before a full run, `42_timing_test.R` times a stratified sample of 1,000
 specifications, serially and in parallel, and extrapolates the total run time.
 
+# Extensions of run v11
+
+Two later runs extend v11 without changing it. Both use the same engine and keep every
+v11 specification ID.
+
+- **Corporate-headquarters add-on (54,252 specifications).** An optional block with no
+  default. Each of its three measures is added to the full default model, under every
+  fork: CBP managing offices with 100+ employees, large public-company headquarters,
+  and the public float of headquartered firms. It is reported as a sensitivity test,
+  not part of the core model.
+- **Subsector strata (796,392 specifications).** The full principled grid of the filer
+  and spending outcomes, refitted for nine NCCS subsectors with the outcome
+  restricted to that subsector (`mv_strata_grid()`). Subsector is an estimand choice
+  (design card D11), so each stratum is compared with the full sector specification
+  by specification, never pooled with it.
+
+```sh
+# HQ add-on, human services and health
+Rscript R/multiverse/113_hq_subsector_strata.R run 14
+# the other seven subsectors
+MV_STRATA_SET=extra Rscript R/multiverse/113_hq_subsector_strata.R run 14
+# summary tables (run once for each set)
+Rscript R/multiverse/113_hq_subsector_strata.R summary
+```
+
+The subsector outcomes come from the subsector table of data release `v1.2-data`
+(Part 3). The results are in [Findings](../paper/05-findings.qmd#sec-subsectors), "Who
+responds".
+
 # From outputs to findings
 
 Two summary scripts turn the coefficient table into the exhibits in the findings
@@ -149,7 +186,8 @@ The full tables, the decision matrix and the sensitivity analyses are in
 
 # Reproducing a run
 
-1. Build the database (Part 4), or restore `cbsa_year.parquet`.
+1. Build the database (Part 4), or use a data release (Part 3). `replicate.R`, in the
+   repository root, downloads a release and runs v11 from it.
 2. `Rscript run.R multiverse`. A full run is CPU-bound, and the number of workers is
    the third argument of step 44v11 in `pipeline.csv`.
 3. Compare with the published run: `specs.parquet` and `coefs.parquet` should match

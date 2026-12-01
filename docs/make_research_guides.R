@@ -68,5 +68,6 @@ for ( frame in frames ) {
   pf <- attr( dgf, "preflight" )
   if ( !is.null( pf ) ) fwrite( as.data.table( pf ), file.path( out, "preflight.csv" ) )
   saveRDS( dgf, file.path( out, "DGF.rds" ) )
+  saveRDS( dgf, file.path( out, "DGF_guess.rds" ) )   # fresh guesses for check_research_guide_types.R
   cat( frame, "DGF built in", format( round( Sys.time() - t0, 1 ) ), "\n" )
 }

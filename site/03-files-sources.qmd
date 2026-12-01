@@ -3,7 +3,7 @@ title: "3. Files, sources and data dictionaries"
 subtitle: "Every input the build reads, where it came from, and every variable in the final tables"
 nocite: |
   @data_bea_pcepi, @data_bea_regional, @data_bls_nonprofits, @data_bls_qcew,
-  @data_census_acs, @data_census_sf3, @data_census_cog, @data_census_tiger,
+  @data_census_acs, @data_census_sf3, @data_census_cog, @data_census_tiger, @data_census_cbp, @data_sec_edgar,
   @data_omb_cbsa, @data_census_hist, @data_census_pep_char, @data_census_popest,
   @data_census_saipe, @data_medsl_county, @data_mcgovern_elections, @data_ers_laus,
   @data_irs_soi_county, @data_irs_soi_eo, @data_nccs_bmf_legacy, @data_nccs_bmf_monthly,
@@ -96,18 +96,47 @@ own layout. `env/restore_inputs.R` handles both.
 
 # Final tables
 
-The build produces two analysis tables, one per geographic unit. Both are annual,
-2000–2024.
+The build produces two analysis tables, one per geographic unit, and a third that
+splits the CBSA outcomes by subsector. All are annual, 2000–2024.
 
 | Table | Unit | Rows | Columns |
 |---|---|---|---|
-| `data/analysis/county_year.parquet` | 3,144 counties (2023 delineation, Connecticut planning regions) | 78,600 | 354 |
-| `data/analysis/cbsa_year.parquet` | 925 core-based statistical areas: 387 metropolitan, 538 micropolitan [@data_omb_cbsa] | 23,125 | 422 |
+| `data/analysis/county_year.parquet` | 3,144 counties (2023 delineation, Connecticut planning regions) | 78,600 | 368 |
+| `data/analysis/cbsa_year.parquet` | 925 core-based statistical areas: 387 metropolitan, 538 micropolitan [@data_omb_cbsa] | 23,125 | 436 |
+| `data/analysis/subsector_cbsa_year.parquet` | CBSA × NCCS subsector (long; only groups with filers) | 200,051 | 5 |
 
 Covariates observed only in some years come with up to three companions: `_obs` (a
 flag, TRUE where the value was observed that year), `_lin` (linear interpolation
 between observed years) and `_locf` (last observation carried forward). The
 dictionary marks these with *gap-fill*.
+
+The subsector table (build step 06b) has active 501(c)(3) filers and their spending
+for each CBSA, year and NCCS group: the 11 groups (human services, health excluding
+hospitals, hospitals, education excluding universities, universities, arts,
+environment, religion-related, public & societal benefit, international, mutual
+benefit) and one for unknown NTEE codes. It uses step 06's rules. In every CBSA and
+year the groups add up to the CBSA table's filers and spending, and human services
+equals its `_hs` columns. It feeds the subsector strata of the findings (Part 8, "Who
+responds").
+
+## Data releases
+
+The tables are released in the repository's
+[`data/`](https://github.com/lecy/multiverse/tree/main/data) folder as one parquet file
+per year, with a `MANIFEST.csv` (the sha256 of every file) and a `FRAMES.csv` (each
+table's rows, columns, sort keys and a signature of its column names and types). Each
+version is frozen by a git tag:
+
+| Tag | Date | What changed |
+|---|---|---|
+| `v1.0-data` | 2026-11-18 | First release: CBSA (422 columns) and county (354) tables from the clean-room build |
+| `v1.1-data` | 2026-11-24 | The 11 corporate-headquarters columns of step 28, in both tables |
+| `v1.2-data` | 2026-11-29 | The three public-float columns (`hq_float`, `hq_float_n`, `hq_float_pc`) and the subsector table |
+
+Each release keeps every column of the one before unchanged. The R package
+[npdensity](https://nonprofit-open-data-collective.github.io/npdensity/) downloads a
+release and checks it against these files:
+`mv_get_frame( "cbsa_year", release = "v1.2-data" )`.
 
 # Research guides
 
@@ -116,10 +145,10 @@ definition, data type, summary statistics, a preview of values, and a graphic su
 to its type. The guides are built with datagoodr [@pkg_datagoodr] from the frames as
 released in `data/`.
 
-- [CBSA-year research guide](guides/cbsa_year.html): 925 CBSAs × 25 years, 422
+- [CBSA-year research guide](guides/cbsa_year.html): 925 CBSAs × 25 years, 436
   variables.
 - [County-year research guide](guides/county_year.html): 3,144 county-equivalents ×
-  25 years, 354 variables.
+  25 years, 368 variables.
 
 **How they are built.** Each guide is driven by a Data Governance File (DGF), one row
 per variable, in `docs/research-guide/<frame>/DGF.xlsx`:

@@ -17,8 +17,8 @@ frames <- if ( length( args ) >= 1 && args[1] != "both" ) args[1] else c( "cbsa_
 quarto <- Sys.getenv( "QUARTO", "C:/Program Files/RStudio/resources/app/bin/quarto/bin/quarto.exe" )
 titles <- c( cbsa_year   = "Research guide: CBSA-year frame",
              county_year = "Research guide: county-year frame" )
-subs   <- c( cbsa_year   = "925 CBSAs (2023 delineation) x 25 years, 2000-2024: 23,125 rows, 422 variables",
-             county_year = "3,144 county-equivalents (2023 delineation) x 25 years, 2000-2024: 78,600 rows, 354 variables" )
+subs   <- c( cbsa_year   = "925 CBSAs (2023 delineation) x 25 years, 2000-2024: 23,125 rows, 436 variables",
+             county_year = "3,144 county-equivalents (2023 delineation) x 25 years, 2000-2024: 78,600 rows, 368 variables" )
 
 ## A one-line project file keeps quarto from rendering these guides as pages of
 ## the website project above them.

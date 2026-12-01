@@ -54,7 +54,8 @@ CITE <- c(                                    # folder -> references.bib keys
   "nccs-efile" = "data_nccs_efile", "patents" = "data_patentsview",
   "religion-census" = "data_rcms_2000_2010; data_rcms_2020",
   "social-capital" = "data_nercrd_socap; rupasingha2006production",
-  "soi" = "data_irs_soi_eo; data_nccs_bmf_unified" )
+  "soi" = "data_irs_soi_eo; data_nccs_bmf_unified",
+  "sec-edgar" = "data_sec_edgar", "census-cbp" = "data_census_cbp" )
 stopifnot( all( folders %in% names( CITE ) ) )
 inv <- fread( "docs/data_inventory.csv" )
 src <- rbindlist( lapply( folders, function( fo ) {

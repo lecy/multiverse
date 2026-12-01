@@ -68,6 +68,13 @@ tr_unemp,numeric,16398,number,number,number,FALSE,numeric measure
 tr_veterans,numeric,18039,number,number,number,FALSE,numeric measure
 tr_education,numeric,16852,number,number,number,FALSE,numeric measure
 tr_nonprofit,numeric,15466,number,number,number,FALSE,numeric measure
+hq_pub,numeric,329,number,number,number,FALSE,numeric measure
+hq_pub_large,numeric,118,number,number,number,FALSE,numeric measure
+cbp_hq_est,numeric,960,number,number,number,FALSE,numeric measure
+cbp_hq_est100,numeric,2182,number,number,number,FALSE,numeric measure
+cbp_hq_emp,numeric,7874,number,number,number,FALSE,numeric measure
+cbp_hq_emp_imp,numeric,4132,number,number,number,FALSE,numeric measure
+cbp_hq_est100_imp,numeric,1831,number,number,number,FALSE,numeric measure
 votes_total,numeric,6221,number,number,number,FALSE,numeric measure
 votes_dem,numeric,5919,number,number,number,FALSE,numeric measure
 votes_rep,numeric,6085,number,number,number,FALSE,numeric measure
@@ -179,6 +186,7 @@ entry_src_monthly,numeric,2,number,boolean,boolean,TRUE,0/1 flag ('1 = ...' in d
 rel_2000_noblack,numeric,2,number,boolean,boolean,TRUE,0/1 flag ('1 = ...' in dictionary)
 socap_interp2000,numeric,2,number,boolean,boolean,TRUE,0/1 flag ('1 = ...' in dictionary)
 patents_truncated,numeric,2,number,boolean,boolean,TRUE,0/1 flag ('1 = ...' in dictionary)
+cbp_hq_nosmall,numeric,2,number,boolean,boolean,TRUE,0/1 flag ('1 = ...' in dictionary)
 bls_npo_estab,integer,1199,number,number,number,FALSE,numeric measure
 bls_npo_emp,integer,3431,number,number,number,FALSE,numeric measure
 bls_npo_wages,numeric,3671,number,number,number,FALSE,numeric measure
@@ -285,6 +293,9 @@ contrib_share_agi,numeric,12950,number,number,number,FALSE,numeric measure
 pct_adherent,numeric,19425,number,number,number,FALSE,numeric measure
 pct_catholic,numeric,19414,number,number,number,FALSE,numeric measure
 gdp_per_worker,numeric,20350,number,number,number,FALSE,numeric measure
+hq_pub_per100k,numeric,10869,number,number,number,FALSE,numeric measure
+hq_pub_large_per100k,numeric,2851,number,number,number,FALSE,numeric measure
+cbp_hq_est_per100k,numeric,19037,number,number,number,FALSE,numeric measure
 qcew_avg_pay,numeric,23091,number,number,number,FALSE,numeric measure
 turnout,numeric,23125,number,number,number,FALSE,numeric measure
 dem_margin,numeric,23118,number,number,number,FALSE,numeric measure
@@ -421,3 +432,6 @@ hist_pre1970,integer,253,number,number,number,FALSE,numeric measure
 lag_g5,numeric,23120,number,number,number,FALSE,numeric measure
 lag_g10,numeric,23119,number,number,number,FALSE,numeric measure
 gini_m,numeric,13874,number,number,number,FALSE,numeric measure
+hq_float,numeric,4950,number,number,number,FALSE,numeric measure
+hq_float_n,numeric,202,number,number,number,FALSE,numeric measure
+hq_float_pc,numeric,5052,number,number,number,FALSE,numeric measure

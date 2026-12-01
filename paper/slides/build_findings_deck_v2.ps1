@@ -280,7 +280,7 @@ $s = NewSlide $pres
 Head $s "8" "Who responds? Nine subsectors through the full grid"
 $y = Pt $s "796,392" "specifications: every filer and spending specification, refit for each of nine subsectors" "Every measurement swap, drop-one and the corporate-HQ add-on. International and mutual benefit are too thin to run." 40 128 290 $BLUE 44 17
 $ag = @( @( "Subsector", "Filers, between", "Filers, within", "Spending, within" ),
-         @( "Human services", ".95", ".85", ".61" ), @( "Public benefit", ".92", ".64", ".30" ),
+         @( "Human services", ".95", ".85", ".62" ), @( "Public benefit", ".92", ".64", ".30" ),
          @( "Education", ".88", ".58", ".38" ), @( "Health", ".88", ".53", ".39" ), @( "Arts", ".86", ".74", ".21" ),
          @( "Environment", ".72", ".38", ".20" ), @( "Hospitals", ".59", "−.05", ".64" ),
          @( "Universities", ".57", ".23", ".33" ), @( "Religion-related", ".35", ".32", ".02" ) )

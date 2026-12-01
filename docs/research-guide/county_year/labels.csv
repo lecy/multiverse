@@ -80,6 +80,14 @@ tr_unemp,economy,12,Unemployment insurance compensation,"Unemployment insurance 
 tr_veterans,economy,12,Veterans' benefits,"Veterans' benefits. Gap-filled: interpolated between observed years; see also tr_veterans_obs, _lin and _locf."
 tr_education,economy,12,Education and training assistance,"Education and training assistance. Gap-filled: interpolated between observed years; see also tr_education_obs, _lin and _locf."
 tr_nonprofit,economy,12,Transfer receipts of nonprofit institutions,"Transfer receipts of nonprofit institutions (descriptive only). Gap-filled: interpolated between observed years; see also tr_nonprofit_obs, _lin and _locf."
+hq_pub,corporate,28,Public-company headquarters: SEC registrants whose latest annual re...,"Public-company headquarters: SEC registrants whose latest annual report (10-K family, 20-F, 40-F) filed that year gives a business address in the county; excl. asset-backed issuers, commodity pools, blank checks, non-operating shells, foreign governments"
+hq_pub_large,corporate,28,Large public-company headquarters: hq_pub filers with large-acceler...,Large public-company headquarters: hq_pub filers with large-accelerated-filer status (public float >= $700M) on that report (FSDS afs = 1-LAF); 2011+
+cbp_hq_est,corporate,28,"Establishments in NAICS 551114, corporate, subsidiary and regional ...","Establishments in NAICS 551114, corporate, subsidiary and regional managing offices (CBP)"
+cbp_hq_est100,corporate,28,NAICS 551114 establishments with 100+ employees,"NAICS 551114 establishments with 100+ employees (2017+: withheld size classes allocated, see cbp_hq_est100_imp)"
+cbp_hq_emp,corporate,28,"NAICS 551114 mid-March employment, suppressed cells imputed from si...","NAICS 551114 mid-March employment, suppressed cells imputed from size classes (see cbp_hq_emp_imp)"
+cbp_hq_emp_imp,corporate,28,Imputed part of cbp_hq_emp,Imputed part of cbp_hq_emp (suppressed cells)
+cbp_hq_est100_imp,corporate,28,Allocated part of cbp_hq_est100,"Allocated part of cbp_hq_est100 (withheld size classes, 2017+)"
+cbp_hq_nosmall,corporate,28,1,"1 = CBP year 2017+, when cells with fewer than 3 establishments are not published (counted as 0)"
 votes_total,civic,16,Total presidential votes cast,Total presidential votes cast (all candidates)
 votes_dem,civic,16,Democratic presidential votes,Democratic presidential votes
 votes_rep,civic,16,Republican presidential votes,Republican presidential votes
@@ -222,6 +230,9 @@ contrib_total,giving,30,"Itemized charitable contributions, $","Itemized charita
 pct_adherent,religion,30,Religious adherents / population,"Religious adherents / population. Gap-filled: interpolated between observed years; see also pct_adherent_obs, _lin and _locf."
 pct_catholic,religion,30,Catholic adherents / all adherents,"Catholic adherents / all adherents. Gap-filled: interpolated between observed years; see also pct_catholic_obs, _lin and _locf."
 gdp_per_worker,economy,30,Real GDP per job,Real GDP per job = gdp_real / emp_total
+hq_pub_per100k,corporate,30,"Public-company headquarters per 100,000 residents","Public-company headquarters per 100,000 residents = 1e5 * hq_pub / population"
+hq_pub_large_per100k,corporate,30,"Large-filer headquarters per 100,000 residents","Large-filer headquarters per 100,000 residents (2011+)"
+cbp_hq_est_per100k,corporate,30,"NAICS 551114 managing-office establishments per 100,000 residents","NAICS 551114 managing-office establishments per 100,000 residents"
 qcew_avg_pay,economy,30,Average private annual pay,Average private annual pay = qcew_priv_wages / qcew_priv_emp
 turnout,civic,30,Presidential votes / population 18+,"Presidential votes / population 18+. Gap-filled: interpolated between observed years; see also turnout_obs, _lin and _locf."
 pct_ba_obs,demography,17,Share 25+ with BA+ (observed flag),"Share 25+ with BA+. Observed flag: TRUE where the base value was observed that year, FALSE where it was filled."
@@ -353,3 +364,6 @@ acs_pct_lgov,government,30,Share of employed residents working for local governm
 qcew_lgov_share,government,30,Local government share of QCEW employment,Local government share of QCEW employment (government + private)
 gov_labor_intensity,government,30,Local government wages / local current operations,Local government wages / local current operations
 gov_indirect_share,government,30,Indirect government,"Indirect government (Medicare, Medicaid, income maintenance) / (indirect + state and local wages)"
+hq_float,corporate,28,"Public float of hq_pub firms, USD millions, nominal: summed dei:Ent...","Public float of hq_pub firms, USD millions, nominal: summed dei:EntityPublicFloat (market value of common equity held by non-affiliates at the end of the second fiscal quarter, from the 10-K cover) of the year's reports; 2011+ (small filers from 2012)"
+hq_float_n,corporate,28,hq_pub firms with a reported public float,hq_pub firms with a reported public float (count)
+hq_float_pc,corporate,30,"Public float of headquartered public firms per resident, nominal $","Public float of headquartered public firms per resident, nominal $ = 1e6 * hq_float / population (2011+)"

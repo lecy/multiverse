@@ -1,6 +1,6 @@
 ---
 title: "Research guide: county-year frame"
-subtitle: "3,144 county-equivalents (2023 delineation) x 25 years, 2000-2024: 78,600 rows, 354 variables"
+subtitle: "3,144 county-equivalents (2023 delineation) x 25 years, 2000-2024: 78,600 rows, 368 variables"
 format:
   html:
     embed-resources: true

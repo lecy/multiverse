@@ -1,6 +1,6 @@
 ---
 title: "Research guide: CBSA-year frame"
-subtitle: "925 CBSAs (2023 delineation) x 25 years, 2000-2024: 23,125 rows, 422 variables"
+subtitle: "925 CBSAs (2023 delineation) x 25 years, 2000-2024: 23,125 rows, 436 variables"
 format:
   html:
     embed-resources: true

@@ -68,6 +68,13 @@ tr_unemp,economy,12,Unemployment insurance compensation,"Unemployment insurance 
 tr_veterans,economy,12,Veterans' benefits,"Veterans' benefits. Gap-filled: interpolated between observed years; see also tr_veterans_obs, _lin and _locf."
 tr_education,economy,12,Education and training assistance,"Education and training assistance. Gap-filled: interpolated between observed years; see also tr_education_obs, _lin and _locf."
 tr_nonprofit,economy,12,Transfer receipts of nonprofit institutions,"Transfer receipts of nonprofit institutions (descriptive only). Gap-filled: interpolated between observed years; see also tr_nonprofit_obs, _lin and _locf."
+hq_pub,corporate,28,Public-company headquarters: SEC registrants whose latest annual re...,"Public-company headquarters: SEC registrants whose latest annual report (10-K family, 20-F, 40-F) filed that year gives a business address in the county; excl. asset-backed issuers, commodity pools, blank checks, non-operating shells, foreign governments"
+hq_pub_large,corporate,28,Large public-company headquarters: hq_pub filers with large-acceler...,Large public-company headquarters: hq_pub filers with large-accelerated-filer status (public float >= $700M) on that report (FSDS afs = 1-LAF); 2011+
+cbp_hq_est,corporate,28,"Establishments in NAICS 551114, corporate, subsidiary and regional ...","Establishments in NAICS 551114, corporate, subsidiary and regional managing offices (CBP)"
+cbp_hq_est100,corporate,28,NAICS 551114 establishments with 100+ employees,"NAICS 551114 establishments with 100+ employees (2017+: withheld size classes allocated, see cbp_hq_est100_imp)"
+cbp_hq_emp,corporate,28,"NAICS 551114 mid-March employment, suppressed cells imputed from si...","NAICS 551114 mid-March employment, suppressed cells imputed from size classes (see cbp_hq_emp_imp)"
+cbp_hq_emp_imp,corporate,28,Imputed part of cbp_hq_emp,Imputed part of cbp_hq_emp (suppressed cells)
+cbp_hq_est100_imp,corporate,28,Allocated part of cbp_hq_est100,"Allocated part of cbp_hq_est100 (withheld size classes, 2017+)"
 votes_total,civic,16,Total presidential votes cast,Total presidential votes cast (all candidates)
 votes_dem,civic,16,Democratic presidential votes,Democratic presidential votes
 votes_rep,civic,16,Republican presidential votes,Republican presidential votes
@@ -179,6 +186,7 @@ entry_src_monthly,entries,08,1,1 = 2022-24 entries from the Dec 2024 monthly BMF
 rel_2000_noblack,religion,18,1,1 = 2000 file (historically Black bodies largely missing)
 socap_interp2000,social capital,19,1,1 = 2000 interpolated from 1997 and 2005
 patents_truncated,innovation,21,1,1 = application year 2021+ (grant lag truncates counts)
+cbp_hq_nosmall,corporate,28,1,"1 = CBP year 2017+, when cells with fewer than 3 establishments are not published (counted as 0)"
 bls_npo_estab,BLS nonprofit,07,"501(c)(3) establishments, QCEW-IRS match","501(c)(3) establishments, QCEW-IRS match (MSA, 2013-22)"
 bls_npo_emp,BLS nonprofit,07,501(c)(3) annual average employment,501(c)(3) annual average employment
 bls_npo_wages,BLS nonprofit,07,501(c)(3) total annual wages,501(c)(3) total annual wages ($)
@@ -285,6 +293,9 @@ contrib_share_agi,giving,30,Itemized contributions / AGI,"Itemized contributions
 pct_adherent,religion,30,Religious adherents / population,"Religious adherents / population. Gap-filled: interpolated between observed years; see also pct_adherent_obs, _lin and _locf."
 pct_catholic,religion,30,Catholic adherents / all adherents,"Catholic adherents / all adherents. Gap-filled: interpolated between observed years; see also pct_catholic_obs, _lin and _locf."
 gdp_per_worker,economy,30,Real GDP per job,Real GDP per job = gdp_real / emp_total
+hq_pub_per100k,corporate,30,"Public-company headquarters per 100,000 residents","Public-company headquarters per 100,000 residents = 1e5 * hq_pub / population"
+hq_pub_large_per100k,corporate,30,"Large-filer headquarters per 100,000 residents","Large-filer headquarters per 100,000 residents (2011+)"
+cbp_hq_est_per100k,corporate,30,"NAICS 551114 managing-office establishments per 100,000 residents","NAICS 551114 managing-office establishments per 100,000 residents"
 qcew_avg_pay,economy,30,Average private annual pay,Average private annual pay = qcew_priv_wages / qcew_priv_emp
 turnout,civic,30,Presidential votes / population 18+,"Presidential votes / population 18+. Gap-filled: interpolated between observed years; see also turnout_obs, _lin and _locf."
 dem_margin,civic,16,(votes_dem - votes_rep) / votes_total,"(votes_dem - votes_rep) / votes_total. Gap-filled: interpolated between observed years; see also dem_margin_obs, _lin and _locf."
@@ -421,3 +432,6 @@ hist_pre1970,history,25,Share of the 2000 public-charity stock ruled before 1970
 lag_g5,history,26,"Population growth kernel, 5-year lag","Population growth kernel, 5-year lag"
 lag_g10,history,26,"Population growth kernel, 10-year lag","Population growth kernel, 10-year lag"
 gini_m,need,27,Metro household-income Gini from summed ACS brackets,Metro household-income Gini from summed ACS brackets (2010-24)
+hq_float,corporate,28,"Public float of hq_pub firms, USD millions, nominal: summed dei:Ent...","Public float of hq_pub firms, USD millions, nominal: summed dei:EntityPublicFloat (market value of common equity held by non-affiliates at the end of the second fiscal quarter, from the 10-K cover) of the year's reports; 2011+ (small filers from 2012)"
+hq_float_n,corporate,28,hq_pub firms with a reported public float,hq_pub firms with a reported public float (count)
+hq_float_pc,corporate,30,"Public float of headquartered public firms per resident, nominal $","Public float of headquartered public firms per resident, nominal $ = 1e6 * hq_float / population (2011+)"

@@ -24,3 +24,5 @@ bea-pcepi,on demand (moving),"BEA NIPA flat file, revised monthly (was FRED unti
 ers-laus,on demand (moving),"URL carries a version token (?v=78722)"
 nccs-core,on demand (moving),"Unversioned NCCS S3 paths"
 elections,on demand (moving),"Raw GitHub files can change"
+sec-edgar,on demand (moving),"SEC EDGAR index, headers, FSDS and XBRL frames; filings are amended and the frames API is recomputed"
+census-cbp,on demand (release),"County Business Patterns bulk files, one per year"

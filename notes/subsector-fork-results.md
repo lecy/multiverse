@@ -67,16 +67,16 @@ The growth kernel is the only filer term that is broad-based. The total's −.15
 |---|---|---|---|
 | *Filers* | | | |
 | Growth kernel, 10-yr | −.15 [.84] | −.10 [.69] | −.11 [.91] |
-| % BA | .08 [.52] | .12 [.65] | .03 [.02] |
+| % BA | .08 [.52] | .13 [.65] | .03 [.02] |
 | Turnout | .07 [.36] | .10 [.63] | −.05 [.01] |
 | % nonwhite | −.10 [.63] | −.04 [.28] | −.04 [.19] |
-| Per-capita income (swap) | .10 [.65] | .09 [.65] | .08 [.35] |
+| Per-capita income (swap) | .10 [.65] | .09 [.64] | .08 [.35] |
 | *Spending* | | | |
 | S&L government earnings | .01 [.06] | .11 [.64] | .00 [.04] |
-| Direct general expenditure (swap) | .05 [.23] | .09 [.66] | .01 [.04] |
+| Direct general expenditure (swap) | .05 [.23] | .09 [.67] | .01 [.04] |
 | Medicaid transfers | .04 [.12] | .03 [.13] | .10 [.78] |
-| Medical/maintenance transfers (swap) | .04 [.19] | .03 [.08] | .08 [.56] |
-| Per-capita income (swap) | .06 [.38] | .12 [.72] | .05 [.49] |
+| Medical/maintenance transfers (swap) | .04 [.19] | .02 [.09] | .08 [.56] |
+| Per-capita income (swap) | .06 [.38] | .12 [.78] | .05 [.49] |
 | Turnout | .07 [.37] | .08 [.48] | .01 [.00] |
 
 **Findings.** The default-model results of the subsector fork above hold across the whole multiverse, and they sharpen.
@@ -94,7 +94,7 @@ The growth kernel is the only filer term that is broad-based. The total's −.15
 | Filers, cs / pooled | .95 / .97 | .88 / .89 |
 | Filers, within | .85 | .53 |
 | Spending, cs / pooled | .80 / .78 | .80 / .78 |
-| Spending, within | .61 | .39 |
+| Spending, within | .62 | .39 |
 
 Between metros, the strata tell the full sector's story. Within metros they tell their own.
 
@@ -110,12 +110,13 @@ Between metros, the strata tell the full sector's story. Within metros they tell
   - Output: `$MV_BUILD/data/spec/run_principled_strata_extra/`; the nine-stratum tables are `summary_strata_all9.csv` and `summary_strata_agreement_all9.csv`.
 - International and mutual benefit were not run. Their counts are thin (mutual benefit has 58% zero metro-years), and the default-model fork above shows them as noise around the total.
 - The core summary was rerun after the script was generalized. All four core summary files are byte-identical.
+- **Rerun, 2026-12-01.** The core run of 2026-11-28 read a live-build panel whose `_hs` and `_nohu` outcomes predated the NTEE fix (84 and 2 of 23,125 CBSA-years differed from `v1.2-data`). The live build was rebuilt (steps 06–30; it now equals `v1.2-data` cell for cell), and the 108 batches holding those outcomes were refitted: the human-services stratum, and the HQ add-on specs without hospitals and universities. Health, the full sector and the seven other strata are unchanged. Human-services medians moved by at most .008; the cells above that changed on rounding are % BA (.12 to .13), income (.09 [65] to [64]; spending .12 [72] to [78]), direct general expenditure ([66] to [67]), contributions ([38] to [40]) and spending-within agreement (.61 to .62). No finding changes.
 
 **Agreement with the full sector in the same specification** (correlation of partial r over terms and specs):
 
 | Stratum | Filers cs | Filers within | Spending cs | Spending within |
 |---|---|---|---|---|
-| Human services | .95 | .85 | .80 | .61 |
+| Human services | .95 | .85 | .80 | .62 |
 | Public & societal benefit | .92 | .64 | .70 | .30 |
 | Education (excl. universities) | .88 | .58 | .56 | .38 |
 | Health (excl. hospitals) | .88 | .53 | .80 | .39 |
@@ -130,10 +131,10 @@ Between metros, the strata tell the full sector's story. Within metros they tell
 | Term | Full | HMS | HEL | ART | REL | EDU | UNI | HOS | ENV | PSB |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Growth kernel, 10-yr | −.15 [84] | −.10 [69] | −.11 [91] | −.05 [23] | −.03 [6] | −.05 [4] | −.07 [19] | −.04 [8] | −.05 [27] | −.04 [10] |
-| % BA | .08 [52] | .12 [65] | .03 [2] | .03 [2] | −.03 [0] | .00 [1] | −.02 [0] | −.06 [27] | −.07 [50] | .07 [32] |
+| % BA | .08 [52] | .13 [65] | .03 [2] | .03 [2] | −.03 [0] | .00 [1] | −.02 [0] | −.06 [27] | −.07 [50] | .07 [32] |
 | Turnout | .07 [36] | .10 [63] | −.05 [1] | .00 [0] | −.04 [5] | .01 [4] | .06 [3] | .05 [1] | .07 [21] | .02 [19] |
 | % nonwhite | −.10 [63] | −.04 [28] | −.04 [19] | −.04 [8] | −.10 [62] | −.09 [64] | .06 [19] | .02 [0] | −.06 [35] | .02 [0] |
-| Per-capita income (swap) | .10 [65] | .09 [65] | .08 [35] | .02 [8] | .03 [8] | .02 [11] | −.03 [1] | .01 [4] | .03 [20] | .10 [56] |
+| Per-capita income (swap) | .10 [65] | .09 [64] | .08 [35] | .02 [8] | .03 [8] | .02 [11] | −.03 [1] | .01 [4] | .03 [20] | .10 [56] |
 | Unemployment (swap) | −.07 [65] | −.03 [8] | .02 [0] | −.09 [68] | −.02 [1] | −.09 [45] | .01 [0] | −.04 [0] | −.04 [6] | .04 [23] |
 | Age SD | −.08 [39] | −.01 [13] | .00 [0] | −.08 [34] | −.06 [17] | −.04 [2] | −.03 [4] | .12 [90] | .00 [3] | −.08 [50] |
 
@@ -142,10 +143,10 @@ Between metros, the strata tell the full sector's story. Within metros they tell
 | Term | Full | HMS | HEL | ART | REL | EDU | UNI | HOS | ENV | PSB |
 |---|---|---|---|---|---|---|---|---|---|---|
 | S&L government earnings | .01 [6] | .11 [64] | .00 [4] | .01 [17] | −.03 [0] | −.04 [10] | −.01 [6] | .01 [5] | .03 [30] | .06 [36] |
-| Direct general expenditure (swap) | .05 [23] | .09 [66] | .01 [4] | .00 [3] | .01 [8] | −.06 [23] | −.07 [13] | .04 [9] | .03 [15] | .07 [30] |
+| Direct general expenditure (swap) | .05 [23] | .09 [67] | .01 [4] | .00 [3] | .01 [8] | −.06 [23] | −.07 [13] | .04 [9] | .03 [15] | .07 [30] |
 | Medicaid transfers | .04 [12] | .03 [13] | .10 [78] | .00 [6] | −.04 [20] | .05 [30] | .02 [0] | −.01 [1] | .00 [3] | .01 [10] |
-| Contributions per return (swap) | .02 [15] | .07 [38] | .05 [30] | .05 [35] | .01 [10] | .03 [8] | .00 [0] | −.03 [3] | .10 [57] | .06 [22] |
-| Per-capita income (swap) | .06 [38] | .12 [72] | .05 [49] | .05 [35] | −.01 [0] | .05 [9] | .00 [0] | .03 [17] | .10 [50] | .11 [72] |
+| Contributions per return (swap) | .02 [15] | .07 [40] | .05 [30] | .05 [35] | .01 [10] | .03 [8] | .00 [0] | −.03 [3] | .10 [57] | .06 [22] |
+| Per-capita income (swap) | .06 [38] | .12 [78] | .05 [49] | .05 [35] | −.01 [0] | .05 [9] | .00 [0] | .03 [17] | .10 [50] | .11 [72] |
 | Age SD | .09 [51] | .01 [1] | .00 [0] | −.06 [27] | −.01 [0] | −.06 [24] | .01 [0] | .11 [78] | −.01 [0] | .00 [0] |
 
 **Findings.**

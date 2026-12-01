@@ -59,7 +59,7 @@ read_frame <- function( frame ) {
 
 for ( frame in frames ) {
   out    <- file.path( "docs", "research-guide", frame )
-  ## DGF_guess.rds keeps datagoodr's untouched guesses, so reruns compare
+  ## DGF_guess.rds (rewritten by make_research_guides.R) keeps datagoodr's untouched guesses, so reruns compare
   ## against them rather than against an already-corrected DGF.
   if ( !file.exists( file.path( out, "DGF_guess.rds" ) ) )
     file.copy( file.path( out, "DGF.rds" ), file.path( out, "DGF_guess.rds" ) )

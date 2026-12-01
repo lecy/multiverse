@@ -33,7 +33,7 @@ Two features drive the design:
 | Units | 3,144 county-equivalents | 925: 387 metropolitan, 538 micropolitan |
 | Geography | 2023 Census delineation, Connecticut planning regions [@data_census_tiger] | OMB 2023 delineation, fixed for all years [@data_omb_cbsa] |
 | Years | 2000–2024, annual | 2000–2024, annual |
-| Table | `county_year.parquet` (78,600 rows, 354 columns) | `cbsa_year.parquet` (23,125 rows, 422 columns) |
+| Table | `county_year.parquet` (78,600 rows, 368 columns) | `cbsa_year.parquet` (23,125 rows, 436 columns) |
 
 Every source is first placed on county-equivalents. The CBSA table sums counts and
 dollar totals over a CBSA's counties, then recomputes rates and shares with the same
@@ -64,7 +64,9 @@ Four outcome populations come from the same organizations:
 Each organization is located with the geocoded unified BMF [@data_nccs_bmf_unified].
 Its subsector comes from its NTEE code. Invalid codes (`UND`, `INV`, `Z99`) are
 replaced once, from each organization's latest valid code, and that one rule is
-applied in every step that uses subsectors.
+applied in every step that uses subsectors. A third table, `subsector_cbsa_year`
+(step 06b), splits CBSA filers and spending into the 11 NCCS subsector groups with the
+same rules; the groups add up to the CBSA totals in every cell.
 
 # The covariates
 
@@ -78,6 +80,7 @@ applied in every step that uses subsectors.
 | Giving | itemized charitable contributions, AGI | @data_irs_soi_county |
 | Civic life and politics | social capital index, congregations and adherents, presidential vote | @rupasingha2006production; @data_nercrd_socap; @data_rcms_2000_2010; @data_rcms_2020; @data_medsl_county; @data_mcgovern_elections |
 | Innovation | patents per capita | @data_patentsview |
+| Corporate presence | public-company headquarters, large-filer headquarters and their public float (2011 on), CBP managing offices with 100+ employees | @data_sec_edgar; @data_census_cbp |
 
 Part 3 lists every source with its years, licence and full citation, and every
 variable in the final tables.

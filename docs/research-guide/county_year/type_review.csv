@@ -80,6 +80,14 @@ tr_unemp,numeric,26341,number,number,number,FALSE,numeric measure
 tr_veterans,numeric,31723,number,number,number,FALSE,numeric measure
 tr_education,numeric,25623,number,number,number,FALSE,numeric measure
 tr_nonprofit,numeric,24466,number,number,number,FALSE,numeric measure
+hq_pub,integer,261,number,number,number,FALSE,numeric measure
+hq_pub_large,integer,91,categorical,number,number,TRUE,numeric measure
+cbp_hq_est,numeric,811,number,number,number,FALSE,numeric measure
+cbp_hq_est100,numeric,1582,number,number,number,FALSE,numeric measure
+cbp_hq_emp,numeric,9510,number,number,number,FALSE,numeric measure
+cbp_hq_emp_imp,numeric,4203,number,number,number,FALSE,numeric measure
+cbp_hq_est100_imp,numeric,1266,number,number,number,FALSE,numeric measure
+cbp_hq_nosmall,integer,2,number,boolean,boolean,TRUE,0/1 flag ('1 = ...' in dictionary)
 votes_total,numeric,16881,number,number,number,FALSE,numeric measure
 votes_dem,numeric,12553,number,number,number,FALSE,numeric measure
 votes_rep,numeric,14854,number,number,number,FALSE,numeric measure
@@ -222,6 +230,9 @@ contrib_total,numeric,24977,number,number,number,FALSE,numeric measure
 pct_adherent,numeric,66002,number,number,number,FALSE,numeric measure
 pct_catholic,numeric,62733,number,number,number,FALSE,numeric measure
 gdp_per_worker,numeric,69137,number,number,number,FALSE,numeric measure
+hq_pub_per100k,numeric,18877,number,number,number,FALSE,numeric measure
+hq_pub_large_per100k,numeric,4620,number,number,number,FALSE,numeric measure
+cbp_hq_est_per100k,numeric,38578,number,number,number,FALSE,numeric measure
 qcew_avg_pay,numeric,78272,number,number,number,FALSE,numeric measure
 turnout,numeric,78560,number,number,number,FALSE,numeric measure
 pct_ba_obs,logical,2,boolean,boolean,boolean,FALSE,logical flag
@@ -353,3 +364,6 @@ acs_pct_lgov,numeric,49249,number,number,number,FALSE,numeric measure
 qcew_lgov_share,numeric,76913,number,number,number,FALSE,numeric measure
 gov_labor_intensity,numeric,72224,number,number,number,FALSE,numeric measure
 gov_indirect_share,numeric,78572,number,number,number,FALSE,numeric measure
+hq_float,numeric,8283,number,number,number,FALSE,numeric measure
+hq_float_n,integer,165,number,number,number,FALSE,numeric measure
+hq_float_pc,numeric,8544,number,number,number,FALSE,numeric measure
