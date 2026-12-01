@@ -1,10 +1,12 @@
 # Multiverse data build
 
 Scripts live here (Dropbox). Every build product, download cache, temp file, and
-log lives on **D:/MULTIVERSE** (C: is nearly full). Read-only sources stay in the
-Dropbox data hub (`00 - DATA`). Run each script from the `multiverse/` folder:
+log lives in the build root, `MV_BUILD` (`R/lib/config.R`; default `D:/MULTIVERSE`).
+The live build sets it in `~/Documents/.Renviron` to `C:/Users/jlecy/Documents/MULTIVERSE`.
+Read-only sources stay in the Dropbox data hub (`00 - DATA`). Run each script from the
+`multiverse/` folder with R 4.5.3:
 
-    "C:/Program Files/R/R-4.5.1/bin/Rscript.exe" R/<folder>/<script>.R > D:/MULTIVERSE/logs/<script>.log 2>&1
+    "C:/Program Files/R/R-4.5.3/bin/Rscript.exe" R/<folder>/<script>.R > $MV_BUILD/logs/<script>.log 2>&1
 
 The build runs in the order of `pipeline.csv` (not the order below), through
 `Rscript run.R [database|checks|multiverse|all] [--dry-run] [--from <id>] [--only <ids>]`:
@@ -27,7 +29,7 @@ Scripts keep their numbers and sit in folders by role (old → new paths:
 | `paper/` | scripts that write `paper/figures/`: 94, 95, 96, 99, 102 |
 | `notes/` | research-note analyses, kept for the record and not run by `run.R`: 09b, 50, 52, 56, 58, 60, 70–81, 83, 84, 86–91, 100, 101, 103–105, 108, 111 |
 
-| Order | Script | Builds | Output (D:/MULTIVERSE/…) |
+| Order | Script | Builds | Output (`MV_BUILD`/…) |
 |---|---|---|---|
 | 0 | `00_setup.R`, `geo_helpers.R` | paths, constants, geography helpers | — |
 | — | `md2qmd.R <note>.md [--render] [--subtitle="..."]` | converts a GitHub-markdown results note in `notes/` to a Quarto `.qmd` beside it (title to YAML, "How to read" blockquote to a callout, the blank lines Pandoc needs before/after lists and tables), optionally renders self-contained HTML. The `.md` stays the source; the `.qmd` is overwritten each run. E.g. `Rscript R/lib/md2qmd.R notes/catchup-lag-results.md --render --subtitle="Catch-up results note"` | `notes/<note>.qmd`, `.html` |
