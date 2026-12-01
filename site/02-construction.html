@@ -359,8 +359,8 @@ div.csl-indent {
 </tr>
 <tr class="even">
 <td>Table</td>
-<td><code>county_year.parquet</code> (78,600 rows, 354 columns)</td>
-<td><code>cbsa_year.parquet</code> (23,125 rows, 422 columns)</td>
+<td><code>county_year.parquet</code> (78,600 rows, 368 columns)</td>
+<td><code>cbsa_year.parquet</code> (23,125 rows, 436 columns)</td>
 </tr>
 </tbody>
 </table>
@@ -380,7 +380,7 @@ div.csl-indent {
 <li><strong>Grassroots:</strong> registered charities that do not file above the floor (registered stock minus filers). They are 72–80% of the registered stock.</li>
 <li><strong>Spending:</strong> total expenses of filers, in 2022 dollars, deflated with the PCE price index <span class="citation" data-cites="data_bea_pcepi">(<a href="#ref-data_bea_pcepi" role="doc-biblioref">U.S. Bureau of Economic Analysis, 2026a</a>)</span>.</li>
 </ul>
-<p>Each organization is located with the geocoded unified BMF <span class="citation" data-cites="data_nccs_bmf_unified">(<a href="#ref-data_nccs_bmf_unified" role="doc-biblioref">Urban Institute, National Center for Charitable Statistics, 2026b</a>)</span>. Its subsector comes from its NTEE code. Invalid codes (<code>UND</code>, <code>INV</code>, <code>Z99</code>) are replaced once, from each organization’s latest valid code, and that one rule is applied in every step that uses subsectors.</p>
+<p>Each organization is located with the geocoded unified BMF <span class="citation" data-cites="data_nccs_bmf_unified">(<a href="#ref-data_nccs_bmf_unified" role="doc-biblioref">Urban Institute, National Center for Charitable Statistics, 2026b</a>)</span>. Its subsector comes from its NTEE code. Invalid codes (<code>UND</code>, <code>INV</code>, <code>Z99</code>) are replaced once, from each organization’s latest valid code, and that one rule is applied in every step that uses subsectors. A third table, <code>subsector_cbsa_year</code> (step 06b), splits CBSA filers and spending into the 11 NCCS subsector groups with the same rules; the groups add up to the CBSA totals in every cell.</p>
 </section>
 <section id="the-covariates" class="level1">
 <h1>The covariates</h1>
@@ -406,7 +406,7 @@ div.csl-indent {
 <tr class="even">
 <td>Economy</td>
 <td>income, earnings, GDP, transfers, unemployment, poverty, wages</td>
-<td><span class="citation" data-cites="data_bea_regional">U.S. Bureau of Economic Analysis (<a href="#ref-data_bea_regional" role="doc-biblioref">2026b</a>)</span>; <span class="citation" data-cites="data_ers_laus">U.S. Department of Agriculture, Economic Research Service (<a href="#ref-data_ers_laus" role="doc-biblioref">2024</a>)</span>; <span class="citation" data-cites="data_census_saipe">U.S. Census Bureau (<a href="#ref-data_census_saipe" role="doc-biblioref">2025b</a>)</span>; <span class="citation" data-cites="data_bls_qcew">U.S. Bureau of Labor Statistics (<a href="#ref-data_bls_qcew" role="doc-biblioref">2025</a>)</span></td>
+<td><span class="citation" data-cites="data_bea_regional">U.S. Bureau of Economic Analysis (<a href="#ref-data_bea_regional" role="doc-biblioref">2026b</a>)</span>; <span class="citation" data-cites="data_ers_laus">U.S. Department of Agriculture, Economic Research Service (<a href="#ref-data_ers_laus" role="doc-biblioref">2024</a>)</span>; <span class="citation" data-cites="data_census_saipe">U.S. Census Bureau (<a href="#ref-data_census_saipe" role="doc-biblioref">2025c</a>)</span>; <span class="citation" data-cites="data_bls_qcew">U.S. Bureau of Labor Statistics (<a href="#ref-data_bls_qcew" role="doc-biblioref">2025</a>)</span></td>
 </tr>
 <tr class="odd">
 <td>Nonprofit employment</td>
@@ -437,6 +437,11 @@ div.csl-indent {
 <td>Innovation</td>
 <td>patents per capita</td>
 <td><span class="citation" data-cites="data_patentsview">U.S. Patent and Trademark Office (<a href="#ref-data_patentsview" role="doc-biblioref">2026</a>)</span></td>
+</tr>
+<tr class="odd">
+<td>Corporate presence</td>
+<td>public-company headquarters, large-filer headquarters and their public float (2011 on), CBP managing offices with 100+ employees</td>
+<td><span class="citation" data-cites="data_sec_edgar">U.S. Securities and Exchange Commission (<a href="#ref-data_sec_edgar" role="doc-biblioref">2025</a>)</span>; <span class="citation" data-cites="data_census_cbp">U.S. Census Bureau (<a href="#ref-data_census_cbp" role="doc-biblioref">2025b</a>)</span></td>
 </tr>
 </tbody>
 </table>
@@ -570,8 +575,11 @@ U.S. Census Bureau. (2024). <em>Census of governments: Finance, 2002, 2007, 2012
 <div id="ref-data_census_acs" class="csl-entry" role="listitem">
 U.S. Census Bureau. (2025a). <em>American community survey 5-year estimates, 2005–2009 through 2020–2024</em> [Data set]. <a href="https://www.census.gov/programs-surveys/acs/data.html">https://www.census.gov/programs-surveys/acs/data.html</a>
 </div>
+<div id="ref-data_census_cbp" class="csl-entry" role="listitem">
+U.S. Census Bureau. (2025b). <em>County business patterns, 2000–2023</em> [Data set]. <a href="https://www.census.gov/programs-surveys/cbp.html">https://www.census.gov/programs-surveys/cbp.html</a>
+</div>
 <div id="ref-data_census_saipe" class="csl-entry" role="listitem">
-U.S. Census Bureau. (2025b). <em>Small area income and poverty estimates, 2000–2024</em> [Data set]. <a href="https://www.census.gov/programs-surveys/saipe.html">https://www.census.gov/programs-surveys/saipe.html</a>
+U.S. Census Bureau. (2025c). <em>Small area income and poverty estimates, 2000–2024</em> [Data set]. <a href="https://www.census.gov/programs-surveys/saipe.html">https://www.census.gov/programs-surveys/saipe.html</a>
 </div>
 <div id="ref-data_census_pep_char" class="csl-entry" role="listitem">
 U.S. Census Bureau. (2026a). <em>Population estimates program: County characteristics by age, sex, race and hispanic origin (intercensal 2000–2010 and 2010–2020; vintage 2025)</em> [Data set]. <a href="https://www.census.gov/programs-surveys/popest/data/data-sets.html">https://www.census.gov/programs-surveys/popest/data/data-sets.html</a>
@@ -584,6 +592,9 @@ U.S. Department of Agriculture, Economic Research Service. (2024). <em>County-le
 </div>
 <div id="ref-data_patentsview" class="csl-entry" role="listitem">
 U.S. Patent and Trademark Office. (2026). <em><span>PatentsView</span> granted patent disambiguated data, 2026-04 release</em> [Data set]. <a href="https://patentsview.org/download/data-download-tables">https://patentsview.org/download/data-download-tables</a>
+</div>
+<div id="ref-data_sec_edgar" class="csl-entry" role="listitem">
+U.S. Securities and Exchange Commission. (2025). <em><span>EDGAR</span> full index, filing headers, financial statement data sets and <span>XBRL</span> frames, 2000–2025</em> [Data set]. <a href="https://www.sec.gov/edgar">https://www.sec.gov/edgar</a>
 </div>
 </div>
 

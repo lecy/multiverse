@@ -289,7 +289,10 @@ div.csl-indent {
   <li><a href="#licences-and-redistribution" id="toc-licences-and-redistribution" class="nav-link" data-scroll-target="#licences-and-redistribution">Licences and redistribution</a></li>
   </ul></li>
   <li><a href="#frozen-file-manifest" id="toc-frozen-file-manifest" class="nav-link" data-scroll-target="#frozen-file-manifest">Frozen-file manifest</a></li>
-  <li><a href="#final-tables" id="toc-final-tables" class="nav-link" data-scroll-target="#final-tables">Final tables</a></li>
+  <li><a href="#final-tables" id="toc-final-tables" class="nav-link" data-scroll-target="#final-tables">Final tables</a>
+  <ul class="collapse">
+  <li><a href="#data-releases" id="toc-data-releases" class="nav-link" data-scroll-target="#data-releases">Data releases</a></li>
+  </ul></li>
   <li><a href="#research-guides" id="toc-research-guides" class="nav-link" data-scroll-target="#research-guides">Research guides</a></li>
   <li><a href="#variable-dictionary" id="toc-variable-dictionary" class="nav-link" data-scroll-target="#variable-dictionary">Variable dictionary</a>
   <ul class="collapse">
@@ -303,6 +306,7 @@ div.csl-indent {
   <li><a href="#entries" id="toc-entries" class="nav-link" data-scroll-target="#entries">Entries</a></li>
   <li><a href="#demography" id="toc-demography" class="nav-link" data-scroll-target="#demography">Demography</a></li>
   <li><a href="#economy" id="toc-economy" class="nav-link" data-scroll-target="#economy">Economy</a></li>
+  <li><a href="#corporate" id="toc-corporate" class="nav-link" data-scroll-target="#corporate">Corporate</a></li>
   <li><a href="#civic" id="toc-civic" class="nav-link" data-scroll-target="#civic">Civic</a></li>
   <li><a href="#government" id="toc-government" class="nav-link" data-scroll-target="#government">Government</a></li>
   <li><a href="#giving" id="toc-giving" class="nav-link" data-scroll-target="#giving">Giving</a></li>
@@ -342,7 +346,7 @@ div.csl-indent {
 </header>
 
 
-<p>The database is built from 25 sources. Every file the build reads is frozen on Amazon S3 with a SHA-256 checksum, so the published tables can be rebuilt exactly even after a publisher revises or removes a file: 1,215 files, 32.8 GB. Part 4 shows how to restore them. Each source folder in <a href="https://github.com/lecy/multiverse/tree/main/inputs"><code>inputs/</code></a> has a <code>SOURCE.md</code> with the publisher, URL, years, how the file is obtained, the build steps that read it, the licence and the citation.</p>
+<p>The database is built from 27 sources. Every file the build reads is frozen on Amazon S3 with a SHA-256 checksum, so the published tables can be rebuilt exactly even after a publisher revises or removes a file: 1,713 files, 33.7 GB. Part 4 shows how to restore them. Each source folder in <a href="https://github.com/lecy/multiverse/tree/main/inputs"><code>inputs/</code></a> has a <code>SOURCE.md</code> with the publisher, URL, years, how the file is obtained, the build steps that read it, the licence and the citation.</p>
 <section id="sources" class="level1">
 <h1>Sources</h1>
 <p><strong>Why frozen</strong> records the reason each source is archived rather than only downloaded on demand:</p>
@@ -359,11 +363,11 @@ Table&nbsp;1: Data sources. Files and GB are the frozen copy on S3.
 <div aria-describedby="tbl-sources-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="cell caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 49%">
-<col style="width: 38%">
-<col style="width: 7%">
-<col style="width: 2%">
-<col style="width: 2%">
+<col style="width: 43%">
+<col style="width: 46%">
+<col style="width: 6%">
+<col style="width: 1%">
+<col style="width: 1%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -411,130 +415,144 @@ Table&nbsp;1: Data sources. Files and GB are the frozen copy on S3.
 <td style="text-align: left;">0.03</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;"><strong>Census County Business Patterns: NAICS 551114 managing offices</strong><br><code>census-cbp</code> <span class="citation" data-cites="data_census_cbp">(<a href="#ref-data_census_cbp" role="doc-biblioref">U.S. Census Bureau, 2025b</a>)</span></td>
+<td style="text-align: left;">2000–2023. CBP 2024 was not yet released when this was built (the 2024 folder returned 404 on 2026-11-18); 28 picks it up when the file appears</td>
+<td style="text-align: left;">on demand (release)</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: left;">0.37</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;"><strong>Census of Governments: local government finances</strong><br><code>census-cog</code> <span class="citation" data-cites="data_census_cog">(<a href="#ref-data_census_cog" role="doc-biblioref">U.S. Census Bureau, 2024</a>)</span></td>
 <td style="text-align: left;">2002, 2007, 2012, 2017, 2022 (interpolated between census years in 30)</td>
 <td style="text-align: left;">on demand (release)</td>
 <td style="text-align: right;">44</td>
 <td style="text-align: left;">0.81</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><strong>Geography: TIGER county boundaries and the OMB CBSA delineation</strong><br><code>census-geo</code> <span class="citation" data-cites="data_census_tiger data_omb_cbsa">(<a href="#ref-data_omb_cbsa" role="doc-biblioref">Office of Management and Budget, 2023</a>; <a href="#ref-data_census_tiger" role="doc-biblioref">U.S. Census Bureau, 2023</a>)</span></td>
 <td style="text-align: left;">2023 delineation, fixed for every year</td>
 <td style="text-align: left;">on demand (release)</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: left;">0.01</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><strong>Census historical county population estimates, 1970–1999</strong><br><code>census-hist</code> <span class="citation" data-cites="data_census_hist">(<a href="#ref-data_census_hist" role="doc-biblioref">U.S. Census Bureau, 2000</a>)</span></td>
 <td style="text-align: left;">1970–1999, for the population-growth kernels <code>lag_g5</code>, <code>lag_g10</code> and the pre-2000 growth notes</td>
 <td style="text-align: left;">archive needed</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: left;">0.01</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><strong>Census PEP county characteristics (race, ethnicity, age)</strong><br><code>census-pep-char</code> <span class="citation" data-cites="data_census_pep_char">(<a href="#ref-data_census_pep_char" role="doc-biblioref">U.S. Census Bureau, 2026a</a>)</span></td>
 <td style="text-align: left;">2000–2024</td>
 <td style="text-align: left;">on demand (release)</td>
 <td style="text-align: right;">55</td>
 <td style="text-align: left;">0.44</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><strong>Census PEP county population totals and CT crosswalk</strong><br><code>census-popest</code> <span class="citation" data-cites="data_census_popest">(<a href="#ref-data_census_popest" role="doc-biblioref">U.S. Census Bureau, 2026b</a>)</span></td>
 <td style="text-align: left;">July 1 population, 2000–2025</td>
 <td style="text-align: left;">on demand (release)</td>
 <td style="text-align: right;">6</td>
 <td style="text-align: left;">0.02</td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Census SAIPE: county poverty and median household income</strong><br><code>census-saipe</code> <span class="citation" data-cites="data_census_saipe">(<a href="#ref-data_census_saipe" role="doc-biblioref">U.S. Census Bureau, 2025b</a>)</span></td>
+<tr class="even">
+<td style="text-align: left;"><strong>Census SAIPE: county poverty and median household income</strong><br><code>census-saipe</code> <span class="citation" data-cites="data_census_saipe">(<a href="#ref-data_census_saipe" role="doc-biblioref">U.S. Census Bureau, 2025c</a>)</span></td>
 <td style="text-align: left;">2000–2024</td>
 <td style="text-align: left;">on demand (release)</td>
 <td style="text-align: right;">25</td>
 <td style="text-align: left;">0.00</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><strong>Inputs read only by checks (not needed to build the database)</strong><br><code>check-only</code> <span class="citation" data-cites="data_irs_1023ez data_nccs_ntee_crosswalk">(<a href="#ref-data_irs_1023ez" role="doc-biblioref">Internal Revenue Service, 2024</a>; <a href="#ref-data_nccs_ntee_crosswalk" role="doc-biblioref">Urban Institute, National Center for Charitable Statistics, 2026b</a>)</span></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">archive needed</td>
 <td style="text-align: right;">119</td>
 <td style="text-align: left;">1.11</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><strong>County presidential election returns, 2000–2024</strong><br><code>elections</code> <span class="citation" data-cites="data_medsl_county data_mcgovern_elections">(<a href="#ref-data_mcgovern_elections" role="doc-biblioref">McGovern, 2025</a>; <a href="#ref-data_medsl_county" role="doc-biblioref">MIT Election Data and Science Lab, 2018</a>)</span></td>
 <td style="text-align: left;">Presidential years 2000–2024</td>
 <td style="text-align: left;">on demand (moving)</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: left;">0.01</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><strong>County unemployment (BLS LAUS, republished by USDA ERS)</strong><br><code>ers-laus</code> <span class="citation" data-cites="data_ers_laus">(<a href="#ref-data_ers_laus" role="doc-biblioref">U.S. Department of Agriculture, Economic Research Service, 2024</a>)</span></td>
 <td style="text-align: left;">2000–2023 (labor force, employed, unemployed)</td>
 <td style="text-align: left;">on demand (moving)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">0.02</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><strong>IRS SOI county income data</strong><br><code>irs-soi-county</code> <span class="citation" data-cites="data_irs_soi_county">(<a href="#ref-data_irs_soi_county" role="doc-biblioref">Internal Revenue Service, Statistics of Income, 2025b</a>)</span></td>
 <td style="text-align: left;">TY2000–2023. Charitable contributions (N/A19700) from TY2010</td>
 <td style="text-align: left;">on demand (release)</td>
 <td style="text-align: right;">543</td>
 <td style="text-align: left;">0.10</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><strong>NCCS legacy BMF snapshots, 2000–2022</strong><br><code>nccs-bmf-legacy</code> <span class="citation" data-cites="data_nccs_bmf_legacy">(<a href="#ref-data_nccs_bmf_legacy" role="doc-biblioref">Urban Institute, National Center for Charitable Statistics, 2023</a>)</span></td>
 <td style="text-align: left;">2000–2022 (2023–24 come from the monthly BMF, see <code>../nccs-bmf-monthly/</code>)</td>
 <td style="text-align: left;">archive needed</td>
 <td style="text-align: right;">23</td>
 <td style="text-align: left;">7.68</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><strong>Long NCCS BMF panel, 1995–2022</strong><br><code>nccs-bmf-long-panel</code> <span class="citation" data-cites="data_bmf_long_panel">(<a href="#ref-data_bmf_long_panel" role="doc-biblioref">Project team, 2022</a>)</span></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">archive needed</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">0.27</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><strong>NCCS monthly BMF (processed), December 2023 and December 2024</strong><br><code>nccs-bmf-monthly</code> <span class="citation" data-cites="data_nccs_bmf_monthly">(<a href="#ref-data_nccs_bmf_monthly" role="doc-biblioref">Urban Institute, National Center for Charitable Statistics, 2025</a>)</span></td>
 <td style="text-align: left;">2023, 2024 (registered stock); December 2024 rulings for entries 2022–24</td>
 <td style="text-align: left;">archive needed</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: left;">3.40</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><strong>NCCS unified BMF, geocoded (already frozen)</strong><br><code>nccs-bmf-unified</code> <span class="citation" data-cites="data_nccs_bmf_unified">(<a href="#ref-data_nccs_bmf_unified" role="doc-biblioref">Urban Institute, National Center for Charitable Statistics, 2026c</a>)</span></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">frozen</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">0.64</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><strong>NCCS CORE files, harmonized (990, 990-EZ, 990-PF), TY2000–2019</strong><br><code>nccs-core</code> <span class="citation" data-cites="data_nccs_core">(<a href="#ref-data_nccs_core" role="doc-biblioref">Urban Institute, National Center for Charitable Statistics, 2024</a>)</span></td>
 <td style="text-align: left;">TY2000–2019 read. In the splice: 990/EZ 2000–2010 and 990-PF 2000–2015; 2011–19 for overlap diagnostics</td>
 <td style="text-align: left;">on demand (moving)</td>
 <td style="text-align: right;">72</td>
 <td style="text-align: left;">0.49</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><strong>NCCS e-file data (IRS 990 XML, parsed), via panel990</strong><br><code>nccs-efile</code> <span class="citation" data-cites="data_nccs_efile">(<a href="#ref-data_nccs_efile" role="doc-biblioref">Urban Institute, National Center for Charitable Statistics, 2026a</a>)</span></td>
 <td style="text-align: left;">990/EZ tax years 2020–2024; 990-PF 2021–2024; grants (P09) 2020–2024</td>
 <td style="text-align: left;">on demand (release)</td>
 <td style="text-align: right;">61</td>
 <td style="text-align: left;">2.18</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><strong>PatentsView granted-patent tables (USPTO)</strong><br><code>patents</code> <span class="citation" data-cites="data_patentsview">(<a href="#ref-data_patentsview" role="doc-biblioref">U.S. Patent and Trademark Office, 2026</a>)</span></td>
 <td style="text-align: left;">Application years 2000–2024; 2021+ truncated by grant lag (<code>patents_truncated</code>)</td>
 <td style="text-align: left;">archive needed</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: left;">4.97</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><strong>Religious Congregations and Membership Study (RCMS), 2000, 2010, 2020</strong><br><code>religion-census</code> <span class="citation" data-cites="data_rcms_2000_2010 data_rcms_2020">(<a href="#ref-data_rcms_2000_2010" role="doc-biblioref">Association of Statisticians of American Religious Bodies, 2012</a>; <a href="#ref-data_rcms_2020" role="doc-biblioref">Grammich et al., 2023</a>)</span></td>
 <td style="text-align: left;">2000, 2010, 2020 (interpolated, and carried forward after 2020, in 30)</td>
 <td style="text-align: left;">archive needed</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: left;">0.01</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>SEC EDGAR: public-company headquarters addresses</strong><br><code>sec-edgar</code> <span class="citation" data-cites="data_sec_edgar">(<a href="#ref-data_sec_edgar" role="doc-biblioref">U.S. Securities and Exchange Commission, 2025</a>)</span></td>
+<td style="text-align: left;">Annual reports filed 2000–2024. Large-filer status and public float 2011–2024</td>
+<td style="text-align: left;">on demand (moving)</td>
+<td style="text-align: right;">458</td>
+<td style="text-align: left;">0.50</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>County social capital index (Rupasingha, Goetz and Freshwater)</strong><br><code>social-capital</code> <span class="citation" data-cites="data_nercrd_socap rupasingha2006production">(<a href="#ref-data_nercrd_socap" role="doc-biblioref">Northeast Regional Center for Rural Development, 2019</a>; <a href="#ref-rupasingha2006production" role="doc-biblioref">Rupasingha et al., 2006</a>)</span></td>
@@ -597,76 +615,84 @@ Table&nbsp;2: Licence of each source, as stated by the publisher.
 <td style="text-align: left;">U.S. government work, public domain. API notice: ““This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.””</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;"><code>census-cbp</code></td>
+<td style="text-align: left;">U.S. government work, public domain</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;"><code>census-cog</code></td>
 <td style="text-align: left;">U.S. government work, public domain</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>census-geo</code></td>
 <td style="text-align: left;">U.S. government works, public domain</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>census-hist</code></td>
 <td style="text-align: left;">U.S. government work, public domain</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>census-pep-char</code></td>
 <td style="text-align: left;">U.S. government work, public domain</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>census-popest</code></td>
 <td style="text-align: left;">U.S. government work, public domain (17 U.S.C. §105)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>census-saipe</code></td>
 <td style="text-align: left;">U.S. government work, public domain. API terms require the notice: ““This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.””</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>check-only</code></td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>elections</code></td>
 <td style="text-align: left;">MEDSL: CC0 1.0 (Harvard Dataverse doi:10.7910/DVN/VOQCHQ). tonmcg: MIT License, ““Copyright (c) 2025 Tony McGovern”“. Alaska and FEC figures: public records</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>ers-laus</code></td>
 <td style="text-align: left;">U.S. government work; listed as CC0 on catalog.data.gov</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>irs-soi-county</code></td>
 <td style="text-align: left;">U.S. government work, public domain</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>nccs-bmf-legacy</code></td>
 <td style="text-align: left;">NCCS data: ODC-BY 1.0 (nccs.urban.org/nccs/terms, §3.5). Underlying IRS data: public domain</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>nccs-bmf-long-panel</code></td>
 <td style="text-align: left;">Derived from NCCS data (ODC-BY 1.0) and public IRS lists. The panel itself carries no licence; it is the project team’s own product</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>nccs-bmf-monthly</code></td>
 <td style="text-align: left;">ODC-BY 1.0 (NCCS terms §3.5)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>nccs-bmf-unified</code></td>
 <td style="text-align: left;">NCCS, ODC-BY 1.0</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>nccs-core</code></td>
 <td style="text-align: left;">ODC-BY 1.0 (NCCS terms §3.5)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>nccs-efile</code></td>
 <td style="text-align: left;">NCCS data products: ODC-BY 1.0 (nccs.urban.org/nccs/terms §3.5). Check that the e-file catalog entry does not name a different licence; the terms page does not mention the e-file buckets by name. IRS XML: public domain</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>patents</code></td>
 <td style="text-align: left;">CC BY 4.0 (stated on the PatentsView bulk download pages). The underlying USPTO records are public domain</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>religion-census</code></td>
 <td style="text-align: left;">ASARB holds the copyright. The USRC FAQ (usreligioncensus.org/faq) says permission to use the data ““does not grant permission to redistribute or repost the data”“. ARDA download agreements require credit to ARDA and the original collectors, and grant no redistribution right (ARDA’s terms page could not be read on 2026-11-17)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>sec-edgar</code></td>
+<td style="text-align: left;">EDGAR filings and the Financial Statement Data Sets are public information released by a U.S. government agency (no copyright claimed). The Census relationship files are public domain</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>social-capital</code></td>
@@ -733,112 +759,124 @@ Table&nbsp;3: Frozen files by source folder.
 <td style="text-align: left;">17, 22, 27</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;"><code>census-cbp</code></td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">367.0</td>
+<td style="text-align: left;">28</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;"><code>census-cog</code></td>
 <td style="text-align: right;">44</td>
 <td style="text-align: right;">806.2</td>
 <td style="text-align: left;">22</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>census-geo</code></td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">12.4</td>
 <td style="text-align: left;">01, 04, 05,02b,21</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>census-hist</code></td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">6.3</td>
 <td style="text-align: left;">26</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>census-pep-char</code></td>
 <td style="text-align: right;">55</td>
 <td style="text-align: right;">441.5</td>
 <td style="text-align: left;">11</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>census-popest</code></td>
 <td style="text-align: right;">6</td>
 <td style="text-align: right;">21.8</td>
 <td style="text-align: left;">1</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>census-saipe</code></td>
 <td style="text-align: right;">25</td>
 <td style="text-align: right;">3.9</td>
 <td style="text-align: left;">13</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>check-only</code></td>
 <td style="text-align: right;">119</td>
 <td style="text-align: right;">1,109.3</td>
 <td style="text-align: left;">16b, extra</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>elections</code></td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">5.2</td>
 <td style="text-align: left;">16</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>ers-laus</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">18.4</td>
 <td style="text-align: left;">14</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>irs-soi-county</code></td>
 <td style="text-align: right;">543</td>
 <td style="text-align: right;">99.4</td>
 <td style="text-align: left;">15</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>nccs-bmf-legacy</code></td>
 <td style="text-align: right;">23</td>
 <td style="text-align: right;">7,681.7</td>
 <td style="text-align: left;">2</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>nccs-bmf-long-panel</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">269.6</td>
 <td style="text-align: left;">8</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>nccs-bmf-monthly</code></td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">3,396.6</td>
 <td style="text-align: left;">02b, extra</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>nccs-bmf-unified</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">641.5</td>
 <td style="text-align: left;">05</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>nccs-core</code></td>
 <td style="text-align: right;">72</td>
 <td style="text-align: right;">488.7</td>
 <td style="text-align: left;">10, 3, 9</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>nccs-efile</code></td>
 <td style="text-align: right;">61</td>
 <td style="text-align: right;">2,175.0</td>
 <td style="text-align: left;">05, 09,extra, 10, 24</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>patents</code></td>
 <td style="text-align: right;">5</td>
 <td style="text-align: right;">4,971.9</td>
 <td style="text-align: left;">21</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>religion-census</code></td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">14.9</td>
 <td style="text-align: left;">18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>sec-edgar</code></td>
+<td style="text-align: right;">458</td>
+<td style="text-align: right;">502.0</td>
+<td style="text-align: left;">28</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>social-capital</code></td>
@@ -854,8 +892,8 @@ Table&nbsp;3: Frozen files by source folder.
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Total</strong></td>
-<td style="text-align: right;">1,215</td>
-<td style="text-align: right;">32,816.3</td>
+<td style="text-align: right;">1,713</td>
+<td style="text-align: right;">33,685.3</td>
 <td style="text-align: left;"></td>
 </tr>
 </tbody>
@@ -867,7 +905,7 @@ Table&nbsp;3: Frozen files by source folder.
 </section>
 <section id="final-tables" class="level1">
 <h1>Final tables</h1>
-<p>The build produces two analysis tables, one per geographic unit. Both are annual, 2000–2024.</p>
+<p>The build produces two analysis tables, one per geographic unit, and a third that splits the CBSA outcomes by subsector. All are annual, 2000–2024.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -888,24 +926,67 @@ Table&nbsp;3: Frozen files by source folder.
 <td><code>data/analysis/county_year.parquet</code></td>
 <td>3,144 counties (2023 delineation, Connecticut planning regions)</td>
 <td>78,600</td>
-<td>354</td>
+<td>368</td>
 </tr>
 <tr class="even">
 <td><code>data/analysis/cbsa_year.parquet</code></td>
 <td>925 core-based statistical areas: 387 metropolitan, 538 micropolitan <span class="citation" data-cites="data_omb_cbsa">(<a href="#ref-data_omb_cbsa" role="doc-biblioref">Office of Management and Budget, 2023</a>)</span></td>
 <td>23,125</td>
-<td>422</td>
+<td>436</td>
+</tr>
+<tr class="odd">
+<td><code>data/analysis/subsector_cbsa_year.parquet</code></td>
+<td>CBSA × NCCS subsector (long; only groups with filers)</td>
+<td>200,051</td>
+<td>5</td>
 </tr>
 </tbody>
 </table>
 <p>Covariates observed only in some years come with up to three companions: <code>_obs</code> (a flag, TRUE where the value was observed that year), <code>_lin</code> (linear interpolation between observed years) and <code>_locf</code> (last observation carried forward). The dictionary marks these with <em>gap-fill</em>.</p>
+<p>The subsector table (build step 06b) has active 501(c)(3) filers and their spending for each CBSA, year and NCCS group: the 11 groups (human services, health excluding hospitals, hospitals, education excluding universities, universities, arts, environment, religion-related, public &amp; societal benefit, international, mutual benefit) and one for unknown NTEE codes. It uses step 06’s rules. In every CBSA and year the groups add up to the CBSA table’s filers and spending, and human services equals its <code>_hs</code> columns. It feeds the subsector strata of the findings (Part 8, “Who responds”).</p>
+<section id="data-releases" class="level2">
+<h2 class="anchored" data-anchor-id="data-releases">Data releases</h2>
+<p>The tables are released in the repository’s <a href="https://github.com/lecy/multiverse/tree/main/data"><code>data/</code></a> folder as one parquet file per year, with a <code>MANIFEST.csv</code> (the sha256 of every file) and a <code>FRAMES.csv</code> (each table’s rows, columns, sort keys and a signature of its column names and types). Each version is frozen by a git tag:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tag</th>
+<th>Date</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>v1.0-data</code></td>
+<td>2026-11-18</td>
+<td>First release: CBSA (422 columns) and county (354) tables from the clean-room build</td>
+</tr>
+<tr class="even">
+<td><code>v1.1-data</code></td>
+<td>2026-11-24</td>
+<td>The 11 corporate-headquarters columns of step 28, in both tables</td>
+</tr>
+<tr class="odd">
+<td><code>v1.2-data</code></td>
+<td>2026-11-29</td>
+<td>The three public-float columns (<code>hq_float</code>, <code>hq_float_n</code>, <code>hq_float_pc</code>) and the subsector table</td>
+</tr>
+</tbody>
+</table>
+<p>Each release keeps every column of the one before unchanged. The R package <a href="https://nonprofit-open-data-collective.github.io/npdensity/">npdensity</a> downloads a release and checks it against these files: <code>mv_get_frame( "cbsa_year", release = "v1.2-data" )</code>.</p>
+</section>
 </section>
 <section id="research-guides" class="level1">
 <h1>Research guides</h1>
 <p>Each research frame has a research guide: a profile of every variable, with its definition, data type, summary statistics, a preview of values, and a graphic suited to its type. The guides are built with datagoodr <span class="citation" data-cites="pkg_datagoodr">(<a href="#ref-pkg_datagoodr" role="doc-biblioref">Beck &amp; Lecy, 2026</a>)</span> from the frames as released in <code>data/</code>.</p>
 <ul>
-<li><a href="guides/cbsa_year.html">CBSA-year research guide</a>: 925 CBSAs × 25 years, 422 variables.</li>
-<li><a href="guides/county_year.html">County-year research guide</a>: 3,144 county-equivalents × 25 years, 354 variables.</li>
+<li><a href="guides/cbsa_year.html">CBSA-year research guide</a>: 925 CBSAs × 25 years, 436 variables.</li>
+<li><a href="guides/county_year.html">County-year research guide</a>: 3,144 county-equivalents × 25 years, 368 variables.</li>
 </ul>
 <p><strong>How they are built.</strong> Each guide is driven by a Data Governance File (DGF), one row per variable, in <code>docs/research-guide/&lt;frame&gt;/DGF.xlsx</code>:</p>
 <ol type="1">
@@ -928,11 +1009,11 @@ The script stops if any variable still carries an unexpected type, then validate
 <h2 class="unnumbered anchored" data-anchor-id="keys">Keys</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 10%">
-<col style="width: 64%">
-<col style="width: 13%">
+<col style="width: 3%">
+<col style="width: 88%">
 <col style="width: 4%">
-<col style="width: 7%">
+<col style="width: 1%">
+<col style="width: 2%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -991,6 +1072,13 @@ The script stops if any variable still carries an unexpected type, then validate
 <td style="text-align: left;">CBSA name</td>
 <td style="text-align: left;">CBSA only</td>
 <td style="text-align: left;">01</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>grp</code></td>
+<td style="text-align: left;">NCCS subsector of the subsector frame (subsector_cbsa_year, one row per CBSA x year x group): ART, EDU (excl. universities), ENV, HEL (excl. hospitals), HMS, IFA, PSB, REL, MMB, HOS, UNI, or UNU (unknown NTEE). In that frame n_filer_c3 and exp_c3 are the group’s active c3 filers and spending (2022 $); the groups add up to the cbsa_year series</td>
+<td style="text-align: left;">subsector</td>
+<td style="text-align: left;">06b</td>
 <td style="text-align: left;"></td>
 </tr>
 </tbody>
@@ -2155,6 +2243,127 @@ The script stops if any variable still carries an unexpected type, then validate
 <tr class="odd">
 <td style="text-align: left;"><code>qcew_avg_pay</code></td>
 <td style="text-align: left;">Average private annual pay = qcew_priv_wages / qcew_priv_emp</td>
+<td style="text-align: left;">county and CBSA</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="corporate" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="corporate">Corporate</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 82%">
+<col style="width: 5%">
+<col style="width: 1%">
+<col style="width: 2%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Table</th>
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Gap-fill</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>hq_pub</code></td>
+<td style="text-align: left;">Public-company headquarters: SEC registrants whose latest annual report (10-K family, 20-F, 40-F) filed that year gives a business address in the county; excl. asset-backed issuers, commodity pools, blank checks, non-operating shells, foreign governments</td>
+<td style="text-align: left;">county and CBSA</td>
+<td style="text-align: left;">28</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>hq_pub_large</code></td>
+<td style="text-align: left;">Large public-company headquarters: hq_pub filers with large-accelerated-filer status (public float &gt;= $700M) on that report (FSDS afs = 1-LAF); 2011+</td>
+<td style="text-align: left;">county and CBSA</td>
+<td style="text-align: left;">28</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>hq_float</code></td>
+<td style="text-align: left;">Public float of hq_pub firms, USD millions, nominal: summed dei:EntityPublicFloat (market value of common equity held by non-affiliates at the end of the second fiscal quarter, from the 10-K cover) of the year’s reports; 2011+ (small filers from 2012)</td>
+<td style="text-align: left;">county and CBSA</td>
+<td style="text-align: left;">28</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>hq_float_n</code></td>
+<td style="text-align: left;">hq_pub firms with a reported public float (count)</td>
+<td style="text-align: left;">county and CBSA</td>
+<td style="text-align: left;">28</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>cbp_hq_est</code></td>
+<td style="text-align: left;">Establishments in NAICS 551114, corporate, subsidiary and regional managing offices (CBP)</td>
+<td style="text-align: left;">county and CBSA</td>
+<td style="text-align: left;">28</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cbp_hq_est100</code></td>
+<td style="text-align: left;">NAICS 551114 establishments with 100+ employees (2017+: withheld size classes allocated, see cbp_hq_est100_imp)</td>
+<td style="text-align: left;">county and CBSA</td>
+<td style="text-align: left;">28</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>cbp_hq_emp</code></td>
+<td style="text-align: left;">NAICS 551114 mid-March employment, suppressed cells imputed from size classes (see cbp_hq_emp_imp)</td>
+<td style="text-align: left;">county and CBSA</td>
+<td style="text-align: left;">28</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cbp_hq_emp_imp</code></td>
+<td style="text-align: left;">Imputed part of cbp_hq_emp (suppressed cells)</td>
+<td style="text-align: left;">county and CBSA</td>
+<td style="text-align: left;">28</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>cbp_hq_est100_imp</code></td>
+<td style="text-align: left;">Allocated part of cbp_hq_est100 (withheld size classes, 2017+)</td>
+<td style="text-align: left;">county and CBSA</td>
+<td style="text-align: left;">28</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cbp_hq_nosmall</code></td>
+<td style="text-align: left;">1 = CBP year 2017+, when cells with fewer than 3 establishments are not published (counted as 0)</td>
+<td style="text-align: left;">county and CBSA</td>
+<td style="text-align: left;">28</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>hq_pub_per100k</code></td>
+<td style="text-align: left;">Public-company headquarters per 100,000 residents = 1e5 * hq_pub / population</td>
+<td style="text-align: left;">county and CBSA</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>hq_pub_large_per100k</code></td>
+<td style="text-align: left;">Large-filer headquarters per 100,000 residents (2011+)</td>
+<td style="text-align: left;">county and CBSA</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>cbp_hq_est_per100k</code></td>
+<td style="text-align: left;">NAICS 551114 managing-office establishments per 100,000 residents</td>
+<td style="text-align: left;">county and CBSA</td>
+<td style="text-align: left;">30</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>hq_float_pc</code></td>
+<td style="text-align: left;">Public float of headquartered public firms per resident, nominal $ = 1e6 * hq_float / population (2011+)</td>
 <td style="text-align: left;">county and CBSA</td>
 <td style="text-align: left;">30</td>
 <td style="text-align: left;"></td>
@@ -3736,8 +3945,11 @@ U.S. Census Bureau. (2024). <em>Census of governments: Finance, 2002, 2007, 2012
 <div id="ref-data_census_acs" class="csl-entry" role="listitem">
 U.S. Census Bureau. (2025a). <em>American community survey 5-year estimates, 2005–2009 through 2020–2024</em> [Data set]. <a href="https://www.census.gov/programs-surveys/acs/data.html">https://www.census.gov/programs-surveys/acs/data.html</a>
 </div>
+<div id="ref-data_census_cbp" class="csl-entry" role="listitem">
+U.S. Census Bureau. (2025b). <em>County business patterns, 2000–2023</em> [Data set]. <a href="https://www.census.gov/programs-surveys/cbp.html">https://www.census.gov/programs-surveys/cbp.html</a>
+</div>
 <div id="ref-data_census_saipe" class="csl-entry" role="listitem">
-U.S. Census Bureau. (2025b). <em>Small area income and poverty estimates, 2000–2024</em> [Data set]. <a href="https://www.census.gov/programs-surveys/saipe.html">https://www.census.gov/programs-surveys/saipe.html</a>
+U.S. Census Bureau. (2025c). <em>Small area income and poverty estimates, 2000–2024</em> [Data set]. <a href="https://www.census.gov/programs-surveys/saipe.html">https://www.census.gov/programs-surveys/saipe.html</a>
 </div>
 <div id="ref-data_census_pep_char" class="csl-entry" role="listitem">
 U.S. Census Bureau. (2026a). <em>Population estimates program: County characteristics by age, sex, race and hispanic origin (intercensal 2000–2010 and 2010–2020; vintage 2025)</em> [Data set]. <a href="https://www.census.gov/programs-surveys/popest/data/data-sets.html">https://www.census.gov/programs-surveys/popest/data/data-sets.html</a>
@@ -3750,6 +3962,9 @@ U.S. Department of Agriculture, Economic Research Service. (2024). <em>County-le
 </div>
 <div id="ref-data_patentsview" class="csl-entry" role="listitem">
 U.S. Patent and Trademark Office. (2026). <em><span>PatentsView</span> granted patent disambiguated data, 2026-04 release</em> [Data set]. <a href="https://patentsview.org/download/data-download-tables">https://patentsview.org/download/data-download-tables</a>
+</div>
+<div id="ref-data_sec_edgar" class="csl-entry" role="listitem">
+U.S. Securities and Exchange Commission. (2025). <em><span>EDGAR</span> full index, filing headers, financial statement data sets and <span>XBRL</span> frames, 2000–2025</em> [Data set]. <a href="https://www.sec.gov/edgar">https://www.sec.gov/edgar</a>
 </div>
 <div id="ref-pkg_renv" class="csl-entry" role="listitem">
 Ushey, K., &amp; Wickham, H. (2026). <em><span class="nocase">renv</span>: Project environments</em> (Version 1.3.1) [Computer software]. <a href="https://CRAN.R-project.org/package=renv">https://CRAN.R-project.org/package=renv</a>

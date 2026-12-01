@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Jesse Lecy and Jeremy P. Thornton">
-<meta name="dcterms.date" content="2026-11-18">
+<meta name="dcterms.date" content="2026-11-28">
 
 <title>Design Decisions – Nonprofit Density: Data and Multiverse</title>
 <style>
@@ -326,7 +326,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 18, 2026</p>
+      <p class="date">November 28, 2026</p>
     </div>
   </div>
   
@@ -2360,16 +2360,31 @@ Figure&nbsp;10: All 13 covariates in each subsector (rows) for counts (circles) 
 <li><strong>The growth kernel splits subsectors:</strong> environment, international and religion-related organizations are denser where growth was recent (.11–.27); human services and universities are sparser.</li>
 </ul>
 <p><strong>Evidence 3: dropping religion-related and mutual-benefit filers changes little on average.</strong> Across 2,000 matched 2022 cross-section specifications of the 13-covariate multiverse (1,200 for filers, 800 for spending), covariate partial r correlates .997 with and without them for filers and .991 for spending (mean change .010 and .012; sign flips in 2% and 5% of pairs). The term that moves most is religious fractionalization for filers (.12 → .09 in the baseline model; significance changes in 16% of matched pairs), as expected when the dropped organizations are the religious ones. The effect is concentrated in metros that host national ministries (Cleveland TN, Tulsa, Colorado Springs).</p>
+<p><strong>Evidence 4: within metros, the headline terms come from particular subsectors</strong> (2026-11-28). We refitted the run-v11 default-model specifications once for each of the 11 subsectors, with unknown NTEE dropped: 42,912 fits across the cs, pooled, within and within_long arms. The cross-section confirms Evidence 2. Within metros, subsector estimates differ from the 11-group total by .06 on average, about as much as the total itself moves between the cross-section and within (.06–.09).</p>
+<ul>
+<li>The growth kernel (−.15) is negative in all 11 subsectors and strongest in health and human services.</li>
+<li>% BA (+.08) and turnout (+.07) come from human services (+.13 and +.10).</li>
+<li>% nonwhite (−.10) comes from religion-related and education organizations.</li>
+<li>For spending, Medicaid is a health result (+.10), and state-and-local government earnings are +.11 in human services against +.01 for the total.</li>
+</ul>
+<p><strong>Evidence 5: nine strata through the full grid</strong> (2026-11-28). Every filer and spending specification of the principled grid, including every measurement swap, every drop-one and the corporate-HQ add-on, was refitted for nine strata: human services, health excluding hospitals, arts, religion-related, education excluding universities, universities, hospitals, environment, and public &amp; societal benefit (796,392 specs, all fitted). International and mutual benefit were left out as too thin. The full tables are in “Who responds” in <code>05-findings.qmd</code>.</p>
+<ul>
+<li><strong>Between metros the civic strata share the full-sector model.</strong> Filer partial r correlate .86–.95 with the full sector in the same specification for human services, public benefit, education, health and arts. % BA and the endowment are positive in all nine strata.</li>
+<li><strong>Religion-related, hospitals and universities do not</strong> (.35–.59). Religion-related filers follow religious concentration (−.19, 95% of specs significant), giving and growth. Hospital and university filers follow the growth kernel, not education.</li>
+<li><strong>Within metros, the growth kernel is negative in every stratum but carried by health (91% significant) and human services (69%)</strong>; elsewhere it is significant in 4–27% of specs. Evidence 4’s “all 11 negative” was a statement about sign.</li>
+<li><strong>Within metros, spending follows a different channel in each stratum:</strong> direct government for human services (S&amp;L earnings .11, 64%), Medicaid for health (.10, 78%), private giving for environment (.10, 57%), income for public benefit (.11, 72%).</li>
+</ul>
 <p><strong>Recommendation.</strong></p>
 <ul>
 <li>Use the full sector for questions about overall density, and report which subsectors carry the result.</li>
 <li>When the theory is about one kind of organization (government failure in human services, cultural demand for the arts), model that subsector directly, with Poisson.</li>
 <li>Do not drop subsectors as noise. Dropping religion-related and mutual-benefit filers does not clean the estimates; it only moves a few ministry-heavy metros.</li>
-<li>Treat diversity and turnout findings as subsector-specific until shown otherwise.</li>
+<li>Treat diversity and turnout findings as subsector-specific until shown otherwise. This holds within metros too, and it extends to the government terms.</li>
+<li>Treat subsector as an estimand stratum, not a fork to cross into the main universe. Report it as a “who responds” layer: name the stratum that carries each within-metro term and the funding channel behind each spending term. Human services and health carry most of the within-metro signal; religion-related is a different model and is reported as a diagnostic.</li>
 </ul>
 <p><strong>What to report.</strong> The subsector scaling table, the sign-agreement counts per covariate, and the subsector estimates for any covariate the paper’s argument rests on.</p>
 <p>Subsector counts and spending were rebuilt on 2026-11-17 so that invalid BMF codes no longer fill missing NTEE codes; national subsector counts moved by .03% or less and no partial r in the table moved by more than .004.</p>
-<p><em>Sources: <code>R/paper/96_lean_card_evidence.R</code> (<code>v11/single/d11_subsector_models.csv</code>, <code>d11_sign_agreement.csv</code>); subsector file: <code>R/notes/50_followups_jeremy.R</code> part 3 (<code>D:/MULTIVERSE/data/followup/p3_*</code>); <code>R/notes/58_outline_analyses.R</code> part C (scaling); <code>R/notes/56_drop_religion_mutual.R</code> with <code>MV_MODEL=lean</code> (<code>D:/MULTIVERSE/data/followup/p10_v11_*</code>); <code>notes/scaling-aggregation-results.md</code>.</em></p>
+<p><em>Sources: <code>R/paper/96_lean_card_evidence.R</code> (<code>v11/single/d11_subsector_models.csv</code>, <code>d11_sign_agreement.csv</code>); subsector file: <code>R/notes/50_followups_jeremy.R</code> part 3 (<code>D:/MULTIVERSE/data/followup/p3_*</code>); <code>R/notes/58_outline_analyses.R</code> part C (scaling); <code>R/notes/56_drop_religion_mutual.R</code> with <code>MV_MODEL=lean</code> (<code>D:/MULTIVERSE/data/followup/p10_v11_*</code>); <code>notes/scaling-aggregation-results.md</code>; Evidence 4: <code>R/notes/108_subsector_fork.R</code> (<code>followup/p11_*</code>), <code>notes/subsector-fork-results.md</code>; Evidence 5: <code>R/multiverse/113_hq_subsector_strata.R</code>, core and <code>MV_STRATA_SET=extra</code> (<code>data/spec/run_principled_hq_strata/</code>, <code>run_principled_strata_extra/summary_strata_all9.csv</code>).</em></p>
 </section>
 <section id="sec-d12" class="level1">
 <h1>D12. Sector age as a control</h1>

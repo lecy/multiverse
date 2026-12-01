@@ -352,9 +352,10 @@ window.Quarto = {
    
   <ul>
   <li><a href="#the-run-in-one-picture" id="toc-the-run-in-one-picture" class="nav-link active" data-scroll-target="#the-run-in-one-picture">The run in one picture</a></li>
-  <li><a href="#the-engine-rlib40_multiverse.r" id="toc-the-engine-rlib40_multiverse.r" class="nav-link" data-scroll-target="#the-engine-rlib40_multiverse.r">The engine: <code>R/lib/40_multiverse.R</code></a></li>
+  <li><a href="#the-engine-npdensity-and-rlib40_multiverse.r" id="toc-the-engine-npdensity-and-rlib40_multiverse.r" class="nav-link" data-scroll-target="#the-engine-npdensity-and-rlib40_multiverse.r">The engine: npdensity and <code>R/lib/40_multiverse.R</code></a></li>
   <li><a href="#the-scripts" id="toc-the-scripts" class="nav-link" data-scroll-target="#the-scripts">The scripts</a></li>
   <li><a href="#running-it" id="toc-running-it" class="nav-link" data-scroll-target="#running-it">Running it</a></li>
+  <li><a href="#extensions-of-run-v11" id="toc-extensions-of-run-v11" class="nav-link" data-scroll-target="#extensions-of-run-v11">Extensions of run v11</a></li>
   <li><a href="#from-outputs-to-findings" id="toc-from-outputs-to-findings" class="nav-link" data-scroll-target="#from-outputs-to-findings">From outputs to findings</a></li>
   <li><a href="#reproducing-a-run" id="toc-reproducing-a-run" class="nav-link" data-scroll-target="#reproducing-a-run">Reproducing a run</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
@@ -394,7 +395,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Draft, 2026-11-18. Run times are still to be added from the build machine’s logs.</p>
+<p>Draft, updated 2026-12-01.</p>
 </div>
 </div>
 <p>Part 5 explains why the analysis is a multiverse, and Part 6 sets out the decisions it crosses. This page shows how the multiverse is executed: the code that defines and runs the grid, the commands, the output files, and how the outputs become the findings. The approach follows multiverse and multimodel analysis <span class="citation" data-cites="steegen2016increasing simonsohn2020specification young2017model">(<a href="#ref-simonsohn2020specification" role="doc-biblioref">Simonsohn et al., 2020</a>; <a href="#ref-steegen2016increasing" role="doc-biblioref">Steegen et al., 2016</a>; <a href="#ref-young2017model" role="doc-biblioref">Young &amp; Holsteen, 2017</a>)</span>, and keeps choices that change the question apart from arbitrary ones <span class="citation" data-cites="delgiudice2021traveler">(<a href="#ref-delgiudice2021traveler" role="doc-biblioref">Del Giudice &amp; Gangestad, 2021</a>)</span>.</p>
@@ -408,6 +409,8 @@ Note
 <pre class="mermaid mermaid-js">flowchart LR
   P["cbsa_year.parquet&lt;br/&gt;(Part 2)"] --&gt; G["40_multiverse.R&lt;br/&gt;grid + model engine"]
   G --&gt; R["44_run_universe.R&lt;br/&gt;432,432 specifications&lt;br/&gt;in resumable batches"]
+  G --&gt; X["113_hq_subsector_strata.R&lt;br/&gt;HQ add-on + 9 subsector strata&lt;br/&gt;850,644 specifications"]
+  X --&gt; F
   R --&gt; O["specs.parquet&lt;br/&gt;coefs.parquet"]
   O --&gt; S["97_v11_decision_summary.R&lt;br/&gt;importance, stability"]
   O --&gt; M["98_decision_matrix.R&lt;br/&gt;decision matrix figures"]
@@ -420,9 +423,9 @@ Note
 </div>
 </div>
 </section>
-<section id="the-engine-rlib40_multiverse.r" class="level1">
-<h1>The engine: <code>R/lib/40_multiverse.R</code></h1>
-<p>One file defines the whole universe. It has three parts:</p>
+<section id="the-engine-npdensity-and-rlib40_multiverse.r" class="level1">
+<h1>The engine: npdensity and <code>R/lib/40_multiverse.R</code></h1>
+<p>The engine is the R package <a href="https://nonprofit-open-data-collective.github.io/npdensity/">npdensity</a> (<code>mv_spec_config()</code>, <code>mv_grid()</code>, <code>mv_run_spec()</code>, <code>mv_run_universe()</code>). The compendium pins its version in <code>env/npdensity.ref</code>, and <code>R/lib/40_multiverse.R</code> gives the package’s configuration the names the scripts use. The engine has three parts:</p>
 <ol type="1">
 <li><strong>The covariate catalog.</strong> Every covariate belongs to a block, a construct (need, heterogeneity, wealth, education, social capital, government, history, growth). Each covariate has a type:
 <ul>
@@ -456,47 +459,55 @@ Impossible combinations are removed, and so are specifications that are algebrai
 <tbody>
 <tr class="odd">
 <td><code>R/lib/40_multiverse.R</code></td>
-<td>catalog, grid and model engine (sourced by the others)</td>
+<td>the package’s catalog, grid and model engine, under the names the scripts use (sourced by the others)</td>
 </tr>
 <tr class="even">
 <td><code>R/lib/41_composites.R</code></td>
 <td>composite-index alternatives (unit-weighted z-score means)</td>
 </tr>
 <tr class="odd">
+<td><code>R/lib/42_corporate_hq.R</code></td>
+<td>the optional corporate-headquarters add-on block, <code>mv_spec_config( "lean", addons = "corporate" )</code></td>
+</tr>
+<tr class="even">
 <td><code>R/multiverse/42_timing_test.R</code></td>
 <td>sizes the grid and times 1,000 sampled specifications to estimate total run time</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>R/multiverse/43_verify_duplicates.R</code></td>
 <td>checks that dropped algebraic duplicates give the same coefficients as their kept twin</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>R/multiverse/44_run_universe.R</code></td>
 <td>runs a universe in resumable parallel batches</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>R/multiverse/45_summarize_run.R</code></td>
 <td>first-pass summary: sign stability, share significant, variance decomposition</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>R/multiverse/46_compare_runs.R</code></td>
 <td>compares two runs on their shared specifications</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>51</code>, <code>53</code>, <code>57</code></td>
 <td>add an estimator (Census-division fixed effects), the composite indexes, or a longer within-metro window to a finished run</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>55</code>, <code>82</code>, <code>85</code>, <code>92</code>, <code>93</code></td>
 <td>add-on covariate blocks: endowment, population-growth kernels, civic capacity and religion, inequality and congregations, government delivery mode</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>R/multiverse/97_v11_decision_summary.R</code></td>
 <td>decision importance (η²), option medians, stability and drop-one-block shifts</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>R/multiverse/98_decision_matrix.R</code></td>
 <td>the decision-matrix figures: one row per covariate, one column per decision</td>
+</tr>
+<tr class="odd">
+<td><code>R/multiverse/113_hq_subsector_strata.R</code></td>
+<td>the corporate-HQ add-on and the nine subsector strata (below)</td>
 </tr>
 </tbody>
 </table>
@@ -553,6 +564,21 @@ Impossible combinations are removed, and so are specifications that are algebrai
 </ul>
 <p>Before a full run, <code>42_timing_test.R</code> times a stratified sample of 1,000 specifications, serially and in parallel, and extrapolates the total run time.</p>
 </section>
+<section id="extensions-of-run-v11" class="level1">
+<h1>Extensions of run v11</h1>
+<p>Two later runs extend v11 without changing it. Both use the same engine and keep every v11 specification ID.</p>
+<ul>
+<li><strong>Corporate-headquarters add-on (54,252 specifications).</strong> An optional block with no default. Each of its three measures is added to the full default model, under every fork: CBP managing offices with 100+ employees, large public-company headquarters, and the public float of headquartered firms. It is reported as a sensitivity test, not part of the core model.</li>
+<li><strong>Subsector strata (796,392 specifications).</strong> The full principled grid of the filer and spending outcomes, refitted for nine NCCS subsectors with the outcome restricted to that subsector (<code>mv_strata_grid()</code>). Subsector is an estimand choice (design card D11), so each stratum is compared with the full sector specification by specification, never pooled with it.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># HQ add-on, human services and health</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/multiverse/113_hq_subsector_strata.R run 14</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># the other seven subsectors</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="va">MV_STRATA_SET</span><span class="op">=</span>extra <span class="ex">Rscript</span> R/multiverse/113_hq_subsector_strata.R run 14</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># summary tables (run once for each set)</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> R/multiverse/113_hq_subsector_strata.R summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The subsector outcomes come from the subsector table of data release <code>v1.2-data</code> (Part 3). The results are in <a href="../paper/05-findings.html#sec-subsectors">Findings</a>, “Who responds”.</p>
+</section>
 <section id="from-outputs-to-findings" class="level1">
 <h1>From outputs to findings</h1>
 <p>Two summary scripts turn the coefficient table into the exhibits in the findings chapter:</p>
@@ -574,7 +600,7 @@ Impossible combinations are removed, and so are specifications that are algebrai
 <section id="reproducing-a-run" class="level1">
 <h1>Reproducing a run</h1>
 <ol type="1">
-<li>Build the database (Part 4), or restore <code>cbsa_year.parquet</code>.</li>
+<li>Build the database (Part 4), or use a data release (Part 3). <code>replicate.R</code>, in the repository root, downloads a release and runs v11 from it.</li>
 <li><code>Rscript run.R multiverse</code>. A full run is CPU-bound, and the number of workers is the third argument of step 44v11 in <code>pipeline.csv</code>.</li>
 <li>Compare with the published run: <code>specs.parquet</code> and <code>coefs.parquet</code> should match specification by specification. Compare by specification ID, since parallel batches can finish in a different order.</li>
 </ol>

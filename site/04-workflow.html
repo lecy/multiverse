@@ -484,12 +484,12 @@ Table&nbsp;1: Build steps in run order. Inputs and outputs are counts of declare
 <table class="cell caption-top table table-sm table-striped small">
 <colgroup>
 <col style="width: 1%">
-<col style="width: 3%">
-<col style="width: 12%">
-<col style="width: 10%">
 <col style="width: 2%">
+<col style="width: 11%">
+<col style="width: 9%">
+<col style="width: 1%">
 <col style="width: 2%">
-<col style="width: 68%">
+<col style="width: 71%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -603,6 +603,15 @@ Table&nbsp;1: Build steps in run order. Inputs and outputs are counts of declare
 <td style="text-align: left;">locate, floor, tabulate, splice (raw: BEA PCE price index DPCERG, cached in raw/bea-nipa)</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">06b</td>
+<td style="text-align: left;">database</td>
+<td style="text-align: left;"><code>build/C_npo_panel/06b_npo_subsector.R</code></td>
+<td style="text-align: left;"></td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">filers and spending by CBSA x year x NCCS subsector (11 groups + unknown), 06 rules; the outcomes of the subsector strata</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">07</td>
 <td style="text-align: left;">database</td>
 <td style="text-align: left;"><code>build/D_cov/07_npo_bls.R</code></td>
@@ -611,7 +620,7 @@ Table&nbsp;1: Build steps in run order. Inputs and outputs are counts of declare
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">BLS nonprofit QCEW MSA data 2013-2022 (raw: MV_BLS)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">11</td>
 <td style="text-align: left;">database</td>
 <td style="text-align: left;"><code>build/D_cov/11_cov_pep_char.R</code></td>
@@ -620,7 +629,7 @@ Table&nbsp;1: Build steps in run order. Inputs and outputs are counts of declare
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">PEP race and age</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">12</td>
 <td style="text-align: left;">database</td>
 <td style="text-align: left;"><code>build/D_cov/12_cov_bea.R</code></td>
@@ -629,7 +638,7 @@ Table&nbsp;1: Build steps in run order. Inputs and outputs are counts of declare
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">BEA county income and GDP</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">13</td>
 <td style="text-align: left;">database</td>
 <td style="text-align: left;"><code>build/D_cov/13_cov_saipe.R</code></td>
@@ -638,7 +647,7 @@ Table&nbsp;1: Build steps in run order. Inputs and outputs are counts of declare
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">SAIPE poverty and income</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">14</td>
 <td style="text-align: left;">database</td>
 <td style="text-align: left;"><code>build/D_cov/14_cov_laus.R</code></td>
@@ -647,7 +656,7 @@ Table&nbsp;1: Build steps in run order. Inputs and outputs are counts of declare
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">LAUS unemployment</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">15</td>
 <td style="text-align: left;">database</td>
 <td style="text-align: left;"><code>build/D_cov/15_cov_irs_soi.R</code></td>
@@ -656,7 +665,7 @@ Table&nbsp;1: Build steps in run order. Inputs and outputs are counts of declare
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">IRS SOI county income and contributions</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">16</td>
 <td style="text-align: left;">database</td>
 <td style="text-align: left;"><code>build/D_cov/16_cov_elections.R</code></td>
@@ -665,7 +674,7 @@ Table&nbsp;1: Build steps in run order. Inputs and outputs are counts of declare
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">presidential elections (raw: manual election files)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">17</td>
 <td style="text-align: left;">database</td>
 <td style="text-align: left;"><code>build/D_cov/17_cov_acs.R</code></td>
@@ -674,7 +683,7 @@ Table&nbsp;1: Build steps in run order. Inputs and outputs are counts of declare
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">ACS 5-year county (Census API; CENSUS_API_KEY)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">18</td>
 <td style="text-align: left;">database</td>
 <td style="text-align: left;"><code>build/D_cov/18_cov_rcms.R</code></td>
@@ -683,7 +692,7 @@ Table&nbsp;1: Build steps in run order. Inputs and outputs are counts of declare
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">US Religion Census 2000/2010/2020 (raw: manual xlsx)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">19</td>
 <td style="text-align: left;">database</td>
 <td style="text-align: left;"><code>build/D_cov/19_cov_socap.R</code></td>
@@ -692,7 +701,7 @@ Table&nbsp;1: Build steps in run order. Inputs and outputs are counts of declare
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Rupasingha social capital (raw: manual xlsx)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">20</td>
 <td style="text-align: left;">database</td>
 <td style="text-align: left;"><code>build/D_cov/20_urban_economy.R</code></td>
@@ -701,7 +710,7 @@ Table&nbsp;1: Build steps in run order. Inputs and outputs are counts of declare
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">QCEW county private totals 2000-2024 (raw: raw/cov/qcew)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">21</td>
 <td style="text-align: left;">database</td>
 <td style="text-align: left;"><code>build/D_cov/21_patents.R</code></td>
@@ -710,7 +719,7 @@ Table&nbsp;1: Build steps in run order. Inputs and outputs are counts of declare
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">patents by inventor county (raw: PatentsView files; manual download; TIGER county polygons)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">22</td>
 <td style="text-align: left;">database</td>
 <td style="text-align: left;"><code>build/D_cov/22_cov_government.R</code></td>
@@ -719,7 +728,7 @@ Table&nbsp;1: Build steps in run order. Inputs and outputs are counts of declare
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">government employment, wages and finance</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">23</td>
 <td style="text-align: left;">database</td>
 <td style="text-align: left;"><code>build/C_npo_panel/23_cov_compete.R</code></td>
@@ -728,7 +737,7 @@ Table&nbsp;1: Build steps in run order. Inputs and outputs are counts of declare
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">market competition and niche measures</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">24</td>
 <td style="text-align: left;">database</td>
 <td style="text-align: left;"><code>build/B_npo/24_npo_govgrants.R</code></td>
@@ -737,7 +746,7 @@ Table&nbsp;1: Build steps in run order. Inputs and outputs are counts of declare
 <td style="text-align: right;">4</td>
 <td style="text-align: left;">government grants received (990 line 1e), 2011-2024; needs 06 (deflator); P08 tables by hand: panel990::download_tables(‘P08’, year); feeds notes/105 only, not 30</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">25</td>
 <td style="text-align: left;">database</td>
 <td style="text-align: left;"><code>build/D_cov/25_cov_endowment.R</code></td>
@@ -746,7 +755,7 @@ Table&nbsp;1: Build steps in run order. Inputs and outputs are counts of declare
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">pre-1970 endowment (was 55 build)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">26</td>
 <td style="text-align: left;">database</td>
 <td style="text-align: left;"><code>build/D_cov/26_cov_lag_kernel.R</code></td>
@@ -755,7 +764,7 @@ Table&nbsp;1: Build steps in run order. Inputs and outputs are counts of declare
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">population-lag kernels (was 82 build; raw: raw/census-hist)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">27</td>
 <td style="text-align: left;">database</td>
 <td style="text-align: left;"><code>build/D_cov/27_cov_acs_metro.R</code></td>
@@ -764,12 +773,21 @@ Table&nbsp;1: Build steps in run order. Inputs and outputs are counts of declare
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">metro Gini from summed ACS brackets (was 89 build; Census API cached in raw/cov/acs89)</td>
 </tr>
+<tr class="odd">
+<td style="text-align: left;">28</td>
+<td style="text-align: left;">database</td>
+<td style="text-align: left;"><code>build/D_cov/28_cov_corporate_hq.R</code></td>
+<td style="text-align: left;"></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">corporate headquarters: SEC EDGAR public-company HQs 2000-24 (large filers 2011+) and CBP NAICS 551114 2000-23 (raw: SEC full index, FSDS sub.txt, filing headers, Census ZCTA relationship files, CBP bulk files; SEC_USER_AGENT needed while the SEC caches are incomplete)</td>
+</tr>
 <tr class="even">
 <td style="text-align: left;">30</td>
 <td style="text-align: left;">database</td>
 <td style="text-align: left;"><code>build/E_assemble/30_assemble_analysis.R</code></td>
 <td style="text-align: left;"></td>
-<td style="text-align: right;">20</td>
+<td style="text-align: right;">21</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">county and CBSA analysis panels</td>
 </tr>
