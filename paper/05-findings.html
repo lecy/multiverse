@@ -505,6 +505,16 @@ Table&nbsp;1: Impact of each decision on the 13 covariates, run v11, by outcome 
 </div>
 </figure>
 </div>
+<div id="fig-impact" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-impact-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/decision_impact.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-impact-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Covariate verdicts changed when only one decision changes, by outcome population (the verdicts-changed column of <a href="#tbl-impact" class="quarto-xref">Table&nbsp;1</a>). Shaded: the four decisions that change the most. A dash: the decision does not apply to that population.
+</figcaption>
+</figure>
+</div>
 <ul>
 <li><strong>The estimand choices dominate.</strong> Population, identification and unit change what the question is, and they change 20–42% of verdicts in the count populations. They should be argued from theory, never averaged.</li>
 <li><strong>Grassroots are more sensitive to identification and measurement, less to predictor form.</strong> Their strongest covariates, religious fractionalization and turnout, are rates, so the form in which totals enter matters less (22% of verdicts against 32% for filers). Their cross-section signs reverse within metros (D3), and swapping census mail response for turnout changes the turnout result outright (η² .92).</li>
@@ -512,7 +522,7 @@ Table&nbsp;1: Impact of each decision on the 13 covariates, run v11, by outcome 
 </ul>
 <section id="the-decision-matrix" class="level2">
 <h2 class="anchored" data-anchor-id="the-decision-matrix">The decision matrix</h2>
-<p><a href="#fig-matrix-filers-1" class="quarto-xref">Figure&nbsp;1</a> to <a href="#fig-matrix-spending-2" class="quarto-xref">Figure&nbsp;6</a> show every decision for every covariate, one pair of figures per population.</p>
+<p><a href="#fig-matrix-filers-1" class="quarto-xref">Figure&nbsp;2</a> to <a href="#fig-matrix-spending-2" class="quarto-xref">Figure&nbsp;7</a> show every decision for every covariate, one pair of figures per population.</p>
 <ul>
 <li><strong>Top row:</strong> every specification’s partial r (blue: significantly positive; orange: significantly negative; gray: not significant), with (median) (% agreeing in sign) (% significant).</li>
 <li><strong>Each decision row:</strong> the mean partial r of each option, top to bottom in the order of the key on the left. It is blue where the decision explains η² ≥ .06 of that covariate’s spread (the number at top right).</li>
@@ -525,7 +535,7 @@ Table&nbsp;1: Impact of each decision on the 13 covariates, run v11, by outcome 
 <img src="figures/decision_matrix_v11_filers_vertical_p1.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-matrix-filers-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Decision matrix, filer counts, part 1: the six covariates with the largest median effects.
+Figure&nbsp;2: Decision matrix, filer counts, part 1: the six covariates with the largest median effects.
 </figcaption>
 </figure>
 </div>
@@ -535,7 +545,7 @@ Figure&nbsp;1: Decision matrix, filer counts, part 1: the six covariates with th
 <img src="figures/decision_matrix_v11_filers_vertical_p2.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-matrix-filers-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Decision matrix, filer counts, part 2: the remaining seven covariates.
+Figure&nbsp;3: Decision matrix, filer counts, part 2: the remaining seven covariates.
 </figcaption>
 </figure>
 </div>
@@ -545,7 +555,7 @@ Figure&nbsp;2: Decision matrix, filer counts, part 2: the remaining seven covari
 <img src="figures/decision_matrix_v11_grassroots_vertical_p1.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-matrix-grassroots-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Decision matrix, grassroots counts (registered non-filers), part 1.
+Figure&nbsp;4: Decision matrix, grassroots counts (registered non-filers), part 1.
 </figcaption>
 </figure>
 </div>
@@ -555,7 +565,7 @@ Figure&nbsp;3: Decision matrix, grassroots counts (registered non-filers), part 
 <img src="figures/decision_matrix_v11_grassroots_vertical_p2.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-matrix-grassroots-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Decision matrix, grassroots counts, part 2.
+Figure&nbsp;5: Decision matrix, grassroots counts, part 2.
 </figcaption>
 </figure>
 </div>
@@ -565,7 +575,7 @@ Figure&nbsp;4: Decision matrix, grassroots counts, part 2.
 <img src="figures/decision_matrix_v11_spending_vertical_p1.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-matrix-spending-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: Decision matrix, spending excluding hospitals and universities, part 1.
+Figure&nbsp;6: Decision matrix, spending excluding hospitals and universities, part 1.
 </figcaption>
 </figure>
 </div>
@@ -575,7 +585,7 @@ Figure&nbsp;5: Decision matrix, spending excluding hospitals and universities, p
 <img src="figures/decision_matrix_v11_spending_vertical_p2.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-matrix-spending-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: Decision matrix, spending excluding hospitals and universities, part 2.
+Figure&nbsp;7: Decision matrix, spending excluding hospitals and universities, part 2.
 </figcaption>
 </figure>
 </div>
@@ -1303,7 +1313,27 @@ Table&nbsp;7: Spending within metros (2010–2022), as in <a href="#tbl-strata-f
 </div>
 </figure>
 </div>
-<p><strong>Within metros, each headline term has one or two carriers</strong> (<a href="#tbl-strata-filers" class="quarto-xref">Table&nbsp;6</a>).</p>
+<div id="fig-strata-filers" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-strata-filers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/strata_within_filers_sig.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-strata-filers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: Filers within metros (2010–2022): median partial r by stratum, shaded only where at least half the specifications are significant (<a href="#tbl-strata-filers" class="quarto-xref">Table&nbsp;6</a>). Blue positive, orange negative; the full sector is the first column.
+</figcaption>
+</figure>
+</div>
+<div id="fig-strata-spending" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-strata-spending-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/strata_within_spending_sig.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-strata-spending-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: Spending within metros (2010–2022), as in <a href="#fig-strata-filers" class="quarto-xref">Figure&nbsp;8</a> (<a href="#tbl-strata-spending" class="quarto-xref">Table&nbsp;7</a>).
+</figcaption>
+</figure>
+</div>
+<p><strong>Within metros, each headline term has one or two carriers</strong> (<a href="#fig-strata-filers" class="quarto-xref">Figure&nbsp;8</a>, <a href="#tbl-strata-filers" class="quarto-xref">Table&nbsp;6</a>).</p>
 <ul>
 <li><strong>The growth kernel is negative in every stratum,</strong> but it is significant mainly in health (91%) and human services (69%). It is a sector-wide sign carried by two subsectors.</li>
 <li><strong>% BA and turnout</strong> are human-services results. Environment reverses % BA (−.07, significant in 50%).</li>
