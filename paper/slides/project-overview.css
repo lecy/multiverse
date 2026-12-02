@@ -1,0 +1,44 @@
+/* Slide styles for project-overview.qmd (after npceo/paper/paper-outline.css) */
+.reveal { font-size: 30px; }
+.reveal h2 { font-size: 1.15em; line-height: 1.2; color: #23231f; font-weight: 700; text-transform: none; }
+.reveal h1 { text-transform: none; }
+.reveal table { font-size: 0.66em; }
+.reveal table th { border-bottom: 2px solid #3d3d3a; }
+.reveal table td, .reveal table th { padding: 0.18em 0.5em; }
+.reveal .smaller, .reveal .smaller p { font-size: 0.68em; color: #52514e; }
+.reveal ul li, .reveal ol li { margin-bottom: 0.3em; }
+.reveal .slide-number { font-size: 14px; }
+.reveal .footer { font-size: 14px; color: #8c8b86; }
+.reveal div.callout { font-size: 0.82em; }
+.reveal div.callout .callout-body-container { font-size: 1em; }
+.reveal .col82 { font-size: 0.82em; }
+.reveal .col74 { font-size: 0.74em; }
+.reveal .col68 { font-size: 0.68em; }
+.reveal .tbl-small table { font-size: 0.56em; }
+
+/* boxes: a row of cards */
+.reveal .cards { display: flex; gap: 18px; margin-top: 0.4em; }
+.reveal .card { flex: 1; border-top: 6px solid #2a5c8a; background: #f6f5f1; padding: 0.35em 0.6em 0.5em; font-size: 0.72em; line-height: 1.35; }
+.reveal .cards.roomy .card { font-size: 0.82em; padding: 0.5em 0.7em 0.7em; }
+.reveal .card .ct { display: block; margin: 0.1em 0 0.35em; font-size: 1.12em; font-weight: 700; color: #23231f; }
+.reveal .card ul { margin: 0; padding-left: 1.1em; }
+.reveal .card.orange { border-top-color: #c0621f; }
+.reveal .card.grey { border-top-color: #8c8b86; }
+.reveal .card.dark { border-top-color: #3d3d3a; }
+.reveal .card .big { font-size: 2.1em; font-weight: 700; color: #2a5c8a; line-height: 1.1; }
+.reveal .card.orange .big { color: #c0621f; }
+
+/* the four layers of the grid */
+.reveal .layers { display: flex; flex-direction: column; gap: 9px; font-size: 0.72em; }
+.reveal .layer { background: #f6f5f1; border-left: 8px solid #2a5c8a; padding: 0.35em 0.7em; }
+.reveal .layer p { display: flex; align-items: baseline; margin: 0; }
+.reveal .layer .name { width: 10em; flex: none; color: #2a5c8a; }
+.reveal .layer.out { background: #2a5c8a; color: #fff; border-left-color: #c0621f; }
+.reveal .layer.out .name { color: #fff; }
+.reveal .tbl-big table { font-size: 0.86em; }
+.reveal section.tbl-big table { font-size: 0.8em; }
+
+/* verdict colors in tables */
+.reveal .yes { color: #2a5c8a; font-weight: 700; }
+.reveal .no { color: #c0621f; font-weight: 700; }
+.reveal .lead { font-size: 0.9em; color: #3d3d3a; }
