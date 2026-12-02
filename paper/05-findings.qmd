@@ -59,6 +59,8 @@ Each decision's impact, aggregated over the 13 covariates:
 
 : Impact of each decision on the 13 covariates, run v11, by outcome population. Grassroots: every registered-stock specification refit with registered non-filers as the outcome (39,312 specifications); the population row compares filers and grassroots in matched pairs, so it is the same for both. Spending excludes hospitals and universities. {#tbl-impact}
 
+![Covariate verdicts changed when only one decision changes, by outcome population (the verdicts-changed column of @tbl-impact). Shaded: the four decisions that change the most. A dash: the decision does not apply to that population.](figures/decision_impact.png){#fig-impact}
+
 - **The estimand choices dominate.** Population, identification and unit change what the question is, and they change 20–42% of verdicts in the count populations. They should be argued from theory, never averaged.
 - **Grassroots are more sensitive to identification and measurement, less to predictor form.** Their strongest covariates, religious fractionalization and turnout, are rates, so the form in which totals enter matters less (22% of verdicts against 32% for filers). Their cross-section signs reverse within metros (D3), and swapping census mail response for turnout changes the turnout result outright (η² .92).
 - **The robustness checks papers usually report are the small ones.** Year, winsorizing, log P on the right and the money measure each move the average covariate by .04 or less. The hospital and university exclusion matters only for spending (23% of verdicts against 2% for filers).
@@ -233,7 +235,11 @@ That is 796,392 specifications, all fitted. International and mutual benefit wer
 
 : Spending within metros (2010–2022), as in @tbl-strata-filers. {#tbl-strata-spending}
 
-**Within metros, each headline term has one or two carriers** (@tbl-strata-filers).
+![Filers within metros (2010–2022): median partial r by stratum, shaded only where at least half the specifications are significant (@tbl-strata-filers). Blue positive, orange negative; the full sector is the first column.](figures/strata_within_filers_sig.png){#fig-strata-filers}
+
+![Spending within metros (2010–2022), as in @fig-strata-filers (@tbl-strata-spending).](figures/strata_within_spending_sig.png){#fig-strata-spending}
+
+**Within metros, each headline term has one or two carriers** (@fig-strata-filers, @tbl-strata-filers).
 
 - **The growth kernel is negative in every stratum,** but it is significant mainly in health (91%) and human services (69%). It is a sector-wide sign carried by two subsectors.
 - **% BA and turnout** are human-services results. Environment reverses % BA (−.07, significant in 50%).

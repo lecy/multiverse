@@ -42,3 +42,29 @@
 .reveal .yes { color: #2a5c8a; font-weight: 700; }
 .reveal .no { color: #c0621f; font-weight: 700; }
 .reveal .lead { font-size: 0.9em; color: #3d3d3a; }
+
+/* stylized facts: numbered badge, fact list, stat blocks, takeaway bar (after stylized-facts-short.pptx) */
+.reveal .fnum { display: inline-block; width: 1.45em; height: 1.45em; line-height: 1.45em; border-radius: 50%;
+  background: #2a5c8a; color: #fff; text-align: center; font-size: 0.85em; margin-right: 0.35em; vertical-align: 0.08em; }
+.reveal .factlist { display: flex; flex-direction: column; gap: 12px; margin-top: 0.5em; }
+.reveal .frow p { display: flex; align-items: baseline; margin: 0; background: #f6f5f1; padding: 0.35em 0.6em; }
+.reveal .frow .fnum { flex: none; font-size: 0.9em; font-weight: 700; }
+.reveal .frow .ft { flex: none; width: 20em; font-weight: 700; color: #23231f; font-size: 0.86em; }
+.reveal .frow .fd { color: #52514e; font-size: 0.76em; }
+.reveal .stat { border-left: 6px solid #2a5c8a; padding: 0.1em 0 0.1em 0.6em; margin-bottom: 0.7em; font-size: 0.66em; line-height: 1.3; color: #52514e; }
+.reveal .stat .big { font-size: 2.3em; font-weight: 700; color: #2a5c8a; line-height: 1.1; }
+.reveal .stat .ct { display: block; font-weight: 700; color: #23231f; font-size: 1.08em; margin: 0.1em 0 0.2em; }
+.reveal .stat.orange { border-left-color: #c0621f; } .reveal .stat.orange .big { color: #c0621f; }
+.reveal .stat.grey { border-left-color: #8c8b86; } .reveal .stat.grey .big { color: #8c8b86; }
+.reveal .stat.dark { border-left-color: #3d3d3a; } .reveal .stat.dark .big { color: #3d3d3a; }
+.reveal .card.grey .big { color: #8c8b86; } .reveal .card.dark .big { color: #3d3d3a; }
+.reveal .takeaway { background: #2a5c8a; color: #fff; font-weight: 700; font-size: 0.82em; padding: 0.4em 0.8em; margin-top: 0.7em; }
+.reveal .takeaway p { margin: 0; }
+.reveal .cards.statcards { margin-top: 0.8em; gap: 24px; }
+.reveal .cards.statcards .card { font-size: 0.9em; padding: 0.6em 0.8em 0.8em; }
+.reveal .cards.statcards .card .big { font-size: 2.4em; }
+.reveal .factlist .frow p { padding: 0.5em 0.7em; }
+
+/* chart chunks inside columns: let the column shrink to its share */
+.reveal .columns .column { min-width: 0; }
+.reveal .columns .column .cell img { max-width: 100%; height: auto; }

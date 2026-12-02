@@ -1,6 +1,6 @@
 ---
 title: "Where Do Nonprofits Concentrate, and Which Research Choices Decide the Answer?"
-subtitle: "Nonprofit density in US metros, 2000–2024: the data, the decisions, 432,432 models, and what comes next"
+subtitle: "Nonprofit density in US metros, 2000–2024: the data, the decisions, 1.28 million models, and what comes next"
 author: "Jesse Lecy · Jeremy P. Thornton"
 date: 2026-12-01
 date-format: "[Project overview ·] MMMM YYYY"
@@ -71,7 +71,7 @@ FIG <- "../figures"; SFIG <- "figs"
 **Are the disagreements about the world, or about the research choices?** We build one consistent database, then fit every defensible model and ask which choices move the answer.
 :::
 
-## The project in one slide: one database, seven facts, 13 covariates, 432,432 models
+## The project in one slide: one database, five facts, 13 covariates, 1.28 million models
 
 ::: {.cards .roomy}
 ::: {.card .dark}
@@ -81,8 +81,8 @@ Every 501(c)(3) public charity placed in a county and year, 2000–2024, joined 
 :::
 ::: {.card}
 [2. Stylized facts]{.ct}
-<div class="big">7</div>
-Regularities any density study has to confront before a covariate enters: scaling, persistence, lags, two populations, history, size, data hazards.
+<div class="big">5</div>
+Regularities any density study has to confront before a covariate enters: two populations, scaling, size and market share, stable rank, two clocks.
 :::
 ::: {.card}
 [3. Variables]{.ct}
@@ -91,8 +91,8 @@ Three theory families, eight constructs, one measure per construct, chosen by te
 :::
 ::: {.card .orange}
 [4. A multiverse]{.ct}
-<div class="big">432,432</div>
-Specifications crossing every defensible research decision, read on one yardstick (partial r).
+<div class="big">1.28M</div>
+Specifications crossing every defensible research decision, including nine NTEE subsectors, read on one yardstick (partial r).
 :::
 ::: {.card .orange}
 [5. Findings]{.ct}
@@ -105,202 +105,426 @@ Decisions change conclusions: the population counted, identification, measuremen
 Metro-level evidence covers 387 metropolitan areas unless noted. Data release `v1.2-data`; the R package `npdensity` downloads the frames and runs the multiverse.
 :::
 
-# What the sector looks like: seven stylized facts {background-color="#2a5c8a"}
+# What the sector looks like: five stylized facts {background-color="#2a5c8a"}
 
-## Fact 1. Organization counts grow in proportion to population; spending grows faster
+## Five regularities in metro nonprofit density, each one a constraint on any study of it
+
+::: {.factlist}
+::: {.frow}
+[1]{.fnum} [Registered charities are two populations]{.ft} [Filers follow the local economy; grassroots follow demography and history.]{.fd}
+:::
+::: {.frow}
+[2]{.fnum} [Counts scale with population; spending scales faster]{.ft} [Per capita is a fair yardstick for counts, not for spending.]{.fd}
+:::
+::: {.frow}
+[3]{.fnum} [Size and market share set carrying capacity]{.ft} [Size drives collinearity; the nonprofit share of jobs sets the level.]{.fd}
+:::
+::: {.frow}
+[4]{.fnum} [Density rank is stable over time]{.ft} [Almost all the variance is between metros, and gaps don't close.]{.fd}
+:::
+::: {.frow}
+[5]{.fnum} [Density runs on two clocks]{.ft} [Within a metro it catches up in years; between metros, in generations.]{.fd}
+:::
+:::
+
+::: {.smaller}
+387 metropolitan areas, 2000–2024, unless noted. Evidence tables: `paper/01-stylized-facts.qmd`.
+:::
+
+## [1]{.fnum} Registered charities are two populations
+
+::: {.cards .statcards}
+::: {.card .dark}
+<div class="big">3 in 4</div>
+[registered charities are grassroots]{.ct}
+72–80% of the registered stock. Filer and grassroots density correlate .65–.73; both scale at about 1.0.
+:::
+::: {.card}
+[Filers]{.ct}
+**follow the local economy**
+
+Persistence .94 at 20 years; catch-up ~5 years; a 10% income loss costs ~1.5%; market share R² .35
+:::
+::: {.card .orange}
+[Grassroots]{.ct}
+**follow demography and history**
+
+Persistence .78; catch-up ~9 years; deficits converge (−.23 per decade); income loss ~0; share R² .14
+:::
+:::
+
+::: {.takeaway}
+Analyze them separately: pooled, their responses cancel
+:::
+
+::: {.notes}
+In the 387 metros, the registered stock grew from 563,000 in 2000 to 1.19 million in 2024; filers grew from 158,000 to 288,000. For 2011–2023 change, filer gains follow income growth (partial r .35), private wage growth, % BA and turnout. Grassroots fall where wages and government earnings grow and rise where poverty rises. In the pooled registered stock the income effect is .03: the two groups respond in opposite directions and cancel. Organizations move between groups: after growth the filing share rises for 6–10 years.
+:::
+
+## [1]{.fnum} Grassroots drive the growth in registrations
 
 :::: {.columns}
-::: {.column width="62%"}
-![](../figures/f1_scaling.png){height="560"}
+::: {.column width="68%"}
+![](../figures/f4_composition.png){width="100%"}
 :::
-::: {.column width="38%" .col82}
-- **Counts:** β = 0.99. Filers per capita are size-neutral, so per-capita counts are a fair yardstick.
-- **Spending:** β = 1.29. Spending per resident rises 95% per tenfold increase in population.
-- The spending exponent depends on the unit: 1.46 by county, 1.27 by metro, 1.23 by combined area. Counts don't move (0.98–0.99).
-
-**Design consequence:** never compare places on per-capita spending. Compare each place with its size-expected level (a SAMI).
+::: {.column width="32%"}
+::: {.stat}
+<div class="big">×2.1</div>
+[registered stock, 2000–2024]{.ct}
+563,000 → 1.19 million
+:::
+::: {.stat .orange}
+<div class="big">~25%</div>
+[registered are operating nonprofits (filers)]{.ct}
+158,000 → 288,000. Share filing drifted from 28% to 24% (20% in 2020).
+:::
 :::
 ::::
 
 ::: {.notes}
-SAMI = scale-adjusted metropolitan indicator: the residual of log Y on log population, year by year (Bettencourt et al. 2010). Big-budget organizations sit in core counties, which is why the county spending exponent is the largest.
+Treat filing status as a stage, not a type of organization: the floor moves organizations between the groups as local economies change. Use the registered stock as a splice-free robustness check. Check registration practices that distort grassroots counts: LDS congregations in Utah, group exemptions in Memphis and Mankato, military towns.
 :::
 
-## Fact 2. Density is nearly frozen: a metro's density in 2000 predicts its density in 2024
+## [1]{.fnum} Three sample frames, and each ranks metros differently
 
-```{r persistence}
-#| fig-width: 12
-#| fig-height: 4.6
-# 01-stylized-facts.qmd, tbl-f2-persistence (year-specific SAMIs, 387 metros)
-p <- data.table(series = rep(c("Filers", "Grassroots", "Spending", "Real GDP"), each = 4),
-                lag = rep(c(1, 5, 10, 20), 4),
-                r = c(.99, .98, .97, .94, .99, .95, .89, .78, .96, .91, .84, .74, .99, .94, .88, .78))
-cols <- c(Filers = BLUE, Grassroots = ORANGE, Spending = DARK, `Real GDP` = GREY)
-ggplot(p, aes(lag, r, color = series)) +
-  geom_line(aes(linetype = series == "Real GDP"), linewidth = 1.2) + geom_point(size = 2.6) +
-  geom_text(data = p[lag == 20][, r2 := r + c(0, .014, 0, -.014)], aes(y = r2, label = paste0(series, "  ", sub("^0", "", sprintf("%.2f", r)))),
-            hjust = -0.08, size = 5.2, fontface = "bold") +
-  scale_color_manual(values = cols) + scale_linetype_manual(values = c(`FALSE` = "solid", `TRUE` = "22")) +
-  scale_x_continuous(breaks = c(1, 5, 10, 20), limits = c(1, 25.5)) +
-  scale_y_continuous(limits = c(.7, 1), labels = function(x) sub("^0", "", sprintf("%.2f", x))) +
-  labs(x = "Years apart", y = "Correlation of metro SAMIs",
-       caption = "387 metros, 2000–2024. Filer density is more persistent than the size-adjusted economy itself.")
-```
-
-:::: {.columns .col74}
-::: {.column width="50%"}
-- 97.5% of the variance in filer density is **between** metros, 2.5% within.
+::: {.cards .statcards}
+::: {.card}
+<div class="big">323K</div>
+[Operating organizations (filers)]{.ct}
+990 / 990-EZ above $50k (2010 $); 23% of registered
 :::
-::: {.column width="50%"}
-- No convergence: the cross-metro spread was .40 in 2000 and .40 in 2024 (half-life about 240 years).
+::: {.card .orange}
+<div class="big">1.09M</div>
+[Grassroots]{.ct}
+Registered minus filers: postcard filers, churches, subordinates
+:::
+::: {.card .dark}
+<div class="big">$2.9T</div>
+[Expenditures]{.ct}
+Filer expenses (2022 $); hospitals and universities are 51%
+:::
+:::
+
+::: {.takeaway}
+Each frame ranks metros differently
+:::
+
+::: {.smaller}
+National totals, 2022. In the 387 metros: 1.19 million registered and 288,000 filers in 2024. Default spending excludes hospitals and universities ($1.45T).
+:::
+
+::: {.notes}
+The filer floor is $40,780 nominal in 2000, $50,000 in 2010, $57,818 in 2020 and $68,311 in 2024. 990-PF filers are excluded from the filer count. Grassroots can be zero or negative in a few small metros. Hospitals (NTEE E20–E24) and higher education (B40–B43, B50) account for 51–56% of active 501(c)(3) expenses in every year.
+:::
+
+## [2]{.fnum} Sector size scales with population
+
+:::: {.columns}
+::: {.column width="64%"}
+![](../figures/f1_scaling.png){height="575"}
+:::
+::: {.column width="36%"}
+::: {.stat}
+<div class="big">−3%</div>
+[filers per capita, per tenfold population]{.ct}
+Size explains 0.1% of the variance
+:::
+::: {.stat .orange}
+<div class="big">+95%</div>
+[spending per resident, per tenfold population]{.ct}
+Size explains 16% of the variance. SAMI vs. log per capita: r = .999 for filers, .92 for spending.
+:::
 :::
 ::::
 
-## Fact 3. Density runs on two clocks: within a metro it catches up in years, between metros in generations
-
-```{r catchup}
-#| fig-width: 12
-#| fig-height: 4.4
-# 01-stylized-facts.qmd, tbl-f3-horizon: share of size-expected growth realized (metros 2000-2024)
-h <- data.table(series = rep(c("Filers", "Grassroots", "Spending"), each = 6), yr = rep(c(1, 3, 5, 10, 15, 24), 3),
-                s = c(.49, .69, .76, .91, .98, .96, .41, .53, .58, .69, .76, .78, .45, .54, .61, .68, .72, .76))
-ggplot(h, aes(yr, s, color = series)) +
-  geom_hline(yintercept = 1, color = GREY, linetype = "22") +
-  geom_line(linewidth = 1.2) + geom_point(size = 2.6) +
-  geom_text(data = h[yr == 24][, s2 := s + c(0, .025, -.025)], aes(y = s2, label = series), hjust = -0.12, size = 5.2, fontface = "bold") +
-  scale_color_manual(values = c(Filers = BLUE, Grassroots = ORANGE, Spending = DARK)) +
-  scale_x_continuous(breaks = c(1, 3, 5, 10, 15, 24), limits = c(1, 28)) +
-  scale_y_continuous(limits = c(.35, 1.02), labels = scales::percent) +
-  labs(x = "Years after a metro grows", y = "Share of size-expected\ngrowth realized",
-       caption = "Within metros: half of the organizations a new population implies are missing at first; the gap halves in about 5 years (filers), 9 (grassroots).")
-```
-
-::: {.col74}
-**Between metros the clock is slow.** The fastest-growing fifth of metros has sat about 25% below its size-expected density in every year since 2000. Its gap tracks 1970–2000 growth and closes with a half-life of about 35 years once growth slows.
+::: {.notes}
+Panels A and B: the fitted exponents against the dashed proportional line. Panels C and D: the same data per capita. A per-capita measure assumes β = 1. Where β > 1, per-capita values rank large metros above small ones for size alone. SAMI = scale-adjusted metropolitan indicator: the residual of log Y on log population, year by year (Bettencourt et al. 2010).
 :::
 
-## The Sunbelt gap is a lag, not a trait: fast-growing metros add *more* organizations per resident, not fewer
+## [2]{.fnum} Counts scale linearly; spending does not
+
+::: {.cards .statcards}
+::: {.card}
+<div class="big">0.99</div>
+[filer counts grow in proportion to population]{.ct}
+Scaling exponent, 387 metros; Poisson 1.00–1.02 at every unit
+:::
+::: {.card .orange}
+<div class="big">1.29</div>
+[spending grows faster than population]{.ct}
+Excl. hospitals and universities: +95% per resident per tenfold population. County 1.46 → CSA 1.23.
+:::
+:::
+
+::: {.takeaway}
+Per capita is safe for counts, not for spending
+:::
+
+::: {.smaller}
+Use log-log or SAMI forms (D4). Report β with its unit and estimator (bivariate 0.99 vs. conditional 0.88). Poisson when zeros are common.
+:::
+
+::: {.notes}
+Filers scale at 0.99, so filers per capita are size-neutral: they change by −3% per tenfold population. Spending scales at 1.29, so spending per resident rises 95% per tenfold population and per capita ranks large metros above small ones for size alone. The spending exponent depends on the unit (county 1.46, metro 1.27, CSA 1.23) because big-budget organizations sit in core counties. Counts look sublinear (0.88) only after conditioning on covariates.
+:::
+
+## [3]{.fnum} Size is the main source of collinearity
+
+::: {.cards .statcards}
+::: {.card}
+<div class="big">.89–.97</div>
+[correlation of size-scaled covariates with log population]{.ct}
+Logged government earnings, contributions, foundation assets
+:::
+::: {.card .orange}
+<div class="big">13.0 → 2.2</div>
+[VIF of the same model, log-log vs. SAMI form]{.ct}
+Government earnings vs. the largest VIF in the all-SAMI model. A SAMI outcome with an unadjusted covariate keeps 12% of its effect.
+:::
+:::
+
+::: {.takeaway}
+Handle size once: residualize on log P, or keep log P on the right
+:::
+
+::: {.smaller}
+Never pair a size-adjusted outcome with raw or logged size-scaled covariates (D6). Diagnose collinearity in SAMI form.
+:::
+
+::: {.notes}
+After residualizing on log population, most cross-block pairs fall below |r| = .1; government employment vs. congregations goes from .89 to −.01. A SAMI outcome with an unadjusted covariate shrinks the covariate's effect by exactly 1 − R² of that covariate on log P. The two correct specifications give identical coefficients (Frisch–Waugh–Lovell).
+:::
+
+## [3]{.fnum} Mishandling size can flip a sign
+
+[State and local government earnings, partial r, 2022]{.lead}
+
+::: {.cards .statcards}
+::: {.card}
+<div class="big">.33</div>
+[correct: log population on the right]{.ct}
+:::
+::: {.card .orange}
+<div class="big">−.20</div>
+[SAMI outcome, unadjusted covariates]{.ct}
+:::
+::: {.card .grey}
+<div class="big">.83</div>
+[no log population: a proxy for size]{.ct}
+:::
+:::
+
+::: {.takeaway}
+The problem is size left in the covariates, not collinearity among theories
+:::
+
+::: {.smaller}
+% BA: .24 → .53 → −.06 in the same three models. Correct specifications agree exactly (Frisch–Waugh–Lovell).
+:::
+
+::: {.notes}
+The default six-covariate model of the earlier outline, 387 metros, 2022. The first column is the correct specification; the other two leave size in the covariates or out of the model. Real collinearity appears only when several measures of one construct enter together: all 30 candidate items give a VIF of 78.
+:::
+
+## [3]{.fnum} Market share determines carrying capacity
 
 :::: {.columns}
-::: {.column width="58%" .col82 .tbl-big}
-Filer density relative to the average metro, 2012–19 (log points). The steady state implied by each group's own entry and exit flows splits into three parts:
-
-| | Fast growers, still growing | Fast growers, slowed | All other metros |
-|---|---:|---:|---:|
-| Observed density | −.20 | −.10 | +.04 |
-| Steady state from flows | −.22 | +.02 | +.05 |
-| … from entry per resident | **+.13** | .00 | −.02 |
-| … from exit rate | −.06 | +.02 | +.01 |
-| … from growth alone | **−.28** | .00 | +.06 |
+::: {.column width="62%"}
+![](../figures/f5_share_by_region.png){height="525"}
 :::
-::: {.column width="42%" .col82}
-- **Still-growing metros** sit at their own steady state: growth alone explains the whole gap.
-- **Slowed metros** have normal flows but an inherited deficit, about 10% below where their flows lead: the signature of a lag that will close.
-- 1970–2000 growth leaves no trace in today's entry or exit rates.
+::: {.column width="38%"}
+[Jobs per resident, Northeast vs. South]{.lead}
+
+::: {.stat .orange}
+<div class="big">2.4×</div>
+[nonprofit]{.ct}
+61 vs. 25 per 1,000
+:::
+::: {.stat .grey}
+<div class="big">1.05×</div>
+[for-profit]{.ct}
+308 vs. 294 per 1,000
+:::
+::: {.stat}
+<div class="big">.95</div>
+[a metro's share in 2013 predicts 2022: the gap is inherited]{.ct}
+:::
 :::
 ::::
 
 ::: {.smaller}
-Stock-flow accounting within one data source (IRS SOI), so no splice enters. Fast growers = top fifth of 1970–2000 growth, split at the median of 2000–24 growth.
+Share explains 35% of filer-density variance (spending .38, grassroots .14); 363 metros, 2013–2022.
 :::
 
-## Fact 4. Registered charities are two populations: a quarter file and behave like an economic sector
+::: {.notes}
+Share absorbs growth history: with share fixed, 1970–2000 growth has no effect on filer density. Share is nearly fixed (2013 and 2022 correlate .95) and share change does not predict catch-up. The regional gap is in the numerator: the South and West have well under half the Northeast's nonprofit jobs per resident with similar for-profit employment. Older sectors hold larger shares: Northeast and Midwest filers are about 3.5 years older, and Northeast filers last longest.
+:::
+
+## [3]{.fnum} Share explains a third of density but barely moves
+
+::: {.cards .statcards}
+::: {.card}
+<div class="big">.35</div>
+[of filer-density variance explained by the nonprofit share of jobs]{.ct}
+Spending .38, grassroots .14; 363 metros, 2013–2022
+:::
+::: {.card .orange}
+<div class="big">5.3 vs 0.4</div>
+[SD of share across metros vs. within a metro]{.ct}
+Percentage points. Share barely moves and does not predict which metros catch up.
+:::
+:::
+
+::: {.takeaway}
+Share is partly the outcome: a benchmark, not a control
+:::
+
+::: {.smaller}
+It includes hospitals and universities (D8). Read regional effects in levels as institutional history; in change models treat share as a fixed metro trait.
+:::
+
+## [3]{.fnum} Low share, low density
+
+![](../figures/f5_share_level.png){width="100%"}
+
+[A loose fit: at a 10% share, metros span the 5th to 95th percentile of filer density]{.lead}
+
+::: {.smaller}
+Holding share fixed, a higher nonprofit/for-profit wage ratio goes with fewer, larger organizations. BLS QCEW, 363 metros, 2013–2022.
+:::
+
+::: {.notes}
+BLS QCEW nonprofit data, 363 metros, 2013–2022 pooled with year fixed effects. Residuals point to institutions: filers fall furthest below in military towns and border metros; grassroots fall furthest below in Utah; college and amenity towns sit above.
+:::
+
+## [4]{.fnum} Density rank is stable over time
 
 :::: {.columns}
-::: {.column width="64%"}
-![](../figures/f4_composition.png){width="100%"}
+::: {.column width="44%"}
+![](../figures/f2_rank_paths.png){height="555"}
 :::
-::: {.column width="36%" .col74}
-|  | Filers | Grassroots |
-|---|---|---|
-| Share of registered | 20–28% | 72–80% |
-| Persistence, 20 yrs | .94 | .78 |
-| Converge? | No | Yes (27-yr half-life) |
-| Respond to income loss | −1.5% at once | No |
-| Follow | the local economy | demography, endowment |
+::: {.column width="18%"}
+::: {.stat .dark}
+<div class="big">66%</div>
+[No change]{.ct}
+:::
+::: {.stat}
+<div class="big">16%</div>
+[Climb]{.ct}
+:::
+::: {.stat .orange}
+<div class="big">18%</div>
+[Fall]{.ct}
+:::
+:::
+::: {.column width="38%" .col82}
+The top and bottom 10% of metros moved about ±25% relative to expected size in 24 years.
 
-- Their density rankings correlate only .65–.73.
-- Pooled, their opposite responses **cancel**: the income effect in the registered stock is .03.
+Climbers: New Orleans (+33 percentile points), Chico (+31), Cleveland TN (+28). Decliners: Decatur IL and Hagerstown (−33), Tyler (−29).
+
+Risers start low (26th percentile) and have thin historical endowments.
+
+Growth alone does not predict the change (R² = .002); conditional on the starting level, the West and South drifted up.
 :::
 ::::
 
 ::: {.notes}
-Filing status is a stage, not a type: after growth, catch-up comes from existing organizations crossing the filing floor, not new registrations.
+Who moved: risers average +.22 in SAMI, start at the 26th percentile, 44% in the West, with a pre-1970 endowment SAMI of −.19. Fallers start near the middle and grew faster. With region and census traits fixed, the change falls with the starting SAMI (−.62 SD) and with population growth (−.44 SD) and rises with growth in % BA (+.32 SD). The 24-year change correlates .62 with the 2011–2024 change: real but noisy.
 :::
 
-## Fact 5. History sets the level: the Northeast has more than twice the South's nonprofit jobs per resident
+## [4]{.fnum} Density is nearly frozen, and gaps between metros don't close
 
-```{r regions}
-#| fig-width: 12
-#| fig-height: 4.2
-# 01-stylized-facts.qmd, tbl-f5-regions: regional medians of metro averages, 2013-2022 (BLS QCEW)
-r <- data.table(region = factor(rep(c("Northeast", "Midwest", "South", "West"), 2), levels = c("Northeast", "Midwest", "South", "West")),
-                kind = rep(c("Nonprofit jobs", "For-profit jobs"), each = 4),
-                v = c(61, 47, 25, 31, 308, 345, 294, 299))
-r[, kind := factor(kind, levels = c("Nonprofit jobs", "For-profit jobs"))]
-ggplot(r, aes(region, v, fill = kind)) +
-  geom_col(width = .62) + geom_text(aes(label = v), vjust = -0.35, size = 5.5, fontface = "bold", color = DARK) +
-  facet_wrap(~kind, scales = "free_y") +
-  scale_fill_manual(values = c(`Nonprofit jobs` = ORANGE, `For-profit jobs` = GREY)) +
-  scale_y_continuous(expand = expansion(mult = c(0, .15))) +
-  labs(x = NULL, y = "Per 1,000 residents") + theme(strip.text = element_text(size = 16, face = "bold"))
-```
-
-:::: {.columns .col74}
-::: {.column width="50%"}
-- **The gap is in the nonprofit numerator.** For-profit employment is about the same everywhere.
-- Market share explains about a third of cross-metro filer density but barely moves within a metro: it sets the level, not the pace.
+::: {.cards .statcards}
+::: {.card}
+<div class="big">.94</div>
+[correlation of filer density, 2000 vs. 2024]{.ct}
+SAMI; more persistent than metro GDP (.78)
 :::
-::: {.column width="50%"}
-- **Older sectors are larger.** Northeast and Midwest filers are 3–3.5 years older, and Northeast filers last longest.
-- The likely cause is ownership: more Southern and Western hospitals and colleges are for-profit or public.
+::: {.card .orange}
+<div class="big">~240 yrs</div>
+[half-life of convergence between metros]{.ct}
+The cross-metro SD was .40 in both 2000 and 2024
 :::
-::::
-
-## Facts 6 and 7. Two traps: size passes for a covariate, and source changes pass for findings
-
-:::: {.columns}
-::: {.column width="50%" .col82 .tbl-big}
-**6. Size is the main source of collinearity**
-
-Size-scaled covariates correlate .80–.94 with log population. Paired with a size-adjusted outcome but left unadjusted themselves, they lose most of their effect:
-
-| Covariate | Unadjusted | Adjusted | Kept |
-|---|---:|---:|---:|
-| S&L govt earnings | .043 | .357 | 12% |
-| Contributions | .028 | .225 | 13% |
-| Foundation assets | .064 | .176 | 36% |
-| % BA (a rate) | 2.62 | 3.12 | 84% |
 :::
-::: {.column width="50%" .col82 .tbl-big}
-**7. Data hazards are frequent and patterned**
 
-| Change in metro totals | |
-|---|---:|
-| Filers, 2011 (CORE → SOI) | +13% |
-| Filers, 2020 (SOI → e-file) | −9% |
-| Itemized giving, 2018 (tax law) | −22% |
-
-- Splices move spending rankings, not counts.
-- Most covariate-years are interpolated: turnout is observed in 28% of metro-years.
-- Group exemptions inflate a few metros (Memphis, Mankato).
+::: {.takeaway}
+97.5% of the variance is between metros
 :::
-::::
+
+::: {.smaller}
+Within-metro designs work with about 2.5% of the outcome's variance and mostly interpolated covariate change (D3). Cluster by metro; persistence makes history a confounder (D8).
+:::
+
+::: {.notes}
+Persistence by outcome: filers .99 at one year, .94 at twenty; grassroots .78 and spending .74 at twenty, about as persistent as GDP. 97.5% of the filer SAMI variance is between metros. No convergence: λ = −.064 over 24 years, a half-life of about 240 years; instrumenting the 2000 level with the registered stock gives −.060, so it is not measurement error. Grassroots narrowed slightly (half-life about 27 years); spending widened.
+:::
+
+## [5]{.fnum} Population growth barely moves density: filers stay within a few percent of their 2000 level in every growth quintile
+
+![](../figures/f3_trajectories_change.png){width="100%"}
+
+## [5]{.fnum} Sector growth lags population growth by about 8 years
+
+![](../figures/f3_gap_by_direction.png){height="400"}
+
+::: {.cards}
+::: {.card}
+[Growth]{.ct}
+Filers catch up by year 8, grassroots by year 12
+:::
+::: {.card .grey}
+[No change]{.ct}
+No lag at all
+:::
+::: {.card .orange}
+[Decline]{.ct}
+Organizations stay, then grassroots shed the excess
+:::
+:::
+
+::: {.notes}
+Within metro (metro and year fixed effects). Below 0 means fewer organizations than the new population implies. Panel B shows metro-years whose population barely moved, against the same model's no-change baseline. Relative income losses lower filer density by about 1.5–2% at once; gains do nothing.
+:::
+
+## [5]{.fnum} Density runs on two clocks
+
+::: {.cards .statcards}
+::: {.card}
+<div class="big">~5 yrs</div>
+[within a metro: catch-up after growth]{.ct}
+Half-life for filers; about 9 years for grassroots
+:::
+::: {.card .orange}
+<div class="big">~35 yrs</div>
+[between metros: gaps left by past growth]{.ct}
+The fastest-growing fifth sits 25% below size-expected filer density in every year, 2000–2024
+:::
+:::
+
+::: {.takeaway}
+The Sunbelt gap is a lag, not a trait
+:::
+
+::: {.smaller}
+Annual within-metro models estimate short-run adjustment. For change, use 10+ year differences or a growth kernel (half-life 5–10 years); in levels, control for past growth or the pre-1970 endowment.
+:::
+
+::: {.notes}
+Within metros, local projections give a half-life of about 5 years for filers and 9 for grassroots. Between metros, the fastest-growing fifth sits about 25% below size-expected density in every year, though new growth after 2000 was matched almost one-for-one. The 2000 gap tracks 1970–2000 growth. Stock-flow test (2012–19, one data source): still-growing fast growers add more entrants per resident than other metros, not fewer; growth alone accounts for the whole gap. Decline is asymmetric: organizations stay at first, then grassroots shed the excess with a half-life of about 4 years.
+:::
 
 ## Each fact becomes a research decision that the multiverse has to model {.tbl-big}
 
 | Fact | What it means for a design | Decision |
 |---|---|---|
-| 1. Counts scale at 1.0, spending faster | Per-capita spending is biased by size; estimate the exponent | DV form (D4), unit (D2) |
-| 2. Density is nearly frozen | Within-metro models see 2.5% of the variance | Identification (D3) |
-| 3. Two clocks, lags after growth | Levels models inherit decades of growth history | Historical controls (D8) |
-| 4. Two populations | Filers and grassroots answer different questions; pooling cancels them | Outcome population (D1) |
-| 5. History sets the level | Market share is partly the outcome; region is institutional history | Historical controls (D8), sector age (D12) |
-| 6. Size drives collinearity | Size-scaled covariates must be adjusted once and consistently | Predictor form (D6) |
-| 7. Data hazards | Year and source choices can manufacture findings | Year, money measure (D10) |
+| 1. Two populations | Filers and grassroots answer different questions; pooling cancels them | Outcome population (D1) |
+| 2. Counts scale at 1.0, spending faster | Per-capita spending is biased by size; estimate the exponent | DV form (D4), unit (D2) |
+| 3. Size and market share | Adjust size-scaled covariates once and consistently; share is partly the outcome | Predictor form (D6), historical controls (D8) |
+| 4. Density rank is stable | Within-metro models see 2.5% of the variance; history confounds levels | Identification (D3), historical controls (D8) |
+| 5. Two clocks | Annual change misses the lag; levels inherit decades of growth history | Identification (D3), historical controls (D8) |
 
 ::: {.smaller}
-Twelve decision cards (D1–D12) give each choice's options, mechanism, evidence and recommendation (`paper/04-design-decisions.qmd`).
+Twelve decision cards (D1–D12) give each choice's options, mechanism, evidence and recommendation (`paper/04-design-decisions.qmd`). Data hazards (source splices, interpolated covariates) are handled in the year and money-measure decisions (D10).
 :::
 
 # The decisions we modeled {background-color="#2a5c8a"}
@@ -341,7 +565,7 @@ Twelve decision cards (D1–D12) give each choice's options, mechanism, evidence
 Bad-control risks (sector age, D12; market share) are tested in single models and kept out of the grid. Typology after Del Giudice & Gangestad (2021).
 :::
 
-## 432,432 specifications from four layers of choices
+## 1,283,076 specifications from five layers of choices
 
 ::: {.layers}
 ::: {.layer}
@@ -351,21 +575,24 @@ Bad-control risks (sector age, D12; market share) are tested in single models an
 [**Strata** (never pooled)]{.name} construct (counts, spending) × hospitals and universities (in, out) × identification (cross-section; pooled 2015–22 with year FE; within-metro 2010–22 with metro and year FE)
 :::
 ::: {.layer}
+[**Subsector** (D11, strata)]{.name} full sector, or one of nine NTEE major groups: human services, public & societal benefit, health excl. hospitals, hospitals, education excl. universities, universities, arts, environment, religion-related (filer and spending outcomes)
+:::
+::: {.layer}
 [**Forks** (crossed)]{.name} outcome measure · DV form (6: per capita, log per capita, log-log, SAMI, Poisson with offset, Poisson free) · predictor form (4) · log P on the right (2) · unit (2) · estimator (4) · year (2) · winsorizing (2)
 :::
 ::: {.layer}
-[**Covariate sets**]{.name} the default model · drop one block · swap one measure for an alternative, one at a time
+[**Covariate sets**]{.name} the default model · drop one block · swap one measure for an alternative, one at a time · add one corporate-HQ measure
 :::
 ::: {.layer}
 [**Clean-up**]{.name} drop impossible pairs and algebraic duplicates (Frisch–Waugh–Lovell twins are fitted once, as a check)
 :::
 ::: {.layer .out}
-[**Run v11**]{.name} 432,432 specifications, each giving a partial r for every covariate. Grassroots refit: 39,312. Subsector strata: 796,392 more.
+[**1,283,076**]{.name} full-sector core 432,432 (run v11) · corporate-HQ add-on 54,252 · subsector strata 796,392 (run 113), each a partial r for every covariate. Grassroots refit: 39,312 more.
 :::
 :::
 
 ::: {.smaller}
-Each specification differs from a default twin in one named way, so every decision can be read in matched pairs. Later runs append specifications, so existing IDs never change.
+Each specification differs from a default twin in one named way, so every decision can be read in matched pairs. Each subsector specification is matched to its full-sector twin, never pooled with it. Later runs append specifications, so existing IDs never change.
 :::
 
 ## One yardstick across every model: the partial correlation
@@ -448,7 +675,7 @@ About 30 candidate measures. Entered all at once, VIFs reach 212 and the blocks 
 - 12 pairs exceed |r| = .7. **All twelve are within a construct.**
 - The largest correlations across families are much lower: endowment vs growth −.59, % nonwhite vs turnout −.61.
 - So collinearity is a measurement problem inside constructs, not a conflict between theories.
-- Once size is handled (Fact 6), one or two items per construct keep every VIF below 6.4.
+- Once size is handled (Fact 3), one or two items per construct keep every VIF below 6.4.
 :::
 ::::
 
@@ -471,16 +698,28 @@ Each construct entered in the combined model as its dominant item, then swapped 
 
 ## Where the items disagree, an index averages opposite effects to zero
 
-:::: {.columns}
-::: {.column width="68%"}
-![](../figures/var_item_vs_index.png){width="100%"}
+```{r item-vs-index}
+#| fig-width: 12
+#| fig-height: 4.1
+# paper/figure-functions.R (shared with 02-variables.qmd, fig-var-index)
+source("../figure-functions.R"); fig_item_index(base = 17)
+```
+
+:::: {.columns .col68}
+::: {.column width="33%"}
+- **Twins** (need, growth, education): the arrow barely moves. The item is simpler and keeps its unit.
 :::
-::: {.column width="32%" .col74}
-- **Twins** (growth, need, education): the index gives back the item's estimate. The item is simpler and keeps its unit.
-- **Separate constructs** (government, diversity, social capital): loadings of opposite sign cancel. Direct government (payroll) and indirect (Medicaid) correlate .08.
-- **Wealth** is the one real trade-off. Foundation assets win on interpretability and data quality; contributions break at the 2018 tax law.
+::: {.column width="34%"}
+- **Separate constructs** (social capital, government, diversity): loadings of opposite sign cancel, and the index collapses toward zero. Direct (payroll) and indirect (Medicaid) government correlate .08.
+:::
+::: {.column width="33%"}
+- **Borrows a signal:** the wealth index adds income and post-2018 contributions; the history index adds the BLS share, which counts hospital and university jobs. Keep the item.
 :::
 ::::
+
+::: {.notes}
+Dominant item vs. its first principal component, swapped one construct at a time in the combined model, 2022. The pooled 2010–22 models and the standardized mean tell the same story (paper/02-variables.qmd, the item-vs-index figure). Education loses grassroots (.10 to −.03) because the index borrows income and poverty.
+:::
 
 ## Step 3. Keep one version per construct: 13 covariates that explain 79% of filer density
 
@@ -543,21 +782,27 @@ Partial r in the 2022 cross-section, 387 metros.
 
 ## Four decisions change conclusions; the robustness checks papers usually report barely matter
 
-:::: {.columns}
-::: {.column width="62%"}
-![](figs/impact.png){height="560"}
-:::
-::: {.column width="38%" .col82}
-Share of covariate verdicts (significantly positive, null, significantly negative) that change when **only** that decision changes:
+```{r impact}
+#| fig-width: 12
+#| fig-height: 4.75
+# paper/figure-functions.R (shared with 05-findings.qmd, fig-impact)
+source("../figure-functions.R"); fig_impact(base = 17)
+```
 
-- **Population, identification, measurement, predictor form:** 22–44%.
+:::: {.columns .col74}
+::: {.column width="34%"}
+- **Population, identification, measurement, predictor form** change 22–44% of verdicts (shaded).
+:::
+::: {.column width="33%"}
 - **Year, winsorizing, log P on the right, money measure:** 5–17%.
+:::
+::: {.column width="33%"}
 - The hospital and university exclusion matters only for spending.
 :::
 ::::
 
 ::: {.notes}
-Matched pairs of specifications that differ in nothing else. Run v11, 13 covariates. The estimand choices dominate: they change what the question is, so they should be argued from theory, never averaged.
+Matched pairs of specifications that differ in nothing else. Run v11, 13 covariates; a dash means the decision does not apply to that population. Subsector (D11) is not a row: each subsector is compared with its full-sector twin in the strata slides that follow. The estimand choices dominate: they change what the question is, so they should be argued from theory, never averaged.
 :::
 
 ## A few covariates are robust, and each population has its own
@@ -670,11 +915,43 @@ Filer counts within metros, 2010–2022: median partial r; outlined where at lea
 :::
 ::::
 
+## Within metros, each headline result is carried by one or two subsectors
+
+:::: {.columns}
+::: {.column width="66%"}
+![](figs/strata_within_filers_sig.png){width="100%"}
+:::
+::: {.column width="34%" .col74}
+Filer counts within metros, 2010–2022: median partial r; shaded only where at least half the specifications are significant.
+
+- The **growth lag** is sector-wide in sign but significant mainly in health and human services.
+- **% BA and turnout** are human-services results.
+- **% nonwhite** comes from religion-related and education organizations.
+- **Hospitals** respond to one term only (age SD).
+:::
+::::
+
 ## Within metros, spending follows a different funding channel in each subsector
 
 :::: {.columns}
 ::: {.column width="62%"}
 ![](figs/strata_within_spending.png){width="100%"}
+:::
+::: {.column width="38%" .col82}
+- **Human services** follow direct government: public payroll (.11) and direct spending (.09).
+- **Health** follows Medicaid (.10, significant in 78%).
+- **Environment** follows private giving (.10).
+- The full sector shows none of these channels clearly (≤ .05): each is confined to its own subsector.
+
+**Report a government-funding result with its delivery channel.**
+:::
+::::
+
+## Within metros, spending follows a different funding channel in each subsector
+
+:::: {.columns}
+::: {.column width="62%"}
+![](figs/strata_within_spending_sig.png){width="100%"}
 :::
 ::: {.column width="38%" .col82}
 - **Human services** follow direct government: public payroll (.11) and direct spending (.09).
@@ -881,7 +1158,7 @@ Mean |Δr|: how far a covariate's partial r moves when only this decision change
 
 | Topic | Where |
 |---|---|
-| Seven stylized facts, with all evidence tables | `paper/01-stylized-facts.qmd` |
+| Stylized facts, with all evidence tables | `paper/01-stylized-facts.qmd` |
 | Theories, constructs, item vs index, the 13-covariate model | `paper/02-variables.qmd` |
 | The grid, partial r, η² | `paper/03-multiverse-overview.qmd` |
 | Twelve decision cards (D1–D12) | `paper/04-design-decisions.qmd` |

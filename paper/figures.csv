@@ -47,7 +47,11 @@ var_block_vs_combined.png,90,R/paper/94_variables_panel_model.R,,,data/variables
 var_cor_demand.png,90,R/paper/94_variables_panel_model.R,,,data/variables/var_cor_demand.png,
 var_cor_niche.png,90,R/paper/94_variables_panel_model.R,,,data/variables/var_cor_niche.png,
 var_cor_supply.png,90,R/paper/94_variables_panel_model.R,,,data/variables/var_cor_supply.png,
-var_item_vs_index.png,90,R/paper/94_variables_panel_model.R,,,data/variables/var_item_vs_index.png,
+var_item_vs_index.png,90,R/paper/94_variables_panel_model.R,,,data/variables/var_item_vs_index.png,"full comparison, linked from 02-variables; the chapter figure is var_item_index_arrows.png"
 var_compete_addone.png,95,R/paper/95_compete_niche.R,,,paper/figures/var_compete_addone.png,written directly
 ,85,R/multiverse/97_v11_decision_summary.R,,,,"no figure: data/outline/v11/mv/ tables the text cites (reads run_principled_v10 and v11)"
 ,86,R/multiverse/97_v11_decision_summary.R,,MV_SPLIT=1,,"no figure: data/outline/v11/mv_split/ tables of 05-findings (reads v10, v11, v11_grass)"
+var_item_index_arrows.png,120,paper/make_paper_figures.R,,,paper/figures/var_item_index_arrows.png,"written directly from paper/figure-functions.R (shared with the project-overview deck); values from the 02-variables item-vs-index table"
+decision_impact.png,120,paper/make_paper_figures.R,,,paper/figures/decision_impact.png,"written directly from paper/figure-functions.R (shared with the project-overview deck); values from tbl-impact in 05-findings"
+strata_within_filers_sig.png,121,paper/slides/make_strata_figures.R,,,paper/figures/strata_within_filers_sig.png,"copied from paper/slides/figs; reads run_principled_strata_extra/summary_strata_all9.csv"
+strata_within_spending_sig.png,121,paper/slides/make_strata_figures.R,,,paper/figures/strata_within_spending_sig.png,"copied from paper/slides/figs; reads run_principled_strata_extra/summary_strata_all9.csv"

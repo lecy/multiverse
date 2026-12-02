@@ -52,3 +52,6 @@ pubs/
 
 # local path of the npdensity checkout (R/lib/load_pkg.R); one per machine
 /env/npdensity_path.txt
+
+# --- the rendered project-overview deck is published with the site ---------
+!docs/slides/*.html

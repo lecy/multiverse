@@ -8,6 +8,7 @@ project:
   output-dir: _site
   resources:
     - site/guides/*.html
+    - docs/slides/*.html      # the rendered project-overview deck (paper/slides/project-overview.qmd)
   render:
     - index.qmd
     - site/00-motivation.qmd

@@ -110,9 +110,9 @@ Across 24 terms and six outcome-by-sample cells, 42 term-cells stay significant 
 
 # Item or index, construct by construct {#sec-var-index}
 
-Each construct is entered in the combined model as its dominant item, then swapped, one at a time, for its first principal component, its standardized mean, or an alternative item. Weights are fixed on the pooled panel. @fig-var-index shows partial r in 2022 and pooled.
+Each construct is entered in the combined model as its dominant item, then swapped, one at a time, for its first principal component, its standardized mean, or an alternative item. Weights are fixed on the pooled panel. @fig-var-index shows, for 2022, how far the estimate moves when the item is replaced by its index. Where the items measure one thing (twins), the arrow barely moves. Where they measure separate things, loadings of opposite sign cancel and the index pulls the estimate toward zero. The pooled 2010–22 estimates and the standardized mean tell the same story ([full comparison](figures/var_item_vs_index.png)).
 
-![Partial r of the dominant item (blue), the PC1 index (orange) and the standardized mean (green) for each construct, in the combined model, 2022 and pooled, three outcomes.](figures/var_item_vs_index.png){#fig-var-index}
+![Dominant item vs. PC1 index, one construct swapped at a time, combined model, 2022. Each arrow runs from the single item's partial r (dot) to the index's (arrowhead); orange where the index pulls the estimate at least .08 toward or past zero. Rows are grouped by the verdicts in the table below.](figures/var_item_index_arrows.png){#fig-var-index}
 
 | Construct | Dominant item: partial r, 2022 (filers / grassroots / spending) | PC1 index | Verdict |
 |---|---|---|---|

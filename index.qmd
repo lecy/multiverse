@@ -10,6 +10,10 @@ written for researchers who want to reproduce or extend the work, and for local
 foundations and governments that want a defensible way to assess and strengthen their
 nonprofit sectors.
 
+::: {.callout-note appearance="simple" icon="false"}
+<i class="bi bi-easel2" style="font-size: 1.4em; margin-right: .4em; vertical-align: -.15em;"></i> **[Project overview slides](docs/slides/project-overview.html)**: the stylized facts, the decisions we model, how the variables were chosen, what we found, and the path forward.
+:::
+
 | Part | What it covers |
 |---|---|
 | [0. Motivation](site/00-motivation.qmd) | Why measure nonprofit density, and why do it as a multiverse |
